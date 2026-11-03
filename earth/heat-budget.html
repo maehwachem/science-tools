@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="kje-content-version" content="2026-11-03-heat-budget-review">
 <title>지구의 열수지 인터랙티브 학습 자료 · KJE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,6 +120,8 @@ nav{flex:none;display:flex;align-items:center;gap:14px;height:70px}
 .by{font-weight:700;letter-spacing:.04em;color:var(--muted);margin:-4px 0 10px!important}
 .go{margin:8px 0 14px;padding:14px 28px;border-radius:999px;border:0;background:var(--warm);color:#fff;font-weight:700;font-size:17px;cursor:pointer;min-height:48px}
 .small{font-size:14px;color:var(--muted)}
+.sources{margin-top:12px!important;font-size:13px;line-height:1.6;color:var(--muted)}
+.sources a{color:inherit;text-underline-offset:3px}
 /* lab */
 .sl{display:flex;justify-content:space-between;gap:10px;font-weight:700;margin-top:12px}
 .sl span{font-variant-numeric:tabular-nums;color:var(--warm)}
@@ -127,9 +130,9 @@ input[type=range]{width:100%;height:36px;accent-color:var(--warm);cursor:pointer
 .seg{display:flex;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
 .seg button{flex:1 1 0;min-width:96px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer}
 .seg button.sel{background:var(--btn);color:var(--btnInk);border-color:var(--btn)}
-.ro{display:grid;grid-template-columns:auto 1fr;margin:14px 0 10px;font-size:15px;border-top:1px solid var(--line)}
+.ro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);margin:14px 0 10px;font-size:15px;border-top:1px solid var(--line)}
 .ro span{padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.ro span:nth-child(odd){color:var(--muted);padding-right:16px;white-space:nowrap}
+.ro span:nth-child(odd){color:var(--muted);padding-right:16px}
 .note{font-size:15px;padding:10px 12px;border-radius:12px;background:var(--panel);border-left:4px solid var(--hi)}
 /* table */
 .cmp{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;margin-top:4px;font-variant-numeric:tabular-nums}
@@ -140,6 +143,7 @@ input[type=range]{width:100%;height:36px;accent-color:var(--warm);cursor:pointer
 .cmp tbody tr.on{opacity:1}
 .cmp .eq{font-weight:700;color:var(--warm)}
 .cmp3 tbody tr{opacity:1}
+.cmp3 tbody th{white-space:normal}
 .cmp3{font-size:13px;margin-top:6px}
 .cmp3 td{transition:opacity .4s}
 .cmp3 td.off{opacity:.12}
@@ -342,7 +346,7 @@ const BUD = { arrows: [] };
 const ARW = [
   { ly: 'in', x: 130, y0: 34, y1: YA0, v: 100, c: SW, t: 'space', L: [148, 132, '100', ['태양 복사']] },
   { ly: 'refl', x: 214, y0: 220, y1: 92, v: 25, c: SW, t: 'space', L: [227, 132, '25', ['구름·대기', '반사']] },
-  { ly: 'refl', x: 300, y0: YG, y1: 92, v: 5, c: SW, t: 'space surf', L: [312, 360, '5', ['지표', '반사']] },
+  { ly: 'refl', x: 300, y0: YG, y1: 92, v: 5, c: SW, t: 'space', L: [312, 360, '5', ['지표', '반사']] },
   { ly: 'absA', x: 378, y0: YA0, y1: YM, v: 25, c: SW, t: 'atm', L: [392, 218, '25', ['대기', '흡수']], glow: 1 },
   { ly: 'absS', x: 458, y0: YA0, y1: YG, v: 45, c: SW, t: 'surf', L: [474, 360, '45', ['지표', '흡수']] },
   { ly: 'sr', x: 556, y0: YG, y1: YM, v: 100, c: LW, t: 'surf atm', L: [574, 360, '100', ['대기가', '흡수']], glow: 1 },
@@ -431,8 +435,8 @@ function buildSpec() {
     return p;
   };
   const OX = [28, 512];
-  panel(OX[0], '대기가 없다면', 'sL');
-  panel(OX[1], '대기가 있다면', 'sR');
+  panel(OX[0], '온실 효과가 없다면', 'sL');
+  panel(OX[1], '온실 효과가 있다면', 'sR');
   // 왼쪽: 대기 없음
   const L = lyr('sL', g);
   sun(L, OX[0] + 44, 92, 16);
@@ -448,7 +452,7 @@ function buildSpec() {
   tx(R, OX[1] + 14, 210, '대기', 'ts', 14, 'start');
   sun(R, OX[1] + 44, 92, 16);
   [0, 1, 2].forEach(i => el('line', { x1: OX[1] + 80 + i * 40, y1: 100, x2: OX[1] + 130 + i * 40, y2: 428, stroke: '#ffd166', 'stroke-width': 4, class: 'ray' }, R));
-  tx(R, OX[1] + 150, 470, '태양 복사는 통과', 'tw', 14);
+  tx(R, OX[1] + 150, 470, '태양 복사', 'tw', 14);
   [[260, 268, 'co2'], [330, 238, 'h2o'], [395, 282, 'co2'], [210, 222, 'h2o']].forEach(m => molecule(R, OX[1] + m[0], m[1], m[2], .9));
   const I = lyr('sIR', g);
   [[260, 268], [330, 238]].forEach(m => {
@@ -457,7 +461,7 @@ function buildSpec() {
     el('path', { d: wave(x + 10, m[1] + 12, x + 46, 426, 6, 20), fill: 'none', stroke: '#ff6a4d', 'stroke-width': 3, class: 'ray', opacity: .9 }, I);
     el('path', { d: wave(x - 6, m[1] - 14, x - 30, 84, 6, 20), fill: 'none', stroke: '#ff6a4d', 'stroke-width': 3, class: 'ray', opacity: .9 }, I);
   });
-  tx(I, OX[1] + 300, 470, '지표 복사 흡수 → 사방으로 다시 방출', 'tw', 14);
+  tx(I, OX[1] + 230, 490, '지표 복사 흡수 → 사방으로 다시 방출', 'tw', 14);
   tx(I, OX[1] + 330, 352, '일부가 지표로 돌아옴', 'ts', 14);
   const TT = lyr('sT', g);
   const t1 = thermo(TT, OX[1] + 425, 210, 380, 16); t1.set((15 + 30) / 60);
@@ -470,8 +474,8 @@ function buildSpec() {
 }
 
 /* ================= 이산화 탄소와 기온 그래프 ================= */
-// NOAA 마우나로아 관측소 연평균 CO₂ (ppm), WMO 지구 평균 기온 (1850~1900년 대비)
-const CO2 = [[1960, 316.9], [1965, 320.0], [1970, 325.7], [1975, 331.1], [1980, 338.9], [1985, 346.4], [1990, 354.5], [1995, 360.8], [2000, 369.7], [2005, 379.8], [2010, 389.9], [2015, 401.0], [2020, 414.2], [2024, 424.6]];
+// NOAA 연평균 CO₂ (2026-10-09 공개판), 기온은 IPCC(2011~2020)·WMO(2024·2025), 1850~1900년 대비.
+const CO2 = [[1960, 316.9], [1965, 320.0], [1970, 325.7], [1975, 331.1], [1980, 338.8], [1985, 346.4], [1990, 354.5], [1995, 361.0], [2000, 369.7], [2005, 380.0], [2010, 390.1], [2015, 401.0], [2020, 414.2], [2024, 424.6]];
 const TMP = [['2011~2020 평균', 1.09], ['2024년', 1.55], ['2025년', 1.43]];
 function buildGraph() {
   const g = gGraph;
@@ -498,19 +502,20 @@ function buildGraph() {
   const bx = 650, bw = 300, YT = v => 470 - v / 2 * 360;
   tx(Tg, bx, 50, '지구 평균 기온 상승 (°C)', 'tq', 18, 'start');
   tx(Tg, bx, 72, '1850~1900년 평균과 비교', 'tq', 13, 'start').setAttribute('opacity', .75);
+  tx(Tg, bx, 94, '빨간 점선: +1.5 °C', 'tq', 12, 'start').setAttribute('fill', '#b33225');
   [0, .5, 1, 1.5, 2].forEach(v => { el('line', { x1: bx, y1: YT(v), x2: bx + bw, y2: YT(v), stroke: '#d5dde5' }, Tg); tx(Tg, bx - 8, YT(v) + 5, v.toFixed(1), 'tq num', 13, 'end'); });
   el('line', { x1: bx, y1: YT(1.5), x2: bx + bw, y2: YT(1.5), stroke: '#d9412f', 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }, Tg);
   TMP.forEach((q, i) => {
     const x = bx + 20 + i * 96, h = 470 - YT(q[1]);
     el('rect', { x, y: YT(q[1]), width: 64, height: h, rx: 4, fill: i ? '#d9412f' : '#e98a6b' }, Tg);
-    tx(Tg, x + 32, YT(q[1]) - 8, '+' + q[1].toFixed(2), 'tq num', 15);
+    tx(Tg, x + 32, YT(q[1]) - 20, '+' + q[1].toFixed(2), 'tq num', 15);
     tx(Tg, x + 32, 494, q[0], 'tq', 13);
   });
   el('line', { x1: bx, y1: 470, x2: bx + bw, y2: 470, stroke: '#14283c', 'stroke-width': 1.5 }, Tg);
   const N = lyr('gN', g);
   el('rect', { x: 92, y: 512, width: 858, height: 36, rx: 10, fill: '#14283c' }, N);
   tx(N, 521, 536, '온실 기체 증가 → 온실 효과 강화 → 지구 평균 기온 상승: 지구 온난화', 'tp', 16);
-  tx(g, 950, 26, '자료: NOAA 마우나로아 관측소 연평균, WMO', 'tq', 12, 'end').setAttribute('opacity', .7);
+  tx(g, 950, 26, '자료: CO₂ NOAA(마우나로아), 기온 IPCC·WMO', 'tq', 12, 'end').setAttribute('opacity', .7);
 }
 
 /* ================= 되먹임 ================= */
@@ -542,10 +547,10 @@ function buildLoop() {
   tx(A, c[0], c[1] + 6, '양(+)의 되먹임', 'tw', 18);
   const B = lyr('L2', g);
   tx(B, 820, 40, '수증기 되먹임', 'tw', 19);
-  const Q = [[820, 110, '기온 상승', '#d9412f'], [900, 400, '수증기 증가', '#2f7fc1'], [740, 400, '온실 효과 강화', '#d9412f']];
+  const Q = [[820, 110, '기온 상승', '#d9412f'], [920, 400, '수증기 증가', '#2f7fc1'], [720, 400, '온실 효과 강화', '#d9412f']];
   for (let i = 0; i < 3; i++) {
     const a = Q[i], b = Q[(i + 1) % 3];
-    const off = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy); return [p[0] + dx / L * 60, p[1] + dy / L * 40]; };
+    const off = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy); return [p[0] + dx / L * 80, p[1] + dy / L * 45]; };
     arc(B, off(a, b), off(b, a), -.2);
   }
   Q.forEach(p => node(B, p[0], p[1], p[2], p[3], 146));
@@ -560,6 +565,12 @@ function labCalc(e, a) {
   const abs = (1 - a) * 100, Es = abs * 2 / (2 - e);
   return { Ts: Ts - 273.15, abs, refl: a * 100, Es, atmIn: e * Es, back: e * Es / 2, up: e * Es / 2, win: (1 - e) * Es };
 }
+// 표시값을 0.1 단위의 정수로 맞춰 각 경로의 합계를 보존한다. 물리 계산의 원값은 유지한다.
+function labDisplay(r) {
+  const abs = Math.round(r.abs * 10), Es = Math.round(r.Es * 10), back = Es - abs;
+  return { abs, Es, refl: 1000 - abs, atmIn: 2 * back, back, up: back, win: abs - back };
+}
+const flowText = tenths => (tenths / 10).toFixed(1);
 const LB = {};
 function buildLab() {
   const g = gLab;
@@ -579,6 +590,7 @@ function buildLab() {
   };
   LB.T = {};
   [['in', 120, 150], ['refl', 196, 400], ['es', 292, 400], ['win', 380, 150], ['back', 470, 400], ['up', 560, 150]].forEach(q => { LB.T[q[0]] = tx(g, q[1], q[2], '', 'ts num', 20, 'start'); });
+  [[120, '태양 복사'], [196, '반사'], [292, '대기 흡수'], [380, '지표→우주'], [470, '대기→지표'], [560, '대기→우주']].forEach(q => tx(g, q[0], 516, q[1], 'tw', 12));
   tx(g, 300, 548, '숫자: 들어오는 태양 복사를 100으로 한 값 (단순 모형)', 'tw', 13).setAttribute('opacity', .85);
   // 온도계
   const yT = v => 430 - (v + 30) / 70 * 340;
@@ -586,13 +598,13 @@ function buildLab() {
   el('circle', { cx: 794, cy: 470, r: 32, fill: '#d9412f', stroke: '#9fb3c6', 'stroke-width': 2 }, g);
   LB.fill = el('rect', { x: 784, width: 20, rx: 10, fill: '#d9412f' }, g);
   for (let v = -30; v <= 40; v += 10) { el('line', { x1: 816, y1: yT(v), x2: 828, y2: yT(v), stroke: '#9fb3c6', 'stroke-width': 2 }, g); tx(g, 836, yT(v) + 5, (v > 0 ? '+' : '') + v, 'tw num', 13, 'start'); }
-  [[-18, '대기 없음 −18 °C'], [15, '현재 지구 15 °C']].forEach(q => { el('line', { x1: 690, y1: yT(q[0]), x2: 776, y2: yT(q[0]), stroke: '#ffd166', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, g); tx(g, 686, yT(q[0]) + 5, q[1], 'tw', 13, 'end'); });
+  [[-18, '온실 효과 없음 −18 °C'], [15, '기준 모형 15 °C']].forEach(q => { el('line', { x1: 690, y1: yT(q[0]), x2: 776, y2: yT(q[0]), stroke: '#ffd166', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, g); tx(g, 686, yT(q[0]) + 5, q[1], 'tw', 13, 'end'); });
   LB.yT = yT;
-  LB.val = tx(g, 900, 300, '', 'tw num', 34);
-  tx(g, 900, 262, '지표 평균 기온', 'tw', 15);
+  LB.val = tx(g, 900, 533, '', 'tw num', 34);
+  tx(g, 900, 498, '모형의 평형 기온', 'tw', 15);
 }
 function drawLab() {
-  const r = labCalc(LAB.e, LAB.a), A = LB.A;
+  const r = labCalc(LAB.e, LAB.a), d = labDisplay(r), A = LB.A;
   A.in.set([[120, 30], [120, 428]], 100);
   A.refl.set([[196, 428], [196, 96]], r.refl);
   A.es.set([[292, 428], [292, 248]], r.atmIn);
@@ -601,11 +613,11 @@ function drawLab() {
   A.up.set([[560, 248], [560, 96]], r.up);
   const w = v => (6 + v * .26) / 2 + 8;
   LB.T.in.textContent = '100'; LB.T.in.setAttribute('x', 120 + w(100));
-  LB.T.refl.textContent = Math.round(r.refl); LB.T.refl.setAttribute('x', 196 + w(r.refl));
-  LB.T.es.textContent = Math.round(r.atmIn); LB.T.es.setAttribute('x', 292 + w(r.atmIn));
-  LB.T.win.textContent = Math.round(r.win); LB.T.win.setAttribute('x', 380 + w(r.win));
-  LB.T.back.textContent = Math.round(r.back); LB.T.back.setAttribute('x', 470 + w(r.back));
-  LB.T.up.textContent = Math.round(r.up); LB.T.up.setAttribute('x', 560 + w(r.up));
+  LB.T.refl.textContent = flowText(d.refl); LB.T.refl.setAttribute('x', 196 + w(r.refl));
+  LB.T.es.textContent = flowText(d.atmIn); LB.T.es.setAttribute('x', 292 + w(r.atmIn));
+  LB.T.win.textContent = flowText(d.win); LB.T.win.setAttribute('x', 380 + w(r.win));
+  LB.T.back.textContent = flowText(d.back); LB.T.back.setAttribute('x', 470 + w(r.back));
+  LB.T.up.textContent = flowText(d.up); LB.T.up.setAttribute('x', 560 + w(r.up));
   [A.es, A.back, A.up].forEach(a => a.g.style.opacity = LAB.e < .02 ? 0 : 1);
   LB.T.es.style.opacity = LB.T.back.style.opacity = LB.T.up.style.opacity = LAB.e < .02 ? 0 : 1;
   LB.atm.setAttribute('opacity', f1(LAB.e * .55 * 100) / 100);
@@ -613,7 +625,7 @@ function drawLab() {
   const top = LB.yT(clamp(r.Ts, -30, 40));
   LB.fill.setAttribute('y', f1(top)); LB.fill.setAttribute('height', f1(470 - top));
   LB.val.textContent = (r.Ts >= 0 ? '' : '−') + Math.abs(r.Ts).toFixed(1) + ' °C';
-  return r;
+  return Object.assign(r, { display: d });
 }
 
 
@@ -621,7 +633,7 @@ function drawLab() {
 // 굵기 차이는 잘 보이도록 과장했다. 숫자는 열수지 그림(태양 복사 100 기준)의 값.
 const CP = [
   { ly: 'c1', t: '① 복사 평형', atm: .3, mol: 5, v: { es: 104, back: 88, out: 70 }, lab: { es: '104', back: '88', out: '70' }, hi: [], T: .52, Tl: '15 °C', bal: '흡수 70 = 방출 70', ok: 1 },
-  { ly: 'c2', t: '② 온실 기체 증가 직후', atm: .62, mol: 14, v: { es: 104, back: 112, out: 46 }, lab: { es: '같음', back: '증가', out: '감소' }, hi: ['back', 'out'], T: .52, Tl: '그대로', bal: '흡수 70 > 방출', ok: 0 },
+  { ly: 'c2', t: '② 온실 기체 증가 직후', atm: .62, mol: 14, v: { es: 104, back: 112, out: 46 }, lab: { es: '같음', back: '증가', out: '감소' }, hi: ['back', 'out'], T: .52, Tl: '아직 같음', bal: '흡수 70 > 방출', ok: 0 },
   { ly: 'c3', t: '③ 새로운 복사 평형', atm: .62, mol: 14, v: { es: 128, back: 120, out: 70 }, lab: { es: '증가', back: '증가', out: '70' }, hi: ['es', 'back'], T: .74, Tl: '더 높음', bal: '흡수 70 = 방출 70', ok: 1 }
 ];
 function buildCmp() {
@@ -645,15 +657,27 @@ function buildCmp() {
     if (P.hi.includes('es')) hi(col.es, 396, 236);
     if (P.hi.includes('back')) hi(col.back, 236, 396);
     if (P.hi.includes('out')) hi(col.out, 236, 100);
-    arrow(pg, [[col.sun, 64], [col.sun, 402]], 70, SW, '');
+    // 지구 전체 흡수 70은 대기 25와 지표 45로 나누어 도착한다.
+    arrow(pg, [[col.sun, 64], [col.sun, 166]], 70, SW, '');
+    arrow(pg, [[col.sun, 166], [col.sun, 242]], 25, SW, '');
+    arrow(pg, [[col.sun, 166], [col.sun + 24, 166], [col.sun + 24, 402]], 45, SW, '');
+    tx(pg, col.sun - 4, 265, '대기 25', 'ts', 10);
+    tx(pg, col.sun + 24, 373, '지표 45', 'ts', 10);
     arrow(pg, [[col.es, 402], [col.es, 232]], sc(P.v.es), LW, '');
     arrow(pg, [[col.back, 232], [col.back, 402]], sc(P.v.back), LW, '');
-    arrow(pg, [[col.out, 232], [col.out, 66]], sc(P.v.out), LW, '');
+    // 대기·구름의 방출과 지표의 직접 방출을 합친 지구 전체의 우주 방출.
+    // ②·③의 구성별 수치는 정하지 않고 합계의 변화만 비교한다.
+    const joinY = 178;
+    arrow(pg, [[col.out, 232], [col.out, joinY]], 66, LW, '');
+    arrow(pg, [[col.out + 28, 402], [col.out + 28, joinY], [col.out, joinY]], 4, LW, '');
+    arrow(pg, [[col.out, joinY], [col.out, 66]], sc(P.v.out), LW, '');
+    tx(pg, col.out - 12, 220, i === 0 ? '대기 66' : '대기·구름', 'ts', 10);
+    tx(pg, col.out + 27, 354, i === 0 ? '직접 4' : '지표 직접', 'ts', 10);
     const lb = (x, y, num, n1, n2) => { tx(pg, x, y, num, 'tw num', 16); tx(pg, x, 434, n1, 'tw', 11); tx(pg, x, 448, n2, 'tw', 11); };
-    lb(col.sun, 250, '70', '흡수한', '태양 복사');
+    lb(col.sun, 142, '70', '지구 전체', '태양 흡수');
     lb(col.es, 322, P.lab.es, '지표', '복사');
     lb(col.back, 322, P.lab.back, '대기', '→ 지표');
-    lb(col.out, 168, P.lab.out, '우주로', '지구 복사');
+    lb(col.out, 142, P.lab.out, '지구 전체', '우주 방출');
     const th = thermo(pg, ox + 288, 250, 380, 12); th.set(P.T);
     tx(pg, ox + 288, 240, P.Tl, 'ts', 12);
     const bw = W - 20;
@@ -663,27 +687,27 @@ function buildCmp() {
   const W2 = lyr('c2w', g), ox2 = X0 + W + GAP;
   el('rect', { x: ox2 + 196, y: 400, width: 112, height: 0, fill: 'none' }, W2);
   el('path', { d: `M${ox2 + 300},382L${ox2 + 300},262`, stroke: '#ff3b1f', 'stroke-width': 4, 'marker-end': 'url(#ahR)', fill: 'none', class: 'ray' }, W2);
-  el('rect', { x: ox2 + 60, y: 74, width: 150, height: 28, rx: 14, fill: '#d9412f' }, W2);
-  tx(W2, ox2 + 135, 94, '남는 에너지 → 온도 ↑', 'tp', 13);
+  el('rect', { x: ox2 + 58, y: 74, width: 192, height: 28, rx: 14, fill: '#d9412f' }, W2);
+  tx(W2, ox2 + 154, 94, '이후: 에너지 축적 → 온도 ↑', 'tp', 12);
   const N = lyr('cmpN', g);
   el('rect', { x: 13, y: 522, width: 974, height: 32, rx: 10, fill: 'rgba(255,255,255,.08)', stroke: 'rgba(255,209,102,.6)' }, N);
   tx(N, 500, 543, '①과 ③은 모두 복사 평형 · ③은 온실 효과가 더 커서 더 높은 온도에서 평형을 이룬다', 'tw', 15);
-  tx(g, 987, 18, '화살표 굵기 차이는 잘 보이도록 과장했다', 'tw', 11, 'end').setAttribute('opacity', .7);
+  tx(g, 987, 18, '반사 30 생략 · 화살표 굵기는 개념 설명을 위해 과장', 'tw', 11, 'end').setAttribute('opacity', .7);
   const mk = el('marker', { id: 'ahR', viewBox: '0 0 10 10', refX: 6, refY: 5, markerWidth: 4, markerHeight: 4, orient: 'auto' }, defs);
   el('path', { d: 'M0,0L10,5L0,10Z', fill: '#ff3b1f' }, mk);
 }
 
 
 /* ================= 줄어드는 북극 바다 얼음 ================= */
-// NSIDC 해빙 지수: 9월 해빙 면적 기간 평균, 해마다 가장 작았던 날의 면적
+// NOAA Arctic Report Card 2020: 각 해 최소 해빙 범위의 기간 평균. NSIDC 최소값은 5일 평균 기준.
 const ICEP = [['1979~1992년', 6.85], ['1993~2006년', 6.13], ['2007~2020년', 4.44]];
-const ICEM = [['2012년', 3.39, '관측 이래 최저'], ['2024년', 4.28, ''], ['2025년', 4.60, '']];
+const ICEM = [['2012년', 3.39, '관측 이래 최저'], ['2024년', 4.25, ''], ['2025년', 4.60, '']];
 function buildIce() {
   const g = gIce;
   el('rect', { x: 0, y: 0, width: 1000, height: 560, fill: '#f6f8fa' }, g);
   const Y = v => 470 - v / 8 * 380;
   const B = lyr('iB', g);
-  tx(B, 70, 46, '북극해의 9월 해빙 면적 (백만 km²)', 'tq', 18, 'start');
+  tx(B, 70, 46, '북극해의 최소 해빙 범위 (백만 km²)', 'tq', 18, 'start');
   for (let v = 0; v <= 8; v += 2) { el('line', { x1: 70, y1: Y(v), x2: 560, y2: Y(v), stroke: '#d5dde5' }, B); tx(B, 60, Y(v) + 5, String(v), 'tq num', 13, 'end'); }
   ICEP.forEach((q, i) => {
     const x = 92 + i * 104;
@@ -691,7 +715,7 @@ function buildIce() {
     tx(B, x + 38, Y(q[1]) - 8, q[1].toFixed(2), 'tq num', 15);
     tx(B, x + 38, 494, q[0], 'tq', 13);
   });
-  tx(B, 206, 516, '9월 평균 면적의 기간 평균', 'tq', 13).setAttribute('opacity', .75);
+  tx(B, 206, 516, '각 해 최솟값의 기간 평균', 'tq', 13).setAttribute('opacity', .75);
   el('line', { x1: 70, y1: 470, x2: 560, y2: 470, stroke: '#14283c', 'stroke-width': 1.5 }, B);
   const M = lyr('iM', g);
   el('line', { x1: 412, y1: 80, x2: 412, y2: 500, stroke: '#c3ccd5', 'stroke-dasharray': '4 4' }, M);
@@ -701,11 +725,12 @@ function buildIce() {
     tx(M, x, Y(q[1]) - 14, q[1].toFixed(2), 'tq num', 13);
     tx(M, x, 494, q[0], 'tq', 12);
   });
-  tx(M, 488, 516, '해마다 가장 작았던 날', 'tq', 13).setAttribute('opacity', .75);
+  tx(M, 488, 516, '각 해 최솟값 (5일 평균)', 'tq', 12).setAttribute('opacity', .75);
   tx(M, 452, Y(3.39) + 26, '관측 이래 최저', 'tq', 12, 'start').setAttribute('fill', '#d9412f');
   const A = lyr('iA', g);
   const ax = 620;
   tx(A, ax, 46, '표면의 반사율', 'tq', 18, 'start');
+  tx(A, ax, 64, '표면 조건에 따라 달라지는 대표값', 'tq', 11, 'start').setAttribute('opacity', .75);
   const S = [['눈', '80~90 %', .85, '#ffffff'], ['바다 얼음', '50~70 %', .6, '#dcebf6'], ['바다', '약 6 %', .06, '#1f5e94']];
   S.forEach((q, i) => {
     const x = ax + 8 + i * 118;
@@ -717,7 +742,7 @@ function buildIce() {
     else tx(A, x + 72, 360, '거의 흡수', 'tq', 12);
   });
   tx(A, ax + 186, 82, '들어오는 햇빛은 같고, 되돌아가는 양이 다르다', 'tq', 13).setAttribute('opacity', .8);
-  tx(g, 980, 548, '자료: 미국 국립 설빙 자료 센터(NSIDC)', 'tq', 12, 'end').setAttribute('opacity', .7);
+  tx(g, 980, 548, '자료: NOAA·NSIDC·NASA · 해빙 범위(extent)', 'tq', 12, 'end').setAttribute('opacity', .7);
 }
 
 /* ================= 슬라이드 ================= */
@@ -726,7 +751,7 @@ const SLIDES = [
   { ch: '들어가며', scene: 'bud', base: { ly: SOL.concat(TER) }, cover: true, steps: [] },
   {
     ch: '복사 평형', title: '들어온 만큼 내보낸다', scene: 'bud', base: { ly: [] },
-    intro: '지구에 들어오는 태양 복사 에너지를 100이라고 하자. 그림은 지구 전체를 1년 동안 평균한 모습이다.',
+    intro: '지구에 들어오는 태양 복사 에너지를 100이라고 하자. 그림은 복사 평형을 가정한 지구 전체의 연평균 모형이며, 수치는 입사 태양 복사에 대한 상대량이다.',
     steps: [
       { ly: ['in'], t: '태양 복사 에너지는 주로 파장이 짧은 가시광선 영역으로 지구에 들어온다.' },
       { ly: ['eq'], t: '지구는 태양 복사의 일부를 반사하고, 나머지는 흡수했다가 파장이 긴 적외선 형태의 <b>지구 복사</b>로 우주에 내보낸다.' },
@@ -771,41 +796,44 @@ const SLIDES = [
   },
   {
     ch: '온실 효과', title: '대기가 지표를 데운다', scene: 'spec', base: { ly: [] },
-    intro: '대기가 없는 지구와 대기가 있는 지구를 비교해 보자.',
+    intro: '지구의 반사율을 30 %로 유지한 채, 온실 효과가 없을 때와 있을 때를 비교하는 단순 모형이다.',
+    sources: [['NASA: 온실 효과의 비교 조건', 'https://www.giss.nasa.gov/research/briefs/2010_schmidt_05/']],
     steps: [
-      { ly: ['sL'], t: '대기가 없으면 지표가 방출한 지표 복사가 곧장 우주로 빠져나간다. 이때 지구의 평균 기온은 약 −18 °C가 된다.' },
-      { ly: ['sR'], t: '대기는 파장이 짧은 태양 복사를 대부분 통과시킨다.' },
+      { ly: ['sL'], t: '반사율이 같고 온실 효과가 없다고 가정하면 지표 복사는 곧장 우주로 빠져나간다. 이때 모형에서 구한 지표의 평형 온도는 약 −18 °C다.' },
+      { ly: ['sR'], t: '온실 기체는 태양 복사의 가시광선 영역을 대체로 잘 통과시킨다. 다만 태양 복사 전체가 모두 통과하는 것은 아니며, 일부는 대기·구름에 흡수되거나 반사된다.' },
       { ly: ['sIR'], t: '그러나 파장이 긴 지표 복사는 대기 중의 수증기, 이산화 탄소 같은 기체가 잘 흡수한다. 이 기체들은 흡수한 에너지를 다시 사방으로 방출하고, 그 일부가 지표로 돌아온다.' },
-      { ly: ['sT'], t: '그래서 실제 지구의 평균 기온은 약 15 °C로, 대기가 없을 때보다 약 33 °C 높다. 이처럼 대기가 지구 복사 에너지를 흡수했다가 다시 방출하여 지표의 온도를 높이는 현상을 <b>온실 효과</b>라고 한다.' },
+      { ly: ['sT'], t: '지구의 평균 기온은 대표값으로 약 15 °C이며, 같은 반사율에서 온실 효과가 없는 모형보다 약 33 °C 높다. 이처럼 대기가 지구 복사 에너지를 흡수했다가 다시 방출하여 지표의 온도를 높이는 현상을 <b>온실 효과</b>라고 한다.' },
       { ly: ['sG'], t: '지구 복사 에너지를 흡수하는 기체를 <b>온실 기체</b>라고 한다. 열수지 그림에서 대기가 지표로 되돌려 보내는 88이 온실 효과가 드러나는 부분이다.' }
     ]
   },
   {
     ch: '지구 온난화', title: '늘어나는 이산화 탄소', scene: 'graph', base: { ly: [] },
     intro: '산업 혁명 이후 사람들은 석탄, 석유 같은 화석 연료를 많이 쓰고 숲을 없애 왔다.',
+    sources: [['NOAA: 마우나로아 연평균 CO₂', 'https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt'], ['IPCC: 2011~2020년', 'https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/'], ['WMO: 2024·2025년', 'https://wmo.int/news/media-centre/earths-climate-swings-increasingly-out-of-balance']],
     steps: [
       { ly: ['gC'], t: '화석 연료를 태우면 이산화 탄소가 나온다. 하와이 마우나로아 관측소의 대기 중 이산화 탄소 농도는 1960년 약 317 ppm에서 2024년 약 425 ppm으로 늘었다. 산업화 이전에는 약 280 ppm이었다.' },
-      { ly: ['gT'], t: '지구의 평균 기온도 올랐다. 세계 기상 기구(WMO)에 따르면 2024년은 산업화 이전(1850~1900년)보다 약 1.55 °C 높아 관측 이래 가장 더운 해였고, 2025년도 약 1.43 °C 높았다.' },
+      { ly: ['gT'], t: '지구의 평균 기온도 올랐다. IPCC의 2011~2020년 평균은 산업화 이전(1850~1900년)보다 1.09 °C 높았다. 세계 기상 기구(WMO)에 따르면 2024년은 약 1.55 °C 높아 관측 이래 가장 더운 해였고, 2025년도 약 1.43 °C 높았다. 단일 연도의 1.5 °C 초과와 파리 협정의 장기 평균 온도 목표 초과는 구별해야 한다.' },
       { ly: ['gN'], t: '온실 기체가 늘어나 온실 효과가 강해지면서 지구의 평균 기온이 높아지는 현상을 <b>지구 온난화</b>라고 한다.' }
     ]
   },
   {
     ch: '지구 온난화', title: '복사 평형과 지구 온난화 비교', scene: 'cmp3', base: { ly: [] }, cmpTable: true,
-    intro: '온실 기체가 늘어날 때 지구의 열수지가 어떻게 바뀌는지 세 단계로 나누어 비교해 보자.',
+    intro: '온실 기체가 늘어날 때 지구의 열수지를 세 단계로 비교해 보자. 태양 복사 유입량과 지구 반사율은 일정하며, 증가한 온실 기체의 양은 이후 일정하게 유지된다고 가정한다.',
     steps: [
       { ly: ['c1'], t: '<b>① 복사 평형</b>: 지구가 흡수하는 태양 복사 70과 우주로 나가는 지구 복사 70이 같다. 지표 온도는 일정하게 유지된다.' },
-      { ly: ['c2'], t: '<b>② 온실 기체 증가 직후</b>: 지표 복사 에너지(104)는 그대로지만, 그중 대기가 흡수하는 양이 늘고 대기가 지표로 보내는 에너지도 늘어난다. 대기를 빠져나가 우주로 가는 지구 복사는 70보다 적어진다.' },
-      { ly: ['c2w'], t: '이때 지구는 흡수하는 에너지(70)가 방출하는 에너지보다 많다. 남는 에너지만큼 지표와 대기의 온도가 올라간다.' },
-      { ly: ['c3'], t: '<b>③ 새로운 복사 평형</b>: 온도가 오르면 지표 복사가 커지고, 우주로 나가는 지구 복사도 늘어 다시 70이 된다. 흡수량과 방출량이 다시 같아지지만 지표 온도는 ①보다 높다.' },
+      { ly: ['c2'], t: '<b>② 온실 기체 증가 직후</b>: 지표 온도가 아직 변하기 전에는 지표 복사 에너지(104)가 거의 같다. 그중 대기가 흡수하는 양과 대기가 지표로 보내는 에너지는 늘고, 지구 전체가 우주로 방출하는 지구 복사는 70보다 적어진다.' },
+      { ly: ['c2w'], t: '이후에는 흡수량(70)이 우주 방출량보다 많아 남는 에너지가 해양을 포함한 지구계에 축적된다. 지표와 대류권의 온도가 상승하고 지표 복사도 증가한다.' },
+      { ly: ['c3'], t: '<b>③ 새로운 복사 평형</b>: 충분한 시간이 지나면 온도 상승에 따라 우주로 나가는 지구 복사가 늘어 다시 70이 된다. 흡수량과 방출량이 같아지지만 지표 온도는 ①보다 높다. 실제 현재의 지구는 에너지 불균형으로 온난화가 진행 중이다.' },
       { ly: ['cmpN'], t: '①과 ③은 모두 복사 평형 상태다. 차이는 평형을 이루는 온도이며, ③에서는 지표 복사, 그중 대기가 흡수하는 양, 대기가 지표로 보내는 에너지가 모두 ①보다 크다.' }
     ]
   },
   {
     ch: '지구 온난화', title: '줄어드는 북극의 바다 얼음', scene: 'ice', base: { ly: [] },
-    intro: '북극해는 겨울에 얼어붙었다가 여름이 끝나는 9월에 얼음 면적이 가장 작아진다. 위성으로 관측한 9월의 얼음 면적을 보자.',
+    intro: '북극해의 해빙은 대체로 9월에 가장 적다. 여기서 해빙 범위(extent)는 얼음 피복률이 15 % 이상인 구역의 전체 면적이며, 얼음만의 실제 피복 면적과는 다르다. 각 해의 최솟값은 5일 평균 기준이다.',
+    sources: [['NASA·NOAA: 기간별 최소값 평균', 'https://science.nasa.gov/climate-change/faq/how-is-earths-sea-ice-faring-in-our-warming-world/'], ['NSIDC: 최소값·개정값·추세', 'https://nsidc.org/sea-ice-today/analyses/2025-arctic-sea-ice-minimum-squeezes-ten-lowest-minimums']],
     steps: [
-      { ly: ['iB'], t: '9월의 북극해 해빙 면적은 1979~1992년 평균 약 685만 km²에서 2007~2020년 평균 약 444만 km²로 줄었다. 10년마다 약 12 %씩 줄어든 셈이다.' },
-      { ly: ['iM'], t: '해마다 얼음이 가장 작았던 날의 면적은 2012년에 약 339만 km²로 관측 이래 가장 작았다. 2007년부터 2024년까지 18번의 9월이 모두 관측 사상 가장 작은 18번에 들었다.' },
+      { ly: ['iB'], t: '각 해 최소 해빙 범위의 기간 평균은 1979~1992년 약 685만 km²에서 2007~2020년 약 444만 km²로 줄었다. NSIDC의 1979~2025년 선형 추세는 1981~2010년 평균 대비 10년당 약 12.1 % 감소다. 직전 10년 값에서 매번 12.1 %씩 줄어든다는 뜻은 아니다.' },
+      { ly: ['iM'], t: '2012년 최솟값은 약 339만 km²로 관측 이래 가장 작았다. 2024년 최솟값은 최종 분석에서 약 425만 km²로 개정되었고, 2025년은 약 460만 km²다. 2007~2025년의 19개 최솟값은 모두 관측 이래 가장 작은 19개에 들었다.' },
       { ly: ['iA'], t: '눈과 얼음은 햇빛을 많이 반사하지만, 바다는 대부분 흡수한다. 얼음이 녹아 바다가 드러나면 지표의 반사율이 작아진다.' }
     ]
   },
@@ -814,7 +842,7 @@ const SLIDES = [
     intro: '어떤 변화가 그 변화를 더 크게 만드는 과정을 <b>양(+)의 되먹임</b>이라고 한다.',
     steps: [
       { ly: ['L1'], t: '기온이 오르면 극지방의 눈과 얼음(빙하, 해빙)이 녹는다. 하얀 눈과 얼음이 사라진 자리에 어두운 바다와 땅이 드러나 지표의 반사율이 낮아진다. 그러면 지표가 흡수하는 태양 복사 에너지가 많아져 기온이 더 오른다.' },
-      { ly: ['L2'], t: '기온이 오르면 바다에서 증발하는 수증기도 많아진다. 수증기는 온실 기체이므로 온실 효과가 더 강해진다.' }
+      { ly: ['L2'], t: '기온이 오르면 증발이 활발해지고 대기 중 수증기량이 증가하는 경향이 있다. 수증기는 온실 기체이므로 온실 효과를 더 강하게 해 온난화를 증폭한다.' }
     ]
   },
   { ch: '실험', title: '직접 바꿔 보기', scene: 'lab', lab: true, interactive: true, steps: [] },
@@ -850,14 +878,14 @@ const QUIZ = [
     ly: ['in', 'refl'], lyA: ['bR'], f: null
   },
   {
-    q: '대기 중 온실 기체의 양이 늘어날 때 나타나는 변화에 대한 설명으로 옳은 것만을 〈보기〉에서 있는 대로 고른 것은?',
-    bogi: ['ㄱ. 지표 복사 에너지 중 대기가 흡수하는 양이 증가한다.', 'ㄴ. 대기가 지표로 방출하는 에너지가 감소한다.', 'ㄷ. 지구는 이전보다 높은 온도에서 복사 평형을 이룬다.'],
+    q: '태양 복사 유입량과 지구 반사율이 일정하며, 온실 기체의 양이 증가한 뒤 그 양이 일정하게 유지된다고 하자. 이때의 변화에 대한 설명으로 옳은 것만을 〈보기〉에서 있는 대로 고른 것은?',
+    bogi: ['ㄱ. 지표 복사 에너지 중 대기가 흡수하는 양이 증가한다.', 'ㄴ. 대기가 지표로 방출하는 에너지가 감소한다.', 'ㄷ. 충분한 시간이 지나면 지구는 이전보다 높은 온도에서 복사 평형을 이룬다.'],
     o: ['① ㄱ', '② ㄴ', '③ ㄱ, ㄷ', '④ ㄴ, ㄷ', '⑤ ㄱ, ㄴ, ㄷ'], a: 2, row: true,
-    ex: '온실 기체가 늘면 지표 복사 에너지 중 대기가 흡수하는 양이 늘고(ㄱ 옳음), 대기가 지표로 되돌려 보내는 에너지도 늘어난다(ㄴ 틀림). 남는 에너지로 온도가 올라 더 높은 온도에서 새로운 복사 평형을 이룬다(ㄷ 옳음).',
+    ex: '온실 기체가 늘면 지표 복사 에너지 중 대기가 흡수하는 양이 늘고(ㄱ 옳음), 대기가 지표로 되돌려 보내는 에너지도 늘어난다(ㄴ 틀림). 주어진 조건에서 에너지가 축적되어 온도가 오르고, 충분한 시간이 지나면 더 높은 온도에서 새로운 복사 평형을 이룬다(ㄷ 옳음).',
     ly: SOL.concat(TER), lyA: ['gwM', 'gwB'], f: null
   },
   {
-    q: '그림은 북극해의 9월 해빙 면적 변화를 나타낸 것이다. 이러한 변화가 계속될 때 일어나는 일로 옳은 것은?',
+    q: '그림은 북극해의 최소 해빙 범위 변화를 나타낸 것이다. 이러한 변화가 계속될 때 일어나는 일로 옳은 것은?',
     o: ['지표의 반사율이 커져 기온 상승이 줄어든다.', '지표의 반사율이 작아져 기온 상승이 더 커진다.', '지표의 반사율은 변하지 않는다.'], a: 1,
     ex: '해빙이 줄면 반사율이 높은 얼음 대신 반사율이 낮은 바다가 드러나 지표의 반사율이 작아진다. 지표가 흡수하는 태양 복사 에너지가 늘어 기온이 더 오르는 양(+)의 되먹임이다.',
     scene: 'ice', ly: ['iB', 'iM'], sceneA: 'loop', lyA: ['L1'], f: null
@@ -914,15 +942,16 @@ function renderCaption(sl) {
       '</tbody></table><p class="small" style="margin-top:6px">②, ③의 ↑, ↓는 ①과 비교한 변화다.</p>';
     inner.appendChild(w);
   }
+  if (sl.sources) inner.appendChild(h('p', 'sources', '자료: ' + sl.sources.map(s => `<a href="${s[1]}" target="_blank" rel="noopener noreferrer">${s[0]}</a>`).join(' · ')));
 }
 const CMP3 = [
-  ['흡수하는 태양 복사', '70', '70 (같음)', '70 (같음)'],
+  ['지구 전체가 흡수하는 태양 복사', '70', '70 (같음)', '70 (같음)'],
   ['지표 복사', '104', '같음', '<b>↑</b>'],
   ['지표 복사 중 대기가 흡수하는 양', '100', '<b>↑</b>', '<b>↑</b>'],
   ['대기 → 지표', '88', '<b>↑</b>', '<b>↑</b>'],
   ['우주로 나가는 지구 복사', '70', '<b>↓</b> (70보다 적음)', '70 (다시 같아짐)'],
   ['흡수와 방출', '같음', '<b>흡수 &gt; 방출</b>', '같음'],
-  ['지표 온도', '약 15 °C', '오르기 시작', '<b>①보다 높음</b>']
+  ['지표 온도', '약 15 °C', '아직 같음 → 이후 상승', '<b>①보다 높음</b>']
 ];
 function updateSteps(sl, k) {
   if (sl.table) { inner.querySelectorAll('.cmp tbody tr').forEach((r, i) => r.classList.toggle('on', i < k)); return; }
@@ -947,24 +976,25 @@ function renderCover() {
 }
 function renderTable() {
   const t = h('table', 'cmp');
-  t.innerHTML = '<thead><tr><th>구분</th><th>흡수</th><th>방출</th><th>합</th></tr></thead><tbody>' +
+  t.innerHTML = '<thead><tr><th>구분</th><th>들어온 에너지</th><th>나간 에너지</th><th>각 합계</th></tr></thead><tbody>' +
     TABLE.map(r => `<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td><td class="eq">${r[3]}</td></tr>`).join('') + '</tbody>';
   const w = h('div'); w.style.overflowX = 'auto'; w.appendChild(t);
   inner.appendChild(w);
 }
 /* 실험 */
-const PRE = [['대기 없음', 0, .30], ['현재 지구', .78, .30], ['온실 기체 증가', .86, .30], ['빙하 감소', .78, .26]];
+const PRE = [['온실 효과 없음', 0, .30], ['지구 기준 모형', .78, .30], ['온실 효과 강화', .86, .30], ['눈·얼음 감소', .78, .26]];
 function renderLab() {
-  inner.innerHTML = '<h2>직접 바꿔 보기</h2><p class="intro">온실 기체의 양과 지구의 반사율을 바꾸면 지표의 평균 기온이 어떻게 달라지는지 확인해 보자.</p>' +
+  inner.innerHTML = '<h2>직접 바꿔 보기</h2><p class="intro">대기의 지표 복사 흡수율과 지구 반사율을 바꾸며, 단순 모형의 평형 기온을 비교해 보자.</p>' +
     '<div class="seg" role="group" aria-label="예시 고르기">' + PRE.map((p, i) => `<button type="button" data-i="${i}">${p[0]}</button>`).join('') + '</div>' +
-    '<label class="sl" for="eR">온실 기체의 양 <span id="eV"></span></label>' +
+    '<label class="sl" for="eR">대기가 흡수하는 지표 복사 비율 <span id="eV"></span></label>' +
     '<input type="range" id="eR" min="0" max="100" step="1">' +
-    '<div class="scale"><span>없음</span><span>지표 복사를 모두 흡수</span></div>' +
+    '<div class="scale"><span>흡수하지 않음</span><span>지표 복사를 모두 흡수</span></div>' +
     '<label class="sl" for="aR">지구의 반사율 <span id="aV"></span></label>' +
     '<input type="range" id="aR" min="20" max="45" step="1">' +
     '<div class="scale"><span>20 % (어두운 지구)</span><span>45 % (밝은 지구)</span></div>' +
-    '<div class="ro"><span>지표 평균 기온</span><span id="r0"></span><span>지구가 흡수하는 태양 복사</span><span id="r1"></span><span>우주로 나가는 지구 복사</span><span id="r2"></span></div>' +
-    '<p class="note">대기를 한 층으로 보고 대류와 숨은열을 뺀 <b>단순 모형</b>이다. 그래서 화살표의 값은 앞의 열수지 그림과 다르다. 어느 경우든 평형에서는 흡수하는 태양 복사와 우주로 나가는 지구 복사가 같다.</p>';
+    '<div class="ro"><span>모형의 평형 기온</span><span id="r0"></span><span>지구가 흡수하는 태양 복사</span><span id="r1"></span><span>우주로 나가는 지구 복사</span><span id="r2"></span></div>' +
+    '<p class="note">대기를 한 층으로 보고 대류·숨은열·대기의 태양 복사 흡수를 생략한 <b>단순 모형</b>이다. 흡수율은 온실 기체의 대기 중 구성비가 아니다. 예시는 변화 경향을 보여 주며, 특정 기체 증가량에 대한 실제 기온 예측치가 아니다. 앞의 열수지 그림과 수치는 다르지만, 평형에서 태양 복사 흡수량과 우주 방출량이 같은 원리는 같다. 표시값은 합계가 맞도록 함께 반올림했다.</p>' +
+    '<p class="sources">모형 근거: <a href="https://courses.ems.psu.edu/meteo469/book/export/html/198" target="_blank" rel="noopener noreferrer">Penn State 한 층 대기 모형</a></p>';
   const eR = $('#eR'), aR = $('#aR');
   eR.value = Math.round(LAB.e * 100); aR.value = Math.round(LAB.a * 100);
   eR.addEventListener('input', () => setLab(+eR.value / 100, LAB.a));
@@ -984,8 +1014,9 @@ function setLab(e, a) {
   const w = $('#aV'); if (w) w.textContent = Math.round(a * 100) + ' %';
   const t = r.Ts;
   $('#r0').innerHTML = `<b>${t < 0 ? '−' : ''}${Math.abs(t).toFixed(1)} °C</b>`;
-  $('#r1').textContent = Math.round(r.abs);
-  $('#r2').textContent = Math.round(r.up + r.win) + ' (대기 ' + Math.round(r.up) + ' + 지표 ' + Math.round(r.win) + ')';
+  const d = r.display;
+  $('#r1').textContent = flowText(d.abs);
+  $('#r2').textContent = flowText(d.abs) + ' (대기 ' + flowText(d.up) + ' + 지표 ' + flowText(d.win) + ')';
 }
 /* 확인 문제 */
 const QZ = { i: 0, ans: QUIZ.map(() => null), done: false };
@@ -1112,3 +1143,4 @@ show(true);
 
 </body>
 </html>
+
