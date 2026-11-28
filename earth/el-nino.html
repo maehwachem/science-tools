@@ -58,14 +58,21 @@ header{flex:none;display:flex;align-items:center;gap:10px;min-height:54px}
 main{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
 #stageWrap{flex:none;width:100%}
 #stage{
-  position:relative;width:100%;margin:0 auto;aspect-ratio:1000/560;
+  position:relative;width:100%;margin:0 auto;
   max-width:calc(52vh * 1.7857); max-width:calc(52dvh * 1.7857);
   border-radius:18px;overflow:hidden;background:#0b2440;cursor:pointer;
   touch-action:pan-y;user-select:none;-webkit-user-select:none;
 }
 #stage.inter{cursor:default}
+.scene-canvas{position:relative;width:100%;aspect-ratio:1000/560}
+.pressure-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:9px 12px;background:#102b45;border-top:1px solid #36516a;color:#fff}
+.pressure-reading{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;text-align:center;line-height:1.45}
+.pressure-reading strong{font-size:14px;font-weight:600;color:#c8dbea}
+.pressure-reading span{font-size:clamp(14px,1.1vw,17px);font-weight:700;overflow-wrap:anywhere}
+.pressure-reading[data-phase="1"] .pressure-value,.temperature-value[data-phase="-1"]{color:#a8d5ff}
+.pressure-reading[data-phase="-1"] .pressure-value,.temperature-value[data-phase="1"]{color:#ffb2a5}
 .wind-guide{max-width:calc(52dvh * 1.7857);margin:10px auto 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:14px;line-height:1.55}
-.wind-guide[hidden],.walker-key[hidden]{display:none}
+.pressure-strip[hidden],.pressure-reading span[hidden],.wind-guide[hidden],.wind-guide-top[hidden],.walker-key[hidden],#windRule[hidden],#pressureRule[hidden],#temperatureRule[hidden]{display:none}
 .wind-guide-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .wind-guide-top strong{font-size:16px}
 .wind-guide-top output{font-weight:700}
@@ -91,14 +98,24 @@ nav{flex:none;display:flex;align-items:center;gap:14px;height:70px}
 #pips{display:flex;gap:6px}
 #pips i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s}
 #pips i.on{background:var(--warm)}
-@media (min-aspect-ratio:5/4) and (min-width:640px){
+@media (min-aspect-ratio:5/4) and (min-width:1000px) and (min-height:600px){
   main{flex-direction:row;align-items:center;gap:30px}
   #stageWrap{flex:1.75 1 0;min-width:0}
   #stage{max-width:calc((100vh - 140px) * 1.7857);max-width:calc((100dvh - 140px) * 1.7857)}
   #cap{flex:1 1 0;min-width:320px;max-width:560px;max-height:100%;align-self:stretch}
   #cap>.inner{margin:auto 0}
-  #stageWrap.has-wind-guide #stage{max-width:calc((100dvh - 255px) * 1.7857)}
-  .wind-guide{max-width:calc((100dvh - 255px) * 1.7857)}
+  #stageWrap.has-wind-guide #stage{max-width:calc((100dvh - 330px) * 1.7857)}
+  .wind-guide{max-width:calc((100dvh - 330px) * 1.7857)}
+}
+@media (max-width:999px), (max-height:599px){
+  main{display:block;overflow-y:auto;overscroll-behavior:contain;padding-bottom:12px}
+  #stageWrap{margin-bottom:14px}
+  #stage,#windGuide{max-width:100%}
+  #cap{overflow:visible;min-height:120px;padding-bottom:12px}
+  .wind-guide{padding:9px 12px;margin-top:8px}
+  .wind-guide-top strong{font-size:14px}
+  .wind-direction{font-size:13px}
+  .pressure-strip{gap:6px;padding:8px}
 }
 @media (max-height:560px){
   header{min-height:44px}
@@ -159,6 +176,16 @@ input[type=range]{width:100%;height:36px;accent-color:var(--warm);cursor:pointer
 .mbar i{display:block;height:100%;border-radius:5px}
 .mv{font-weight:700;min-width:6.5em;text-align:right;font-size:14px}
 .nowst{font-size:17px}
+.pressure-example{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:14px;line-height:1.55}
+.pressure-example h3{margin:0 0 6px;font-size:17px;line-height:1.4}
+.pressure-example p{margin:6px 0!important}
+.pressure-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.4;margin:10px 0}
+.pressure-table th,.pressure-table td{padding:8px 3px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.pressure-table th:first-child,.pressure-table td:first-child{text-align:left}
+.pressure-table thead th{font-weight:700}
+.pressure-example .pressure-note{color:var(--muted)}
+.pressure-example details{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.pressure-example summary{cursor:pointer;font-weight:700}
 /* compare table */
 .cmp{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45;margin-top:4px}
 .cmp th,.cmp td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -213,20 +240,28 @@ input[type=range]{width:100%;height:36px;accent-color:var(--warm);cursor:pointer
   <main>
     <div id="stageWrap">
       <div id="stage">
-        <svg id="scene" viewBox="0 0 1000 560" role="img" aria-label="엘니뇨 설명 그림"></svg>
-        <div id="badge"></div>
+        <div class="scene-canvas">
+          <svg id="scene" viewBox="0 0 1000 560" role="img" aria-label="엘니뇨 설명 그림"></svg>
+          <div id="badge"></div>
+        </div>
+        <div id="pressureStrip" class="pressure-strip" role="group" aria-label="지역별 표층 수온과 기압" hidden>
+          <div id="pressureWest" class="pressure-reading"><strong>서태평양</strong><span id="temperatureWest" class="temperature-value" hidden></span><span class="pressure-value" hidden>평년 수준의 기압</span></div>
+          <div id="pressureEast" class="pressure-reading"><strong>동태평양</strong><span id="temperatureEast" class="temperature-value" hidden></span><span class="pressure-value" hidden>평년 수준의 기압</span></div>
+        </div>
       </div>
-      <aside id="windGuide" class="wind-guide" aria-label="무역풍 화살표 읽기" hidden>
+      <aside id="windGuide" class="wind-guide" aria-label="그림 읽는 법" hidden>
         <div class="wind-guide-top">
           <svg class="wind-key" viewBox="0 0 48 24" aria-hidden="true"><path d="M2 12L15 2V8H46V16H15V22Z" fill="var(--trade)" stroke="#0d2945" stroke-width="1.5" stroke-linejoin="round"/></svg>
           <strong>무역풍 · <output id="windStrength" aria-live="polite">평상시 수준</output></strong>
           <span class="wind-direction">동쪽에서 서쪽으로</span>
         </div>
-        <p id="windRule">금색 화살표가 가리키는 쪽으로 바람이 불며, <b>길수록 강합니다.</b></p>
+        <p id="windRule">금색 화살표는 바람의 방향이며, <b>길고 많을수록 강합니다.</b></p>
         <div id="walkerLegend" class="walker-key" hidden>
           <svg viewBox="0 0 48 16" aria-hidden="true"><path d="M2 8H43" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 5"/><path d="M38 3L45 8L38 13" fill="none" stroke="currentColor" stroke-width="2"/></svg>
           <span>점선은 공기가 오르내리는 워커 순환 경로입니다.</span>
         </div>
+        <p id="pressureRule" class="wind-guide-hint" hidden><b>해면기압(해수면에서의 기압)</b>을 각 지역의 평년과 비교했습니다.</p>
+        <p id="temperatureRule" class="wind-guide-hint" hidden>온도계 아래의 둥근 부분이 수면의 물에 닿는 위치에서 <b>표층 수온</b>을 비교합니다.</p>
       </aside>
     </div>
     <section id="cap" aria-live="polite"><div class="inner"></div></section>
@@ -318,7 +353,6 @@ function pill(parent, label, fill, w, h, size) {
   g.t = t;
   return g;
 }
-
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MOT = RM ? 0.35 : 1;
 const svg = $('#scene');
@@ -405,25 +439,23 @@ function buildSec() {
     return { el: f, bx: p[0], by: p[1], ph: i * 1.7, op: 1 };
   });
 
-  // thermometers
+  // Place thermometers near the western/eastern coasts, with bulbs in surface water.
   const lte = lyr('temp', g);
-  S.th = [330, 600].map((x, i) => {
+  S.surfaceTemps = [150, 845].map(x => {
     const gg = el('g', null, lte);
-    el('rect', { x: x - 8, y: 256, width: 16, height: 66, rx: 8, fill: '#f4f8fb', stroke: '#0b2440', 'stroke-width': 2 }, gg);
-    el('circle', { cx: x, cy: 330, r: 13, fill: '#f4f8fb', stroke: '#0b2440', 'stroke-width': 2 }, gg);
-    const fl = el('rect', { x: x - 4, y: 280, width: 8, height: 42, rx: 3 }, gg);
-    const bulb = el('circle', { cx: x, cy: 330, r: 8.5 }, gg);
-    const bg = el('rect', { x: x + 18, y: 262, width: 124, height: 56, rx: 10, fill: 'rgba(5,20,38,.78)' }, gg);
-    tx(gg, x + 30, 285, '표층 수온', 'tp', 16, 'start');
-    const v = tx(gg, x + 30, 308, '', 'tp', 18, 'start');
-    return { x, fl, bulb, v, bg };
+    el('rect', { x: -8, y: -64, width: 16, height: 60, rx: 8, fill: '#f4f8fb', stroke: '#0b2440', 'stroke-width': 2.5 }, gg);
+    el('circle', { r: 11, fill: '#f4f8fb', stroke: '#0b2440', 'stroke-width': 2.5 }, gg);
+    const fluid = el('rect', { x: -4, y: -50, width: 8, height: 50, rx: 3 }, gg);
+    const dot = el('circle', { r: 7.5 }, gg);
+    for (let i = 0; i < 5; i++) el('line', { x1: 9, x2: 15, y1: -53 + i * 10, y2: -53 + i * 10, stroke: '#e9f6ff', 'stroke-width': 2 }, gg);
+    return { x, group: gg, dot, fluid };
   });
 
   // sea level markers
   const lsl = lyr('sl', g);
   el('line', { x1: X0, y1: SURF, x2: X1, y2: SURF, stroke: '#ffffff', 'stroke-width': 2, 'stroke-dasharray': '4 7', opacity: .8 }, lsl);
-  S.slW = tx(lsl, 116, 0, '', 'tw', 19, 'start');
-  S.slE = tx(lsl, 884, 0, '', 'tw', 19, 'end');
+  S.slW = tx(lsl, 205, 0, '', 'tw', 19, 'start');
+  S.slE = tx(lsl, 790, 0, '', 'tw', 19, 'end');
 
   // lands (drawn above water)
   el('path', { d: 'M0,560L0,214C30,206 70,206 92,214C102,220 108,232 112,252L118,300L126,560Z', fill: 'url(#isleG)' }, g);
@@ -481,12 +513,9 @@ function buildSec() {
   for (let i = 0; i < 16; i++) S.wk2.push({ el: el('path', { d: 'M7,0L-5,-6L-5,6Z', fill: 'var(--walk)' }, lwk), u: i / 16 });
   S.wkLbl = tx(lwk, 548, 42, '워커 순환', 'ts', 23);
 
-  // pressure pills
+  // Rising air stays in the drawing; pressure is a readable strip within the figure.
   const lpl = lyr('pL', g);
-  S.pL = pill(lpl, '저기압', '#d63a27');
-  const lph = lyr('pH', g);
-  S.pHe = pill(lph, '고기압', '#2466ad');
-  S.pHw = pill(lph, '고기압', '#2466ad');
+  S.pL = pill(lpl, '상승 기류', '#d63a27', 118, 30, 17);
 
   // highlight ring
   const lh = lyr('hi', g);
@@ -498,7 +527,7 @@ function buildSec() {
   const P = el('g', { transform: 'translate(372,424)' }, lfb);
   el('rect', { x: 0, y: 0, width: 518, height: 112, rx: 14, fill: 'rgba(4,16,30,.86)', stroke: 'rgba(255,209,102,.7)', 'stroke-width': 1.5 }, P);
   tx(P, 16, 26, '되먹임', 'tp', 17, 'start').setAttribute('fill', '#ffd166');
-  ['무역풍 약화', '동태평양 수온 ↑', '동서 기압 차 ↓'].forEach((t, i) => {
+  ['무역풍 약화', '동태평양 수온 ↑', '동고서저 약화'].forEach((t, i) => {
     const x = 16 + i * 166;
     el('rect', { x, y: 38, width: 152, height: 38, rx: 9, fill: i === 1 ? '#c93a28' : '#23466c' }, P);
     tx(P, x + 76, 63, t, 'tp', 17);
@@ -507,10 +536,12 @@ function buildSec() {
   el('path', { d: 'M424,78L424,96L92,96L92,82', fill: 'none', stroke: '#ffd166', 'stroke-width': 2.6, class: 'flow', 'marker-end': 'url(#ah)' }, P);
   const mk = el('marker', { id: 'ah', viewBox: '0 0 10 10', refX: 6, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto-start-reverse' }, defs);
   el('path', { d: 'M0,0L10,5L0,10Z', fill: '#ffd166' }, mk);
+  g.appendChild(lte);
 }
 
 function drawSec(dt) {
   const { w, o, a } = SC.sec.cur;
+  const riseX = l3(a, 190, 235, 612);
   const H = l3(o, 40, 28, 4);
   let top = '', th = '';
   const ths = [];
@@ -543,7 +574,8 @@ function drawSec(dt) {
       const fade = clamp((ar.x - X0 - 10) / 60) * clamp((X1 - 10 - ar.x) / 60);
       const y = ar.lane ? 229 : 207;
       ar.el.setAttribute('transform', `translate(${f1(ar.x)},${y + 2 * Math.sin(T * 2 + ar.x * .02)}) scale(${f1(.35 + .65 * s)},1)`);
-      ar.el.setAttribute('opacity', f1(ar.op * fade * 10) / 10);
+      const localTrade = 1 - clamp(a) * (1 - clamp((ar.x - riseX + 30) / 60));
+      ar.el.setAttribute('opacity', f1(ar.op * fade * localTrade * 10) / 10);
     });
     S.cur.forEach(c => {
       c.x -= (18 + 42 * s) * dt * MOT;
@@ -557,8 +589,9 @@ function drawSec(dt) {
   }
   // sea level labels
   if (vis('sl')) {
-    S.slW.textContent = o > .6 ? '해수면 낮아짐 ▼' : '▲ 해수면 높음';
-    S.slE.textContent = o > .6 ? '▲ 해수면 높아짐' : '해수면 낮음 ▼';
+    const phase = comparisonPhase(o);
+    S.slW.textContent = phase > 0 ? '해수면 낮아짐 ▼' : phase < 0 ? '▲ 해수면 더 높아짐' : '▲ 해수면 높음';
+    S.slE.textContent = phase > 0 ? '▲ 해수면 높아짐' : phase < 0 ? '해수면 더 낮아짐 ▼' : '해수면 낮음 ▼';
     S.slW.setAttribute('y', f1(surfY(160, H) + 26));
     S.slE.setAttribute('y', f1(surfY(830, H) + 26));
   }
@@ -588,35 +621,33 @@ function drawSec(dt) {
       f.el.setAttribute('opacity', f1(f.op * 10) / 10);
     });
   }
-  // thermometers
+  // Keep each thermometer bulb just inside the moving surface, above the thermocline.
   if (vis('temp')) {
-    const lv = [l3(o, .95, .88, .76), l3(o, .2, .34, .74)];
+    const levels = [l3(o, .95, .88, .76), l3(o, .2, .34, .74)];
     const col = [c3(o, '#d63a27', '#dc4430', '#e0673a'), c3(o, '#2f7fc1', '#4aa3dc', '#e0553a')];
-    S.th.forEach((t, i) => {
-      const h = 62 * lv[i];
-      t.fl.setAttribute('y', f1(322 - h)); t.fl.setAttribute('height', f1(h));
-      t.fl.setAttribute('fill', col[i]); t.bulb.setAttribute('fill', col[i]);
-      let s, c = '#ffffff';
-      if (i === 0) { s = o > .35 ? '평소보다 ↓' : o < -.35 ? '평소보다 ↑' : '높다'; if (o > .35) c = '#8cc8ff'; if (o < -.35) c = '#ff9c85'; }
-      else { s = o > .35 ? '평소보다 ↑' : o < -.35 ? '평소보다 ↓' : '낮다'; if (o > .35) c = '#ff9c85'; if (o < -.35) c = '#8cc8ff'; }
-      if (t.v.textContent !== s) t.v.textContent = s;
-      t.v.setAttribute('fill', c);
+    const phase = comparisonPhase(o);
+    S.surfaceTemps.forEach((t, i) => {
+      t.group.setAttribute('transform', `translate(${t.x},${f1(surfY(t.x, H) + 3)})`);
+      t.dot.setAttribute('fill', col[i]);
+      const height = 48 * levels[i];
+      t.fluid.setAttribute('y', f1(-6 - height));
+      t.fluid.setAttribute('height', f1(height + 8));
+      t.fluid.setAttribute('fill', col[i]);
+      const value = $(i === 0 ? '#temperatureWest' : '#temperatureEast');
+      const direction = i === 0 ? -phase : phase;
+      const text = '표층 수온: ' + (phase === 0 ? (i === 0 ? '높음' : '낮음') : direction > 0 ? '평년보다 높음' : '평년보다 낮음');
+      if (value.textContent !== text) value.textContent = text;
+      value.dataset.phase = phase === 0 ? (i === 0 ? 1 : -1) : direction;
     });
   }
   // atmosphere
-  const riseX = l3(a, 190, 235, 612);
   if (vis('cloud')) {
     const sc = l3(a, 1.22, 1, .95);
     S.cloud.setAttribute('transform', `translate(${f1(riseX)},0)`);
     S.cloudIn.setAttribute('transform', `translate(0,236) scale(${f1(sc * 100) / 100}) translate(0,-236)`);
   }
-  if (vis('pL')) S.pL.setAttribute('transform', `translate(${f1(riseX)},170)`);
-  if (vis('pH')) {
-    S.pHe.setAttribute('transform', 'translate(860,170)');
-    S.pHe.setAttribute('opacity', f1((1 - .6 * clamp(a)) * 10) / 10);
-    S.pHw.setAttribute('transform', 'translate(172,170)');
-    S.pHw.setAttribute('opacity', f1(clamp(a) * 10) / 10);
-  }
+  if (vis('pL')) S.pL.setAttribute('transform', `translate(${f1(riseX)},126)`);
+  if (vis('pH')) updatePressureReadout('sec', comparisonPhase(a));
   if (vis('walker')) {
     const yt = 60, yb = 190;
     const m = loopInfo([[riseX, yb], [riseX, yt], [860, yt], [860, yb]]);
@@ -690,8 +721,8 @@ function buildMap() {
     el('ellipse', { cx: 712, cy: 283, rx: 250, ry: 44, fill: f }, gg);
     el('ellipse', { cx: 930, cy: 318, rx: 62, ry: 70, fill: f }, gg);
   });
-  M.anWt = tx(la, 800, 352, '수온 평소보다 ↑', 'tw', 20);
-  M.anCt = tx(la, 800, 352, '수온 평소보다 ↓', 'tw', 20);
+  M.anWt = tx(la, 800, 352, '수온 평년보다 ↑', 'tw', 20);
+  M.anCt = tx(la, 800, 352, '수온 평년보다 ↓', 'tw', 20);
   // land
   const lg = el('g', { fill: '#d3c9a8', stroke: '#efe8d0', 'stroke-width': .8, 'stroke-linejoin': 'round' }, g);
   for (const k in LAND) el('path', { d: polyD(LAND[k]) }, lg);
@@ -752,12 +783,9 @@ function buildMap() {
 
   // stations
   const ls = lyr('sta', g);
-  M.sta = [[163, 357, '다윈'], [582, 389, '타히티']].map(s => {
+  [[163, 357, '다윈'], [582, 389, '타히티']].forEach(s => {
     el('circle', { cx: s[0], cy: s[1], r: 7, fill: '#ffffff', stroke: '#0b2440', 'stroke-width': 2.5 }, ls);
     tx(ls, s[0], s[1] + 30, s[2], 'tw', 19);
-    const b = pill(ls, '평년', '#41566d', 96, 32, 17);
-    b.setAttribute('transform', `translate(${s[0]},${s[1] - 30})`);
-    return b;
   });
 
   // seesaw
@@ -769,7 +797,7 @@ function buildMap() {
   M.wD = pill(M.beam, '다윈', '#41566d', 66, 28, 15); M.wD.setAttribute('transform', 'translate(-100,-18)');
   M.wT = pill(M.beam, '타히티', '#41566d', 74, 28, 15); M.wT.setAttribute('transform', 'translate(98,-18)');
   el('path', { d: 'M776,514L760,540L792,540Z', fill: '#c9d4de' }, lse);
-  M.seeNote = tx(lse, 928, 546, '기압이 높은 쪽이 내려간다', 'tp', 15, 'end');
+  M.seeNote = tx(lse, 928, 546, '평년보다 기압이 높은 쪽 ↓', 'tp', 15, 'end');
   M.seeNote.setAttribute('opacity', .7);
 }
 function icon(p, x, y, kind) {
@@ -832,14 +860,14 @@ function drawMap(dt) {
     });
   }
   if (vis('sta') || vis('see')) {
-    const st = e > .35 ? 1 : e < -.35 ? -1 : 0;
+    const st = comparisonPhase(e);
+    updatePressureReadout('map', st);
     if (M.stState !== st) {
       M.stState = st;
       const hiC = '#2466ad', loC = '#d63a27', nC = '#41566d';
-      const d = st === 1 ? ['기압 ↑', hiC] : st === -1 ? ['기압 ↓', loC] : ['평년', nC];
-      const t = st === 1 ? ['기압 ↓', loC] : st === -1 ? ['기압 ↑', hiC] : ['평년', nC];
-      [[M.sta[0], d], [M.sta[1], t]].forEach(([b, v]) => { b.t.textContent = v[0]; b.firstChild.setAttribute('fill', v[1]); });
-      M.wD.firstChild.setAttribute('fill', d[1]); M.wT.firstChild.setAttribute('fill', t[1]);
+      const d = st === 1 ? hiC : st === -1 ? loC : nC;
+      const t = st === 1 ? loC : st === -1 ? hiC : nC;
+      M.wD.firstChild.setAttribute('fill', d); M.wT.firstChild.setAttribute('fill', t);
       M.soi.textContent = '남방 진동 지수 ' + (st === 1 ? '음(−)' : st === -1 ? '양(+)' : '≈ 0');
     }
     M.beam.setAttribute('transform', `translate(776,510) rotate(${f1(-e * 10)})`);
@@ -985,22 +1013,19 @@ const SLIDES = [
   },
   {
     ch: '평상시', title: '대기도 함께 돈다: 워커 순환', scene: 'sec', base: { ly: ['thermo', 'temp'], bd: 'n' },
-    intro: '바다의 수온 차이는 그 위 대기의 움직임도 바꾼다.',
+    intro: '바다의 수온 차이는 그 위 대기의 움직임도 바꾼다. <b>해면기압(해수면에서의 기압)</b>을 비교하며 대기의 흐름을 살펴보자.',
     steps: [
-      { ly: ['cloud', 'pL'], t: '따뜻한 서태평양에서는 공기가 데워져 상승하므로 <b>저기압</b>이 발달한다. 구름이 잘 생기고 비가 많이 내린다.' },
-      { ly: ['pH'], t: '찬 동태평양에서는 공기가 하강하므로 <b>고기압</b>이 발달하고 날씨가 건조하다.' },
+      { ly: ['cloud', 'pL'], t: '평상시에는 따뜻한 서태평양에서 상승 기류가 발달해 구름과 비가 많다. 서태평양의 해면기압은 동태평양보다 낮은 편이다.' },
+      { ly: ['pH'], t: '동태평양에서는 하강 기류가 발달하고 서태평양보다 해면기압이 높은 편이다. 그림의 기압 표시는 각 지역의 평년과 비교한 변화이므로, 평상시에는 양쪽 모두 <b>평년 수준</b>으로 나타난다.' },
       { ly: ['walker'], t: '서쪽에서 상승한 공기는 상층에서 동쪽으로 이동해 하강하고, 지표 부근에서는 무역풍이 되어 다시 서쪽으로 분다. 적도를 따라 동서 방향으로 도는 이 순환을 <b>워커 순환</b>이라고 한다.' }
     ]
   },
   {
     ch: '엘니뇨', title: '엘니뇨가 일어나면', scene: 'sec', base: { ly: SEC_ALL, bd: 'n' },
-    intro: '그런데 몇 년에 한 번씩 이 균형이 무너진다. 무슨 일이 차례로 일어나는지 살펴보자.',
+    intro: '엘니뇨 때는 바다와 대기가 서로 영향을 주며 함께 달라진다.',
     steps: [
-      { set: { w: 1 }, bd: 'c', t: '먼저 무역풍이 평소보다 약해진다.' },
-      { set: { o: 1 }, ly: ['sl'], t: '서쪽에 쌓여 있던 따뜻한 해수가 동쪽으로 퍼진다. 서쪽 해수면은 낮아지고 동쪽 해수면은 높아진다. 수온 약층은 서쪽에서 얕아지고 동쪽에서 깊어져 평평해진다.' },
-      { ly: ['hi'], bd: 'e', t: '동태평양의 용승이 약해져 찬 해수가 덜 올라오므로 표층 수온이 평년보다 높아진다. 이 상태가 몇 달 이상 지속되는 것이 <b>엘니뇨</b>다.' },
-      { set: { a: 1 }, rm: ['hi'], t: '따뜻한 바다를 따라 상승 기류와 저기압의 중심이 중앙 태평양 쪽으로 옮겨 가고, 서태평양에는 고기압이 자리 잡는다. 워커 순환은 약해진다.' },
-      { ly: ['fb'], rm: ['sl'], t: '동서 기압 차가 줄면 무역풍이 더 약해지고, 무역풍이 약해지면 동태평양은 더 따뜻해진다. 이렇게 원인과 결과가 서로를 강화하는 <b>되먹임</b> 때문에 엘니뇨는 한번 시작되면 몇 달 이상 이어진다.' }
+      { set: { w: 1, o: 1, a: 1 }, ly: ['sl', 'hi'], bd: 'e', t: '무역풍이 약해지며 따뜻한 표층수가 동쪽으로 퍼진다. 서쪽 해수면은 낮아지고 동쪽 해수면은 높아지며, 수온 약층은 서쪽에서 얕아지고 동쪽에서 깊어진다. 동태평양은 용승이 약해져 표층 수온이 평년보다 높아진다. 이 상태가 몇 달 이상 지속되는 것이 <b>엘니뇨</b>다.<br>상승 기류의 중심도 중·동태평양으로 옮겨 가며, <b>서태평양의 해면기압은 평년보다 높아지고 중·동태평양의 해면기압은 평년보다 낮아진다.</b>' },
+      { ly: ['fb'], rm: ['hi'], bd: 'e', t: '평소의 <b>동쪽이 높고 서쪽이 낮은 기압 분포</b>가 약해지면서 무역풍도 약해진다. 비교 지점과 시기에 따라 서쪽 기압이 동쪽보다 높아지는 경우도 있지만, 항상 역전되는 것은 아니다. 바다와 대기의 변화가 서로를 강화하는 <b>되먹임</b>이 엘니뇨의 발달과 지속에 관여한다.' }
     ]
   },
   {
@@ -1016,9 +1041,7 @@ const SLIDES = [
     ch: '라니냐', title: '라니냐: 평상시가 더 강해질 때', scene: 'sec', base: { ly: SEC_ALL, bd: 'n' },
     intro: '<b>라니냐</b>는 스페인어로 ‘여자아이’라는 뜻으로, 엘니뇨와 반대 방향의 변화다. 평상시의 모습이 더 강해진다.',
     steps: [
-      { set: { w: -1 }, bd: 'c', t: '무역풍이 평소보다 강해진다.' },
-      { set: { o: -1 }, ly: ['sl'], bd: 'l', t: '따뜻한 해수가 서쪽으로 더 많이 밀려 가 서쪽 해수면이 더 높아진다. 동태평양은 용승이 강해져 수온 약층이 더 얕아지고 표층 수온이 평년보다 낮아진다.' },
-      { set: { a: -1 }, t: '서태평양에서는 상승 기류가 더 활발해져 폭우와 홍수가 잦아지고, 동태평양은 더 건조해져 가뭄이 들기 쉽다. 워커 순환은 강해진다.' }
+      { set: { w: -1, o: -1, a: -1 }, ly: ['sl'], bd: 'l', t: '무역풍이 평년보다 강해져 따뜻한 표층수가 서쪽에 더 쌓이고, 서쪽 해수면이 더 높아진다. 동태평양은 용승이 강해지고 수온 약층이 얕아져 표층 수온이 평년보다 낮아진다.<br><b>서태평양의 해면기압은 평년보다 낮아지고, 동태평양의 해면기압은 평년보다 높아져 워커 순환이 강해진다.</b> 서태평양은 강수가 더 활발해지고 동태평양은 더 건조해지는 경향이 있다.' }
     ]
   },
   { ch: '실험', title: '직접 바꿔 보기', scene: 'sec', lab: true, interactive: true, steps: [] },
@@ -1033,10 +1056,10 @@ const SLIDES = [
   },
   {
     ch: '남방 진동', title: '대기의 시소: 남방 진동', scene: 'map', base: { ly: ['sta', 'see'], bd: 'n' },
-    intro: '엘니뇨와 라니냐 때는 바다뿐 아니라 대기의 기압 분포도 함께 바뀐다. 호주의 다윈과 남태평양의 타히티에서 잰 해면 기압을 비교해 보자.',
+    intro: '엘니뇨와 라니냐 때는 바다뿐 아니라 대기의 기압 분포도 함께 바뀐다. 호주의 다윈과 남태평양의 타히티에서 잰 해면기압을 비교해 보자.',
     steps: [
-      { set: { e: 1 }, ly: ['anom'], bd: 'e', t: '엘니뇨 때는 서쪽의 다윈에서 기압이 평년보다 높아지고, 동쪽의 타히티에서는 낮아진다. 두 지점의 기압 차(타히티 − 다윈)로 구하는 <b>남방 진동 지수</b>는 음(−)의 값이 된다.' },
-      { set: { e: -1 }, bd: 'l', t: '라니냐 때는 반대로 다윈의 기압이 낮아지고 타히티의 기압이 높아져, 남방 진동 지수가 양(+)의 값이 된다.' },
+      { set: { e: 1 }, ly: ['anom'], bd: 'e', t: '엘니뇨 때는 다윈의 해면기압이 평년보다 높아지고, 타히티에서는 낮아지는 경향이 있다. <b>남방 진동 지수</b>는 (타히티 기압 − 다윈 기압)이 그 기압 차의 평년값에서 얼마나 벗어났는지 반영한 지수이므로 대체로 음(−)으로 나타난다. 원래 기압 차 자체의 부호와는 구분해야 한다.' },
+      { set: { e: -1 }, bd: 'l', t: '라니냐 때는 다윈의 기압이 평년보다 낮아지고 타히티의 기압은 높아지는 경향이 있다. (타히티 기압 − 다윈 기압)이 평년보다 커지므로 남방 진동 지수는 대체로 양(+)으로 나타난다.' },
       { osc: true, bd: 'auto', t: '이처럼 태평양 동서의 기압이 시소처럼 번갈아 오르내리는 현상을 <b>남방 진동</b>이라고 한다. 바다의 엘니뇨·라니냐와 대기의 남방 진동은 함께 일어나므로, 둘을 묶어 <b>엔소(ENSO)</b>라고 부른다.' }
     ]
   },
@@ -1081,9 +1104,9 @@ const QUIZ = [
     scene: 'sec', ly: ['wind', 'cloud', 'pL', 'pH', 'walker'], before: {}, after: { w: -1, o: -1, a: -1 }
   },
   {
-    q: '엘니뇨 시기 다윈(호주)과 타히티의 해면 기압 변화로 옳은 것은?',
+    q: '엘니뇨 시기 다윈(호주)과 타히티의 해면기압이 각각 그 지역의 평년과 비교하여 변하는 일반적인 경향으로 옳은 것은?',
     o: ['다윈은 높아지고, 타히티는 낮아진다.', '다윈은 낮아지고, 타히티는 높아진다.', '두 지점 모두 높아진다.'], a: 0,
-    ex: '엘니뇨 때는 서태평양 쪽의 기압이 높아지고 중앙·동태평양 쪽의 기압이 낮아진다. 그래서 남방 진동 지수는 음(−)의 값이 된다.',
+    ex: '엘니뇨 때 다윈의 기압은 평년보다 높아지고 타히티의 기압은 평년보다 낮아지는 경향이 있다. 남방 진동 지수는 두 지점 기압 차가 평년에서 벗어난 정도를 반영하므로 대체로 음(−)이다. 이 부호만으로 실제 다윈 기압이 반드시 타히티보다 높다고 단정할 수는 없다.',
     scene: 'map', ly: ['sta', 'see'], before: { e: 0 }, after: { e: 1 }
   },
   {
@@ -1205,8 +1228,22 @@ let curScene = null, BADGE = null, badgeKey = '';
 const cur = { s: 0, k: 0 };
 const stage = $('#stage'), cap = $('#cap'), inner = cap.querySelector('.inner');
 
+function comparisonPhase(value) { return value > .15 ? 1 : value < -.15 ? -1 : 0; }
+function pressureText(phase) { return phase > 0 ? '평년보다 기압이 높음' : phase < 0 ? '평년보다 기압이 낮음' : '평년 수준의 기압'; }
+let pressureReadoutKey = '';
+function updatePressureReadout(scene, phase) {
+  const key = scene + ':' + phase;
+  if (key === pressureReadoutKey) return;
+  pressureReadoutKey = key;
+  ['#pressureWest', '#pressureEast'].forEach((id, i) => {
+    const node = $(id), localPhase = i === 0 ? phase : -phase;
+    node.querySelector('.pressure-value').textContent = pressureText(localPhase);
+    node.dataset.phase = localPhase;
+  });
+}
 function windLevel(w) {
-  return w > .15 ? { short: '약함', text: '평상시보다 약함' } : w < -.15 ? { short: '강함', text: '평상시보다 강함' } : { short: '보통', text: '평상시 수준' };
+  const phase = comparisonPhase(w);
+  return phase > 0 ? { short: '약함', text: '평상시보다 약함' } : phase < 0 ? { short: '강함', text: '평상시보다 강함' } : { short: '보통', text: '평상시 수준' };
 }
 function updateWindGuide(w) {
   const level = windLevel(w), value = $('#windStrength');
@@ -1239,10 +1276,26 @@ function setLayers(set) {
     n.classList.toggle('vis', on);
   });
   LAYERS = new Set(set);
-  const showWindGuide = curScene === 'sec' && set.has('wind');
-  $('#windGuide').hidden = !showWindGuide;
-  $('#stageWrap').classList.toggle('has-wind-guide', showWindGuide);
-  $('#walkerLegend').hidden = !set.has('walker');
+  const showWind = curScene === 'sec' && set.has('wind');
+  const showWalker = curScene === 'sec' && set.has('walker');
+  const showPressure = curScene === 'sec' ? set.has('pH') : curScene === 'map' && (set.has('sta') || set.has('see'));
+  const showTemperature = curScene === 'sec' && set.has('temp');
+  const showGuide = showWind || showWalker || showPressure || showTemperature;
+  $('#windGuide').hidden = !showGuide;
+  $('#windGuide .wind-guide-top').hidden = !showWind;
+  $('#windRule').hidden = !showWind;
+  $('#stageWrap').classList.toggle('has-wind-guide', curScene === 'sec' || showGuide);
+  $('#walkerLegend').hidden = !showWalker;
+  $('#pressureRule').hidden = !showPressure;
+  $('#temperatureRule').hidden = !showTemperature;
+  $('#pressureStrip').hidden = !(showPressure || showTemperature);
+  const regions = curScene === 'map' ? ['다윈', '타히티'] : ['서태평양', '동태평양'];
+  ['#pressureWest', '#pressureEast'].forEach((id, i) => {
+    $(id).querySelector('strong').textContent = regions[i];
+    $(id).querySelector('.pressure-value').hidden = !showPressure;
+  });
+  $('#temperatureWest').hidden = !showTemperature;
+  $('#temperatureEast').hidden = !showTemperature;
 }
 function drawNow() { if (curScene === 'sec') drawSec(0); else if (curScene === 'map') drawMap(0); }
 function applyState(st) {
@@ -1251,10 +1304,12 @@ function applyState(st) {
   SC.sec.tgt = { w: s.w || 0, o: s.o || 0, a: s.a || 0 };
   SC.map.tgt.e = s.e || 0;
   SC.map.osc = !!st.osc;
-  if (changed) { Object.assign(SC.sec.cur, SC.sec.tgt); SC.map.cur.e = SC.map.tgt.e; }
+  const lessonCut = !SLIDES[cur.s].interactive;
+  if (changed || lessonCut) { Object.assign(SC.sec.cur, SC.sec.tgt); SC.map.cur.e = SC.map.tgt.e; }
   setLayers(st.ly);
   BADGE = st.bd || null;
   drawNow();
+  updateBadge();
 }
 function stateAt(sl, k) {
   const b = sl.base || {};
@@ -1334,6 +1389,21 @@ const METERS = [
   ['서태평양 강수량', e => l3(e, 1, .72, .2), ['매우 많음', '많음', '적음(가뭄)'], () => '#3f8fd0'],
   ['동태평양 강수량', e => l3(e, .06, .16, .86), ['매우 적음', '적음', '많음(홍수)'], () => '#3f8fd0']
 ];
+function pressureComparisonHTML() {
+  return '<section class="pressure-example" aria-label="기압 차의 값과 크기 비교">' +
+    '<h3>해면기압 차: 계산값과 크기를 구분하자</h3>' +
+    '<p class="pressure-note"><b>해면기압(해수면에서의 기압)</b>을 비교하는 <b>설명용 가상값</b>이다. 실제 관측값이나 위 그림의 해면기압을 재현한 값이 아니며, 단위는 hPa이다.</p>' +
+    '<table class="pressure-table"><thead><tr><th scope="col">상황</th><th scope="col">서쪽<br>해면기압</th><th scope="col">동쪽<br>해면기압</th><th scope="col">서−동</th><th scope="col">차이의<br>크기</th></tr></thead><tbody>' +
+    '<tr><th scope="row">평상시</th><td>1008</td><td>1012</td><td>−4</td><td>4</td></tr>' +
+    '<tr><th scope="row">엘니뇨①<br>차이 축소</th><td>1009</td><td>1010</td><td>−1</td><td>1</td></tr>' +
+    '<tr><th scope="row">엘니뇨②<br>높낮이 역전</th><td>1011</td><td>1009</td><td>+2</td><td>2</td></tr>' +
+    '<tr><th scope="row">라니냐</th><td>1007</td><td>1013</td><td>−6</td><td>6</td></tr></tbody></table>' +
+    '<p><b>서−동의 값:</b> +2 &gt; −1 &gt; −4 &gt; −6이다. 이 예시에서는 엘니뇨 때의 계산값이 더 크다.</p>' +
+    '<p><b>차이의 크기:</b> 6 &gt; 4 &gt; 2 &gt; 1이다. 이 예시에서는 라니냐 때 두 기압이 더 벌어져 있다.</p>' +
+    '<p>엘니뇨 때 서쪽 기압이 동쪽보다 높아질 수도 있지만, 반드시 역전되는 것은 아니다. 엘니뇨①처럼 차이만 줄어들 수도 있다. 두 행은 서로 다른 경우의 예시이며, 반드시 ① 다음에 ②가 일어나는 것은 아니다.</p>' +
+    '<details><summary>평년 비교와 두 지역 비교는 다르다</summary><p>서쪽에서 <b>평년보다 기압이 높아졌다</b>는 것과 <b>서쪽 기압이 동쪽보다 높다</b>는 것은 다른 판단이다. 두 지역의 높낮이를 비교하려면 각 기압값을 확인해야 한다.</p><p>또한 남방 진동 지수는 기압 차의 <b>평년 대비 편차를 표준화한 지수</b>이므로, 표의 단순한 서−동 계산값과 같지 않다.</p></details>' +
+    '</section>';
+}
 function renderLab() {
   inner.innerHTML = '<h2>직접 바꿔 보기</h2><p class="intro">무역풍의 세기를 바꾸면서 바다와 대기가 어떻게 달라지는지 확인해 보자.</p>' +
     '<div class="seg" role="group" aria-label="상태 고르기"><button type="button" data-e="1">엘니뇨</button><button type="button" data-e="0">평상시</button><button type="button" data-e="-1">라니냐</button></div>' +
@@ -1341,7 +1411,7 @@ function renderLab() {
     `<input type="range" id="wind" min="-100" max="100" step="1" value="${Math.round(-LAB.e * 100)}" aria-describedby="windRule">` +
     '<div class="scale"><span>약하게</span><span>평상시</span><span>강하게</span></div>' +
     '<div class="meters">' + METERS.map((m, i) => `<span>${m[0]}</span><div class="mbar"><i id="mb${i}"></i></div><span class="mv" id="mv${i}"></span>`).join('') + '</div>' +
-    '<p class="nowst">지금 상태: <b id="labNow"></b></p>';
+    '<p class="nowst">지금 상태: <b id="labNow"></b></p>' + pressureComparisonHTML();
   const r = $('#wind');
   r.addEventListener('input', () => setLab(-r.value / 100));
   inner.querySelectorAll('.seg button').forEach(b => b.onclick = () => { SFX.tick(); setLab(+b.dataset.e); r.value = Math.round(-LAB.e * 100); });
@@ -1368,7 +1438,7 @@ function updateMeters() {
     if (!b) return;
     b.style.width = (m[1](e) * 100).toFixed(1) + '%';
     b.style.background = m[3](e);
-    const t = m[2][e < -.5 ? 0 : e > .5 ? 2 : 1];
+    const t = m[2][comparisonPhase(e) + 1];
     if (LAB.txt[i] !== t) { LAB.txt[i] = t; v.textContent = t; }
   });
 }
@@ -1429,6 +1499,7 @@ function renderResult() {
 
 /* ---------- navigation ---------- */
 function maxK(sl) { return sl.steps.length; }
+function minK(sl) { return sl.cover || sl.interactive || !sl.steps.length ? 0 : 1; }
 function show(slideChanged) {
   const sl = SLIDES[cur.s];
   if (slideChanged) renderCaption(sl);
@@ -1440,14 +1511,14 @@ function show(slideChanged) {
 function next() {
   const sl = SLIDES[cur.s];
   if (!sl.interactive && cur.k < maxK(sl)) { cur.k++; show(false); }
-  else if (cur.s < SLIDES.length - 1) { cur.s++; cur.k = 0; show(true); }
+  else if (cur.s < SLIDES.length - 1) { cur.s++; cur.k = minK(SLIDES[cur.s]); show(true); }
 }
 function prev() {
   const sl = SLIDES[cur.s];
-  if (!sl.interactive && cur.k > 0) { cur.k--; show(false); }
+  if (!sl.interactive && cur.k > minK(sl)) { cur.k--; show(false); }
   else if (cur.s > 0) { cur.s--; cur.k = maxK(SLIDES[cur.s]); show(true); }
 }
-function go(s) { cur.s = s; cur.k = 0; show(true); }
+function go(s) { cur.s = s; cur.k = minK(SLIDES[s]); show(true); }
 function updateNav() {
   const sl = SLIDES[cur.s], mk = maxK(sl), N = SLIDES.length;
   $('#prev').disabled = cur.s === 0 && cur.k === 0;
@@ -1539,3 +1610,4 @@ requestAnimationFrame(frame);
 </script>
 </body>
 </html>
+
