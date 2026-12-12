@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>과학 수업 도구 · KJE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 사이트 이름 아래 도구 카드 목록. 도구가 늘면 카드만 더함 */
+:root{
+  --bg:#EEF1F2; --paper:#FBFCFC; --ink:#1A1F23; --ink2:#4A555D; --line:#D3D9DD; --accent:#A9531F; --tag:#F3E3D7;
+  --display:'Do Hyeon', 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --body:'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root{ --bg:#14181B; --paper:#1C2227; --ink:#E5EAED; --ink2:#A3AFB7; --line:#2F383F; --accent:#E08A55; --tag:#3A2A20; color-scheme:dark; } }
+*{ box-sizing:border-box; }
+html{ padding-top:env(safe-area-inset-top, 0px); padding-bottom:env(safe-area-inset-bottom, 0px); }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.7; word-break:keep-all; }
+.wrap{ max-width:880px; margin:0 auto; padding-inline:20px; padding-block:48px 64px; }
+h1{ margin:0; font-family:var(--display); font-weight:400; font-size:clamp(40px, 8vw, 56px); line-height:1.05; }
+.sub{ margin:10px 0 32px; color:var(--ink2); max-width:60ch; }
+.tools{ display:grid; gap:14px; }
+.tool{ display:grid; gap:6px; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:20px 22px; color:inherit; text-decoration:none; }
+.tool:hover{ border-color:var(--accent); }
+.tool:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.tool .row{ display:flex; flex-wrap:wrap; gap:8px 12px; align-items:baseline; }
+.tool h2{ margin:0; font-size:21px; font-weight:700; }
+.tool .tag{ font-size:12.5px; font-weight:600; color:var(--accent); background:var(--tag); border-radius:999px; padding:1px 10px; }
+.tool p{ margin:0; color:var(--ink2); font-size:15px; }
+.group{ margin:0 0 10px; font-size:13px; font-weight:700; letter-spacing:.04em; color:var(--ink2); }
+footer{ margin-top:36px; font-size:14px; color:var(--ink2); display:flex; flex-wrap:wrap; gap:6px 18px; }
+footer a{ color:var(--ink2); text-underline-offset:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>과학 수업 도구</h1>
+  <p class="sub">고등학교 과학 수업에서 쓰는 웹 도구예요. 설치 없이 태블릿·노트북·휴대폰 브라우저에서 열고, 학생 기록은 그 기기에만 저장돼요.</p>
+
+  <p class="group" id="lab-tools">실험의 기초 · 실험도구</p>
+  <div class="tools">
+    <a class="tool" href="lab-tools/">
+      <span class="row"><h2>첫 실험 교실</h2><span class="tag">도구 익히기</span></span>
+      <p>비커부터 마이크로피펫까지 실험도구 31가지의 이름과 쓰임을 그림으로 살펴보고, 단계별 동작 모션으로 사용법을 익혀요. 전자저울·눈금실린더·피펫 등 9가지는 직접 조작해 보고, 질량·부피 측정, 희석, 여과 장치, 가열 교반 같은 실험 준비 활동 6가지를 연습해요.</p>
+    </a>
+  </div>
+
+  <p class="group" style="margin-top:28px">배터리 시험팀 · 금속의 반응성과 화학 전지</p>
+  <div class="tools">
+    <a class="tool" href="battery/">
+      <span class="row"><h2>배터리 시험팀</h2><span class="tag">실제 실험</span></span>
+      <p>실험실에서 잰 값을 조별 태블릿에 기록하고, 기록을 근거로 전극판을 식별하고 성적서를 써요. 2차 시험은 통합과학 또는 화학 과정이에요.</p>
+    </a>
+    <a class="tool" href="battery/virtual.html">
+      <span class="row"><h2>배터리 가상 시험동</h2><span class="tag">가상 실험</span></span>
+      <p>화면 속 실험대에서 거름종이, 전극판, 집게, 다이얼을 직접 조작하며 측정 절차를 익혀요. 조별·개별, 연습·평가 모드가 있어요.</p>
+    </a>
+  </div>
+
+  <p class="group" style="margin-top:28px" id="redox">산화와 환원 · 가상 실험실</p>
+  <div class="tools">
+    <a class="tool" href="redox/">
+      <span class="row"><h2>산화·환원 가상 실험실</h2><span class="tag">가상 실험</span></span>
+      <p>금속의 반응성, 산화 환원 적정, 화학 전지, 전기분해, 연료 전지를 회로판 하나로 실험해요. 연습·평가 모드가 있고, 교사 화면에서 실험실과 모드를 정한 학생용 링크를 만들 수 있어요.</p>
+    </a>
+  </div>
+
+  <p class="group" style="margin-top:28px" id="acid-base">환경 대응팀 · 산과 염기, 중화 반응</p>
+  <div class="tools">
+    <a class="tool" href="acid-base/">
+      <span class="row"><h2>환경 대응팀</h2><span class="tag">실제 실험</span></span>
+      <p>하천 오염 사고에 출동한 대응팀이 되어, 실험실에서 관찰한 결과를 조별 태블릿에 기록하고 시료 여섯 가지의 액성을 가려요. 2차 분석에서는 산성·염기성 폐수를 섞어 온도와 색 변화를 재고, 이온 모형으로 중화 반응을 설명해요.</p>
+    </a>
+    <a class="tool" href="acid-base/virtual.html">
+      <span class="row"><h2>산·염기 가상 실험실</h2><span class="tag">가상 실험</span></span>
+      <p>중학교는 지시약으로 시료의 액성을 가리고 중화 반응의 색·온도·전류 변화를 재요. 고등학교는 뷰렛으로 중화 적정해 산의 몰 농도를 구해요. 연습·평가 모드가 있고, 학생 화면은 다섯 가지 언어로 볼 수 있어요.</p>
+    </a>
+    <a class="tool" href="lectures/neutralization.html">
+      <span class="row"><h2>산·염기 중화 반응</h2><span class="tag">수업 슬라이드</span></span>
+      <p>같은 부피로 섞으면 중성일까? 염산과 수산화 나트륨 수용액 속 이온을 모형으로 보고, 넣는 양을 바꿔 가며 이온 수와 액성의 변화를 따라가요. 중화열, 지시약, 산의 종류까지 18장이에요. 클릭이나 → 키로 넘겨요.</p>
+    </a>
+  </div>
+
+  <p class="group" style="margin-top:28px" id="sensor">센서로 재기 · 마이크로비트</p>
+  <div class="tools">
+    <a class="tool" href="sensor/">
+      <span class="row"><h2>마이크로비트 전압 기록기</h2><span class="tag">센서</span></span>
+      <p>마이크로비트로 셀 전압을 0.1초마다 받아 그래프로 그리고, 조건별로 기록해 CSV로 내요. 안드로이드 태블릿·크롬북·윈도 노트북의 크롬에서 블루투스로 연결해요.</p>
+    </a>
+    <a class="tool" href="sensor/temp.html">
+      <span class="row"><h2>마이크로비트 온도 기록기</h2><span class="tag">센서</span></span>
+      <p>방수 온도 센서(DS18B20) 한두 개의 값을 1초마다 받아 그래프로 그리고, 섞은 순간 같은 때를 표시하며 기록해요. 반응열, 용해열, 단열·온실 효과 비교 실험에 써요.</p>
+    </a>
+    <a class="tool" href="sensor/start.html">
+      <span class="row"><h2>마이크로비트 처음 시작하기</h2><span class="tag">안내 자료</span></span>
+      <p>마이크로비트의 각 부분과 연결 방법, MakeCode 편집기, 첫 프로그램과 버튼·센서 예제, 자주 겪는 문제 해결을 차례로 익혀요.</p>
+    </a>
+    <a class="tool" href="sensor/check.html">
+      <span class="row"><h2>새 마이크로비트 첫 연결 점검</h2><span class="tag">교사용 점검표</span></span>
+      <p>미리 들어 있는 체험 프로그램으로 화면·버튼·센서·소리를 한 번에 점검하고, 여러 대를 기기 번호별로 기록해요.</p>
+    </a>
+  </div>
+
+  <p class="group" style="margin-top:28px" id="games">이야기 게임 · 화학자의 섬과 바다제비호</p>
+  <div class="tools">
+    <a class="tool" href="chemists-island/">
+      <span class="row"><h2>화학자의 섬</h2><span class="tag">게임</span></span>
+      <p>무인도에서 재료를 모으고 장치를 만들며 다섯 장을 풀어요. 증류와 물의 전기분해, 금속 제련과 산화·환원, 산성비와 중화, 연소열, 암모니아 합성과 화학 평형을 다뤄요. 통합과학과 화학 단계를 골라요.</p>
+    </a>
+    <a class="tool" href="chem-voyage/">
+      <span class="row"><h2>화학자의 항해</h2><span class="tag">게임</span></span>
+      <p>화학자의 섬 뒷이야기예요. 선장 K의 배에서 몰 농도와 희석(1장), 몰랄 농도와 어는점 내림(2장), 삼투와 삼투압(3장)으로 선원과 연구 기지를 구해요. 화학은 1장, 물질과 에너지는 1~3장이에요.</p>
+    </a>
+    <a class="tool" href="chem-voyage/team.html">
+      <span class="row"><h2>화학자의 항해 · 모둠판</h2><span class="tag">게임 · 모둠</span></span>
+      <p>같은 조 최대 5명이 한 배에서 함께 항해해요. 역할을 나누고, 조제대에서 실험하는 조원을 지켜보며 한마디를 보내요. 서로 다른 기기끼리 이으려면 학교 서버(Supabase) 정보를 넣은 수업용 파일이 필요해요.</p>
+    </a>
+  </div>
+
+  <p class="group" style="margin-top:28px" id="solution">용액과 농도 · 가상 실험실</p>
+  <div class="tools">
+    <a class="tool" href="solution-lab/">
+      <span class="row"><h2>용액 조제실</h2><span class="tag">가상 실험</span></span>
+      <p>저울, 부피 플라스크, 피펫으로 정해진 농도의 용액을 만들고, 냉각 곡선에서 어는점을 읽어요. 이야기 게임 없이 한 차시에 쓰기 좋아요.</p>
+    </a>
+    <a class="tool" href="lectures/molarity.html">
+      <span class="row"><h2>몰 농도</h2><span class="tag">수업 슬라이드</span></span>
+      <p>질량이 같아도 입자 수가 다른 까닭에서 시작해 몰 농도의 정의, 질량에서 몰 농도 구하기, 부피 플라스크로 용액 만들기, 묽히기, 생리 식염수 라벨 읽기까지 19장이에요. 빈칸 번호 ①~⑯은 몰 농도 학습지와 같아요.</p>
+    </a>
+    <a class="tool" href="worksheets/molarity.html">
+      <span class="row"><h2>몰 농도 학습지</h2><span class="tag">학습지</span></span>
+      <p>질량이 같아도 입자 수가 다른 까닭에서 시작해 몰 농도의 정의, 질량에서 몰 농도 구하기, 용액 만들기와 묽히기를 단계별로 익혀요. 인쇄해서 쓸 수 있어요.</p>
+    </a>
+  </div>
+
+  <p class="group" style="margin-top:28px" id="chem-labs">기체 · 열화학 · 반응 속도 · 화학 평형 · 가상 실험실</p>
+  <div class="tools">
+    <a class="tool" href="gas/">
+      <span class="row"><h2>기체 가상 실험실</h2><span class="tag">가상 실험</span></span>
+      <p>보일 법칙과 샤를 법칙을 주사기·압력 센서·물중탕으로 재고, 수상 치환으로 모은 뷰테인과 수소로 분자량과 몰 부피를 구해요. 기다리지 않고 잰 값이나 수면을 맞추지 않고 읽은 값은 근거가 되지 않아요.</p>
+    </a>
+    <a class="tool" href="thermochem/">
+      <span class="row"><h2>열화학 가상 실험실</h2><span class="tag">가상 실험</span></span>
+      <p>스타이로폼 컵 열량계로 용해 엔탈피와 중화 엔탈피를 재고, 세 반응의 ΔH로 헤스 법칙을 확인해요. 입력한 열량과 ΔH는 내가 읽은 온도 기록으로 다시 계산해 맞아야 인정돼요.</p>
+    </a>
+    <a class="tool" href="kinetics/">
+      <span class="row"><h2>반응 속도 가상 실험실</h2><span class="tag">가상 실험</span></span>
+      <p>과산화 수소 분해(촉매·효소), 대리석과 염산의 질량 감소(표면적·농도), 싸이오황산 나트륨 앙금 생성(농도·온도)으로 반응 속도를 비교해요. 근거로 고른 두 시행이 조건 하나만 다른지까지 확인해요.</p>
+    </a>
+    <a class="tool" href="equilibrium/">
+      <span class="row"><h2>화학 평형 가상 실험실</h2><span class="tag">가상 실험</span></span>
+      <p>흡광도 검량선으로 Fe³⁺ + SCN⁻ 평형 상수를 구하고, 코발트 착이온의 색으로 온도 효과를, NO₂ 주사기와 빛 센서로 압력 효과를 재요. 색이 더 변하지 않을 때까지 기다린 기록만 근거가 돼요.</p>
+    </a>
+  </div>
+
+  <p class="group" style="margin-top:28px" id="ar">AR · 현실 공간에 띄우기</p>
+  <div class="tools">
+    <a class="tool" href="ar-photo/">
+      <span class="row"><h2>AR 포토</h2><span class="tag">AR</span></span>
+      <p>하트나 내가 고른 사진(액자, 배경을 지운 투명 PNG)을 AR로 현실 공간에 놓아 보고, 카메라 화면에 띄워 같이 사진을 찍어 저장해요. 고른 사진은 휴대폰 밖으로 보내지 않아요.</p>
+    </a>
+    <a class="tool" href="ar-photo/exhibit.html">
+      <span class="row"><h2>AR 전시관</h2><span class="tag">AR</span></span>
+      <p>사진·이름·설명으로 전시물을 만들면 실제 공간에 전시대가 세워지고, 걸어 다니며 볼 수 있어요. 학생이 만든 전시 파일을 선생님이 합쳐 하나의 전시관으로 나눠요. 아무것도 붙이지 않는 전시라 공간을 훼손하지 않아요.</p>
+    </a>
+    <a class="tool" href="ar-photo/marker.html">
+      <span class="row"><h2>카드로 하는 AR</h2><span class="tag">AR · 시험판</span></span>
+      <p>인쇄한 카드를 비추면 카드 위에 하트나 내 사진이 서고, 셔터로 바로 사진을 저장해요. 내 그림으로 카드를 만들어 학생과 나눌 수 있어요.</p>
+    </a>
+  </div>
+
+  <p class="group" style="margin-top:28px" id="earth">지구과학 · 대기와 해양</p>
+  <div class="tools">
+    <a class="tool" href="earth/general-circulation.html">
+      <span class="row"><h2>대기 대순환</h2><span class="tag">인터랙티브 자료</span></span>
+      <p>위도별 에너지 불균형에서 시작해 전향력, 해들리·페렐·극순환, 바람과 기압대, 사막과 열대 우림의 분포, 표층 해류까지 장면을 넘기며 살펴봐요. 위도와 자전을 바꿔 보는 실험과 확인 문제가 있어요.</p>
+    </a>
+    <a class="tool" href="earth/el-nino.html">
+      <span class="row"><h2>엘니뇨와 라니냐</h2><span class="tag">인터랙티브 자료</span></span>
+      <p>무역풍, 표층 해수, 용승, 워커 순환을 적도 태평양 단면에서 연결해 보고, 엘니뇨와 라니냐 때 무엇이 달라지는지 비교해요. 무역풍 세기를 바꿔 보는 실험, 남방 진동, 확인 문제가 있어요.</p>
+    </a>
+    <a class="tool" href="earth/heat-budget.html">
+      <span class="row"><h2>지구의 열수지</h2><span class="tag">인터랙티브 자료</span></span>
+      <p>태양 복사 100이 어디로 가는지 따라가며 지표·대기·지구 전체의 열수지를 확인하고, 온실 효과와 지구 온난화가 일어나는 과정을 복사 평형과 비교해요. 이산화 탄소·기온·북극 해빙 자료, 온실 기체와 반사율을 바꿔 보는 실험, 확인 문제가 있어요.</p>
+    </a>
+  </div>
+
+  <p class="group" style="margin-top:28px" id="physics">물리 · 전기와 자기</p>
+  <div class="tools">
+    <a class="tool" href="physics/electromagnetic-induction.html">
+      <span class="row"><h2>전자기 유도</h2><span class="tag">인터랙티브 자료</span></span>
+      <p>자석과 코일, 검류계로 유도 전류가 언제 흐르고 어느 방향으로 흐르는지 장면을 넘기며 살펴봐요. 자석이 코일을 통과할 때의 그래프, 렌츠 법칙, 발전기와 발전소, 생활 속 이용까지 다루고, 자석을 직접 끌어 보는 실험과 확인 문제가 있어요. 그림은 손가락으로 확대할 수 있어요.</p>
+    </a>
+    <a class="tool" href="physics/virtual-lab.html">
+      <span class="row"><h2>전자기 유도 가상 실험실</h2><span class="tag">가상 실험 · 교사 설명용</span></span>
+      <p>수업 중 화면에 띄워 시연하는 가상 실험실이에요. 자석과 코일, 코일을 통과해 떨어지는 자석의 전류 그래프, 관 속 자석 낙하(플라스틱·알루미늄·구리), 손발전기의 전압과 돌리는 힘을 실험하고 기록표와 그래프로 정리해요. 열린 회로 비교, 실시간 그래프와 낙하 시점 되짚기, 간이전동기 만들기도 할 수 있어요.</p>
+    </a>
+    <a class="tool" href="physics/simple-motor.html"><span class="row"><h2>간이전동기 만들기</h2><span class="tag">가상 실험 · 제작 탐구</span></span><p>에나멜선 벗김 위치, 전지와 자석의 극성, 시작 각도와 마찰을 바꾸며 계속 도는 조건을 찾아요. 접촉부 확대, 통전 표시, 비교 기록과 CSV 저장을 지원해요.</p></a>
+  </div>
+
+  <footer>
+    <span>제작 · KJE</span>
+    <a href="battery/privacy.html">개인정보 처리방침</a>
+    <a href="chemists-island/manual.html">화학자의 섬 교사용 매뉴얼</a>
+    <span>기록은 학생 기기에 저장되고, 선생님께는 결과 파일로 내요.</span>
+  </footer>
+</div>
+</body>
+</html>

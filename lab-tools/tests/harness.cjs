@@ -1,0 +1,3 @@
+const {JSDOM,VirtualConsole}=require('jsdom'),fs=require('fs'),path=require('path');
+module.exports=()=>{const errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));const dom=new JSDOM(fs.readFileSync(process.env.LAB_HTML||path.join(__dirname,'../index.html'),'utf8'),{url:'https://test.invalid/',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){w.matchMedia=()=>({matches:true,addEventListener(){}});w.HTMLElement.prototype.scrollIntoView=()=>{};}}),w=dom.window;
+const frame=(id,step,t,state={},previous)=>new w.DOMParser().parseFromString(w.LAB_MOTION.frame({id,step,mode:'guide',state:{...w.LAB_PRACTICE.create(id),stage:step+1,...state},previous},t),'image/svg+xml');return{w,dom,doc:w.document,frame,errors};};

@@ -1,0 +1,6 @@
+// Instructions name the same operation and quantities that the integrated models show.
+const assert=require('node:assert/strict'),{w,frame,errors}=require('./harness.cjs')(),L=id=>w.LAB_PRACTICE.lessons.find(l=>l.id===id);
+assert.match(L('volflask').steps[1][1],/녹인/);assert.match(L('volflask').steps[1][1],/유리막대를 쓰지/);assert.match(L('volflask').steps[3][1],/손을 떼/);assert.match(L('funnel').steps[3][1],/헹궈/);assert.match(L('funnel').note,/흐름/);assert.match(L('rod').steps[2][1],/선택/);assert.match(L('cylinder').note,/TC/);assert.match(L('micropipette').note,/회수/);
+for(const [id,k]of[['paper',3],['funnel',3],['volflask',1],['micropipette',6],['boat',3],['beaker',2]]){const f=frame(id,k,.6);assert(f.documentElement.getAttribute('data-motion-description'));assert(f.documentElement.getAttribute('data-approved-model'));}
+for(const id of ['filter','heating']){const t=w.LAB_PREPARATION.tasks.find(t=>t.id===id);assert.match(t.intro,id==='filter'?/붓지 않아요/:/켜지 않아요/);}
+assert(!w.LAB_APPROVED.filterPrep(6,1).includes('data-glass-rod'));assert(!w.LAB_APPROVED.filterPrep(6,1).includes('data-solid-location'));assert.deepEqual(errors,[]);console.log('PASS instructions, quantities, optional rods and preparation-only states');w.close();
