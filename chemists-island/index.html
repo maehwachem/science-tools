@@ -409,8 +409,29 @@ td.ok{color:var(--good)}td.no{color:var(--bad)}
   .toast{animation:none}#flash{display:none}.chip.low{animation:none}.panel.boom{animation:none}
 }
 </style>
+<style>
+#awardView{box-sizing:border-box;width:min(96vw,660px);max-width:none;max-height:94vh;max-height:94dvh;padding:0;border:2px solid #5b847c;border-radius:12px;background:#fcf9ed;color:#183d41;overflow:auto;overscroll-behavior:contain}
+#awardView::backdrop{background:#061d29bf}
+#awardView header{display:flex;align-items:center;justify-content:center;gap:6px;position:sticky;top:0;background:#123f42;padding:10px;flex-wrap:wrap}
+#awardView .btn{font-size:15px;min-height:44px;padding:7px 12px}
+#awardView p{margin:12px 16px;line-height:1.6;color:#21454a;font-size:14px}
+#awardPage{display:block;width:100%;height:auto;image-rendering:auto;touch-action:pinch-zoom pan-y}
+@media print{
+ @page{size:A4 portrait;margin:0}
+ html:has(#awardView[open]),body:has(#awardView[open]){width:210mm!important;height:296mm!important;display:block!important;padding:0!important;margin:0!important;overflow:visible!important;background:white!important}
+ body:has(#awardView[open])>:not(#awardView),#awardView header,#awardView p{display:none!important}
+ #awardView[open]{margin:0!important;position:static!important;inset:auto!important;border:0;box-shadow:none;border-radius:0;padding:0;width:210mm;max-height:none;height:296mm;overflow:hidden;background:white}
+ #awardView::backdrop{background:transparent}
+ #awardPage{width:208mm!important;height:auto!important;margin:0 auto;print-color-adjust:exact}
+}
+</style>
 </head>
 <body>
+<dialog id="awardView" aria-label="나의 탐험 업적">
+<header><button class="btn primary" id="awardPrint">인쇄 · PDF</button><button class="btn" id="awardImage">이미지 저장</button><button class="btn" id="awardClose">닫기</button></header>
+<p>인쇄창에서 PDF로 저장할 수 있어요. 휴대폰에서 인쇄창이 열리지 않으면 이미지로 저장하세요.</p>
+<canvas id="awardPage" role="img" aria-label="탐험 업적 기록"></canvas>
+</dialog>
 <div id="app">
   <canvas id="world" aria-label="섬 지도"></canvas>
 
@@ -472,11 +493,12 @@ td.ok{color:var(--good)}td.no{color:var(--bad)}
           <div id="savedPinRow" hidden><input id="sPin" class="pinin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="개인 코드 6자리"></div>
           <p class="formerr" id="savedErr"></p>
           <button class="btn primary wide" id="btnCont">이어서 하기</button>
+          <button class="btn wide" id="savedAward" hidden>탐험 업적 출력 · 저장</button>
           <button class="linkbtn" id="btnShowNew">새로 시작하기</button>
         </div>
         <form class="newform" id="newForm" novalidate>
           <p class="confinfo" id="confInfo" hidden></p>
-          <p class="formtitle" id="infoTitle">나의 정보 <small>제출 파일에 표시된다</small></p>
+          <p class="formtitle" id="infoTitle">나의 정보 <small>제출 파일과 탐험 업적표에 표시된다</small></p>
           <div class="idgrid">
             <label>학년<select id="fGrade"><option value="">-</option><option>1</option><option>2</option><option>3</option></select></label>
             <label>반<input id="fCls" inputmode="numeric" maxlength="2" autocomplete="off"></label>
@@ -555,7 +577,7 @@ td.ok{color:var(--good)}td.no{color:var(--bad)}
 <script>
 'use strict';
 // the page exactly as delivered, used to build a copy with a class roster inside
-const GAME_VERSION='2026-10-07.2';
+const GAME_VERSION='2026-12-13.1';
 /* ---------- 소리: 파일 없이 Web Audio로 만든다. 기기 설정이라 학생 기록과 따로 저장 ---------- */
 const SOUND_KEY='ci-sound';
 const SFX=(()=>{const st={on:true,music:false,vol:0.5,set:false};try{const v=JSON.parse(localStorage.getItem(SOUND_KEY)||'null');if(v){Object.assign(st,v);st.set=true;}}catch(_){}return st;})();
@@ -1814,7 +1836,7 @@ const QUESTS=[
     check:()=>s.stats.n2Made>=2},
   {ch:5,id:'first',title:'첫 암모니아',text:'합성탑을 가동해 암모니아를 얻자.',hint:'수소가 모자라면 빗물 탱크의 물을 전기분해하자. 전기분해 장치를 이 섬에 설치하면 된다.',
     check:()=>s.stats.nh3Made>0},
-  {ch:5,id:'yield',title:'조건 찾기',get text(){return isAdv()?'한 번 가동해서 암모니아를 1.5 mol 이상 얻되, 그 가동에서 평형의 90% 이상까지 다가가게 하자.':'한 번 가동해서 암모니아를 1.5 mol 이상 얻자.';},hint:'온도, 압력, 촉매를 하나씩 바꿔 보며 비교하자. 넣는 기체의 비율도 중요하다.',
+  {ch:5,id:'yield',title:'한 번에 얻은 암모니아',get text(){return isAdv()?'한 번 가동해서 암모니아를 1.5 mol 이상 얻되, 그 가동에서 평형의 90% 이상까지 다가가게 하자.':'한 번 가동해서 암모니아를 1.5 mol 이상 얻자.';},hint:'온도, 압력, 촉매를 하나씩 바꿔 보며 비교하자. 넣는 기체의 비율도 중요하다.',
     check:()=>s.stats.bestBatch>=1.5&&(!isAdv()||!!s.flags.hbNearEq)},
   {ch:5,id:'acid',title:'황산',text:'화산의 황으로 황산 1 mol을 만들자.',hint:'황산 탑을 쓰자. 황이 없다면 지도로 화산 분기공에 다녀오자.',
     check:()=>s.stats.h2so4Made>=1},
@@ -1853,7 +1875,7 @@ const TRACK={
   ferment:()=>s.flags.jarCrafted?[tr('grape'),{k:'wine',label:'꺼낸 발효액',have:s.stats.wineMade,need:1}]:[tr('stone',4)],
   ethanol:()=>[tr('wine'),tr('wood'),{k:'ethanol',label:'증류한 에탄올',have:s.stats.ethanolMade,need:2}],
   blue:()=>[tr('methane'),tr('ethanol'),...(inv('h2')?[tr('h2')]:[])],
-  liftoff:()=>[{label:'모인 열(kJ)',have:Math.round(s.balloonQ),need:3000},tr('methane'),tr('ethanol')],
+  liftoff:()=>[{label:'모인 열(kJ)',have:Math.floor(s.balloonQ),need:balloonNeed()},tr('methane'),tr('ethanol')],
   n2:()=>[{k:'n2',label:'모은 질소',have:s.stats.n2Made,need:2}],
   first:()=>[tr('n2'),tr('h2'),tr('water')],
   yield:()=>[{label:'한 번에 얻은 NH₃',have:s.stats.bestBatch,need:1.5},tr('n2'),tr('h2')],
@@ -1977,6 +1999,7 @@ function plotsTick(dt){
         else if(p.stage==='sprout'&&p.grow>=25){p.stage='bloom';checkQuests();}}}
     if(p.stage==='bloom'&&!p.wilt)blooms++;
   }
+  if(ui.lastBlooms!==blooms){ui.lastBlooms=blooms;hudDirty=true;}
   if(blooms>=4&&!s.flags.fourBloom){s.flags.fourBloom=true;checkQuests();}
   if(s.rainCheck&&s.time>=s.rainCheck){s.rainCheck=0;
     if(Object.values(s.plots).some(p=>p.lime>0&&phOK(plotPH(p))))unlockNote('buffer');
@@ -2166,7 +2189,7 @@ function pNotes(){
 }
 function pMenu(){
   return `<h2>메뉴</h2>
-  <h3>나의 기록</h3><p>${studentLabel()}<br><span class="fine">학습 단계: ${s.level==='int'?'통합과학':'화학 선택 과목'}${(s.endCh||5)<5||s.startCh>1?`, 수업 범위 ${s.startCh||1}~${s.endCh||5}장`:''}${s.classCode?` (코드 ${s.classCode})`:''}</span></p>
+  <h3>나의 기록</h3>${awardButton()}<p>${escAttr(studentLabel())}<br><span class="fine">학습 단계: ${s.level==='int'?'통합과학':'화학 선택 과목'}${(s.endCh||5)<5||s.startCh>1?`, 수업 범위 ${s.startCh||1}~${s.endCh||5}장`:''}${s.classCode?` (코드 ${s.classCode})`:''}</span></p>
   ${MODE==='shared'?'<button class="btn primary wide" data-act="handoff">그만하고 넘기기</button><p class="fine">저장하고 첫 화면으로 돌아간다. 내 기록은 이 기기에 그대로 남는다.</p>':''}
   <div class="row"><button class="btn primary" data-act="openReport">제출 파일 만들기</button><button class="btn" data-act="openBackup">기록 저장·복원</button><button class="btn" data-act="openStudent">나의 정보</button></div>
   <h3>소리</h3>
@@ -2187,14 +2210,16 @@ function pMenu(){
   <button class="btn danger" data-act="reset">${ui.confirmReset?'한 번 더 누르면 기록을 지운다':MODE==='base'?'처음부터 다시 하기':'내 기록 지우고 처음부터'}</button>`;
 }
 function pStill(){
-  return `<h2>⚗️ 증류기</h2><p class="sub">바닷물은 물과 여러 염이 섞인 혼합물이다. 끓여서 나온 수증기를 식혀 모으면 순수한 물을 얻는다.</p>
-  <div class="have box">보유: 바닷물 ${fmtN(inv('seawater'))}통, 목재 ${fmtN(inv('wood'))}개</div>
+  const wine=ui.wineResult||(!ui.msg&&inv('wine')>0);
+  const wineInfo='발효액을 데우면 에탄올이 더 많이 포함된 증기가 나온다. 증기를 식혀 에탄올 농도가 높아진 액체를 모은다.';
+  return `<h2>⚗️ 증류기</h2><p class="sub">${wine?wineInfo:'바닷물은 물과 여러 염이 섞인 혼합물이다. 끓여서 나온 수증기를 식혀 모으면 순수한 물을 얻는다.'}</p>
+  <div class="have box">보유: ${wine?`발효액 속 에탄올 ${fmtN(inv('wine'))} mol, 에탄올 연료 ${fmtN(inv('ethanol'))} mol, `:''}바닷물 ${fmtN(inv('seawater'))}통, 목재 ${fmtN(inv('wood'))}개</div>
   <div class="opt"><b>증류</b><span>바닷물 1통 + 목재 1개 → ${fmtF('H2O')} 2 mol + ${fmtF('NaCl')} 1 mol</span>
     <button class="btn primary" data-act="distill"${inv('seawater')>=1&&inv('wood')>=1?'':' disabled'}>증류하기</button></div>
   ${inv('wine')>0?`<div class="opt"><b>발효액 증류</b><span>발효액 전부(에탄올 ${fmtN(inv('wine'))} mol어치) + 목재 1개 → ${fmtF('C2H5OH')} ${fmtN(inv('wine'))} mol</span>
     <button class="btn primary" data-act="distillWine"${inv('wood')>=1?'':' disabled'}>에탄올 모으기</button></div>`:''}
   ${ui.msg||''}
-  <p class="fine">게임에서는 양을 단순화했다. 실제 바닷물 1 L에는 물 약 55 mol, NaCl 약 0.5 mol이 들어 있다.</p>
+  <p class="fine">${wine?'게임에서는 회수 과정의 손실을 생략하고 에탄올의 양만 계산한다. 한 번 증류한 액체에는 물도 섞여 있다.':'게임에서는 양을 단순화했다. 실제 바닷물 1 L에는 물 약 55 mol, NaCl 약 0.5 mol이 들어 있다.'}</p>
   <div class="row end"><button class="btn ghost" data-act="pickup">증류기 회수</button></div>`;
 }
 function pElec(){
@@ -2212,7 +2237,7 @@ function pElec(){
     <div class="tubewrap"><div class="tube"><i id="tA" style="height:${lv.a}%"></i></div><span>(−)극<br>${lv.a?fmtF('H2'):'&nbsp;'}</span></div>
     <div class="tubewrap"><div class="tube"><i id="tB" class="${cl?'cl':''}" style="height:${lv.b}%"></i></div><span>(+)극<br>${lv.b?(cl?fmtF('Cl2'):fmtF('O2')):'&nbsp;'}</span></div>
   </div>
-  <div class="stepper">분해할 물 <button class="btn sm" data-act="eN" data-v="-1"${e.busy||e.n<=1?' disabled':''} aria-label="줄이기">−</button><b>${e.n}</b> mol
+  <div class="stepper">${ui.msg&&!e.busy?"다음에 분해할 물":"분해할 물"} <button class="btn sm" data-act="eN" data-v="-1"${e.busy||e.n<=1?' disabled':''} aria-label="줄이기">−</button><b>${e.n}</b> mol
     <button class="btn sm" data-act="eN" data-v="1"${e.busy||e.n>=maxN?' disabled':''} aria-label="늘리기">+</button>
     <span class="fine">보유 물 ${fmtN(inv('water'))} mol${e.sol==='salt'?`, 소금 ${fmtN(inv('salt'))} mol`:''}</span></div>`;
   h+=e.busy?`<div class="prog"><i style="animation-duration:${e.dur}s"></i></div><p class="sub">태양전지로 전류를 흘리는 중...</p>`
@@ -2234,7 +2259,7 @@ function pReact(){
   return `<h2>🔥 반응로</h2><p class="sub">수소와 산소를 반응시켜 에너지를 얻는다. 반응식 양쪽의 원자 수가 같아야 작동한다.</p>
   <div class="eq"><span class="side">${coef('a')}<span class="sp">${fmtF('H2')}</span><span class="op">+</span>${coef('b')}<span class="sp">${fmtF('O2')}</span></span><span class="side"><span class="op">→</span>${coef('c')}<span class="sp">${fmtF(prod)}</span></span></div>
   <table class="atoms"><tr><th>원자</th><th>반응물 쪽</th><th>생성물 쪽</th><th>비교</th></tr>${row('H')}${row('O')}</table>
-  <h3>넣을 양</h3>${load('h','H2','h2')}${load('o','O2','o2')}
+  <h3>${ui.msg?'다음 반응에 넣을 양':'넣을 양'}</h3>${load('h','H2','h2')}${load('o','O2','o2')}
   <button class="btn primary wide" data-act="rRun">반응 시작</button>${ui.msg||''}
   <div class="row end"><button class="btn ghost" data-act="pickup">반응로 회수</button></div>`;
 }
@@ -2257,6 +2282,11 @@ function smAtoms(){
 }
 function pSmelt(){
   const kind=smKind(),m=ui.sm;
+  if(ui.smResult){
+    return '<h2>'+(kind==='furnace'?'용광로':'가마')+' · 제련 결과</h2>'+ui.smResult+ui.msg+
+      '<button class="btn primary wide" data-act="smAgain">다음 제련 준비</button>'+assume('smelt')+
+      '<button class="btn ghost wide" data-act="pickup">'+(kind==='furnace'?'용광로':'가마')+' 회수</button>';
+  }
   const ores=[['cuo','흑동석'],['fe2o3','적철석']].filter(([k])=>inv(k)>0);
   if(kind==='furnace'&&inv('sponge')>0)ores.push(['sponge','해면철']);
   if(s.flags.enteredVolcano&&inv('stone')>0)ores.push(['stone','석회암']);
@@ -2306,7 +2336,7 @@ function pSmelt(){
   h+=`<div class="eq"><span class="side">${coef('a')}<span class="sp">${fmtF(o.f)}</span><span class="op">+</span>${coef('b')}<span class="sp">${fmtF(r.f)}</span></span><span class="side"><span class="op">→</span>${coef('c')}<span class="sp">${fmtF(o.mf)}</span><span class="op">+</span>${coef('d')}<span class="sp">${fmtF(r.by)}</span></span></div>
   <table class="atoms"><tr><th>원자</th><th>반응물 쪽</th><th>생성물 쪽</th><th>비교</th></tr>${els.map(e=>{const ok=(L[e]||0)===(R[e]||0);
     return `<tr><td>${e}</td><td>${L[e]||0}</td><td>${R[e]||0}</td><td class="${ok?'ok':'no'}">${ok?'같음':'다름'}</td></tr>`;}).join('')}</table>
-  <h3>넣을 양</h3>
+  <h3>${ui.msg?'다음 제련에 넣을 양':'넣을 양'}</h3>
   <div class="loadrow"><span class="lbl">${fmtF(o.f)}</span><button class="btn sm" data-act="smLoad" data-k="on" data-v="-1"${m.on<=0?' disabled':''} aria-label="줄이기">−</button><b>${fmtN(m.on)}</b>
     <button class="btn sm" data-act="smLoad" data-k="on" data-v="1"${m.on>=inv(m.ore)?' disabled':''} aria-label="늘리기">+</button><span class="fine">mol (보유 ${fmtN(inv(m.ore))})</span></div>
   <div class="loadrow"><span class="lbl">${fmtF(r.f)}</span><button class="btn sm" data-act="smLoad" data-k="rn" data-v="-0.5"${m.rn<=0?' disabled':''} aria-label="줄이기">−</button><b>${fmtN(m.rn)}</b>
@@ -2341,6 +2371,7 @@ function smeltRun(){
     ui.msg=msg('good',`석회암 ${fmtN(n)} mol이 ${fmtF('CaO')} ${fmtN(n)} mol과 ${fmtF('CO2')} ${fmtN(n)} mol로 나뉘었다. 하얀 가루가 남았다. 생석회다.`);
     unlockNote('quicklime');boom();checkQuests();save();return rerender();
   }
+  if(ui.smResult)return;
   const {L,R,els}=smAtoms(),bad=els.filter(e=>(L[e]||0)!==(R[e]||0));
   if(bad.length){
     ui.msg=msg('bad',`불은 붙었지만 반응식대로라면 ${bad.join(', ')} 원자 수가 양쪽에서 다르다. 반응 전후에 원자는 새로 생기거나 사라지지 않는다. 계수를 조정해 보자.`);
@@ -2368,6 +2399,11 @@ function smeltRun(){
     lim=`<br>${fmtF(limF)}가 먼저 바닥나서 ${fmtF(restF)} ${fmtN(amtL)} mol은 그대로 남았다.`;unlockNote('limiting');}
   if(gcd(gcd(m.a,m.b),gcd(m.c,m.d))>1)unlockNote('simplest');
   ui.msg=msg('good',`${pname} ${fmtN(amt)} mol을 얻었다.<br>${fmtF(o.f)}는 산소를 잃었다(환원). ${fmtF(r.f)}는 산소를 얻어 ${fmtF(r.by)}가 되었다(산화).${r.byItem?` 생긴 물 ${fmtN(by)} mol은 모아 두었다.`:''}${extra}${lim}`);
+  // 소진된 광석 대신 다음 광석을 자동 선택하면 방금 실행한 반응식이 사라진다.
+  if(!inv(m.ore)||!smRedMax()){
+    const term=(n,f)=>(n===1?'':n)+fmtF(f);
+    ui.smResult='<div class="have box">'+term(m.a,o.f)+' + '+term(m.b,r.f)+' → '+term(m.c,o.mf)+' + '+term(m.d,r.by)+'</div>';
+  }
   unlockNote('redox');unlockNote(m.red==='coal'?'carbonRole':'hydrogenReduce');
   logRun('smelt',{ok:true,where:kind==='furnace'?'용광로':'가마',ore:o.f,red:r.f,coef:`${m.a} : ${m.b} : ${m.c} : ${m.d}`,product:pname,amt,note:m.ore==='fe2o3'&&kind==='furnace'?(lime?'석회암 넣음':'석회암 없음'):''});
   boom();checkQuests();save();rerender();
@@ -2825,11 +2861,11 @@ function combust(fk,r){
   return {co2,co,soot,h2o,h2left,o2left,heat};
 }
 function pBalloon(){
-  const b=ui.bn,q=Math.round(s.balloonQ);
+  const b=ui.bn,q=Math.floor(s.balloonQ);
   let h=`<h2>🎈 열기구</h2><p class="sub">버너의 불로 기구 속 공기를 데우면 공기가 팽창해 가벼워지고, 기구가 떠오른다.</p>
   <div class="meter"><i style="width:${Math.min(100,q/balloonNeed()*100)}%"></i><span>모인 열 ${q} / ${balloonNeed()} kJ</span></div>`;
   if(s.flags.liftoff)return h+`<p>한 번 하늘에 올랐던 기구다.</p><button class="btn primary wide" data-act="flyFactory">공장 섬으로 날아가기</button>`+burnerUI(b)+(ui.msg||'');
-  if(q>=balloonNeed())h+=`<button class="btn primary wide" data-act="liftoff">하늘로 오르기</button>`;
+  if(s.balloonQ>=balloonNeed())h+=`<button class="btn primary wide" data-act="liftoff">하늘로 오르기</button>`;
   return h+burnerUI(b)+(ui.msg||'');
 }
 function burnerUI(b){
@@ -2838,7 +2874,7 @@ function burnerUI(b){
   if(!fuels.some(f=>f[0]===b.fuel))b.fuel=fuels[0][0];
   const max=inv(b.fuel);b.n=clamp(b.n,Math.min(0.5,max),max);
   const air=AIR.find(a=>a[0]===b.air);
-  return `<h3>연료</h3><div class="seg" role="group" aria-label="연료">${fuels.map(([id,l])=>`<button class="segb${b.fuel===id?' on':''}" data-act="bnFuel" data-v="${id}">${l}</button>`).join('')}</div>
+  return `<h3>${ui.msg?"다음 연소에 쓸 연료":"연료"}</h3><div class="seg" role="group" aria-label="연료">${fuels.map(([id,l])=>`<button class="segb${b.fuel===id?' on':''}" data-act="bnFuel" data-v="${id}">${l}</button>`).join('')}</div>
   <div class="loadrow"><button class="btn sm" data-act="bnN" data-v="-0.5"${b.n<=0.5?' disabled':''} aria-label="줄이기">−</button><b>${fmtN(b.n)}</b>
     <button class="btn sm" data-act="bnN" data-v="0.5"${b.n+0.5>max+1e-9?' disabled':''} aria-label="늘리기">+</button><span class="fine">mol (보유 ${fmtN(max)})</span></div>
   <h3>공기 구멍</h3><div class="seg" role="group" aria-label="공기 구멍">${AIR.map(([id,l])=>`<button class="segb${b.air===id?' on':''}" data-act="bnAir" data-v="${id}">${l}</button>`).join('')}</div>
@@ -2881,6 +2917,7 @@ function xiEq(a,b,T,P){
 }
 const hbK=(T,P,cat)=>{const c=HB_CATS[cat];return c.kr*Math.sqrt(P/200)*Math.exp(-c.Ea/8.314*(1/T-1/723))*12;};
 function hbCats(){return [['none','없음'],...(inv('fe')>0?[['lump','철 덩어리']]:[]),...(inv('catalyst')>0?[['powder','철 가루 촉매']]:[])];}
+function matchingBatch(hb){return hb.last&&['T','P','cat','a','b'].every(k=>hb.last[k]===hb[k])?hb.last:null;}
 function hbChart(hb){
   const a=hb.run?hb.run.a:hb.a,b=hb.run?hb.run.b:hb.b,T=(hb.run?hb.run.T:hb.T)+273,P=hb.run?hb.run.P:hb.P;
   const xe=a>0&&b>0?xiEq(a,b,T,P):0,yeq=a+b>0?2*xe/(a+b-2*xe):0;
@@ -2891,7 +2928,7 @@ function hbChart(hb){
   g+=`<line x1="${L}" y1="${Y(yeq)}" x2="${Wd-8}" y2="${Y(yeq)}" stroke="#ef8a1f" stroke-width="2" stroke-dasharray="6 4"/>
     <text x="${Wd-10}" y="${Y(yeq)-5}" text-anchor="end" font-size="11" fill="#ef8a1f">평형 ${Math.round(yeq*100)}%</text>
     <text x="${(L+Wd)/2}" y="${Hd-4}" text-anchor="middle" font-size="10" fill="currentColor">가동 시간 →</text>`;
-  const r=hb.run||(hb.last&&hb.last.T===hb.T&&hb.last.P===hb.P&&hb.last.cat===hb.cat?hb.last:null);
+  const r=hb.run||matchingBatch(hb);
   if(!hb.run&&hb.last&&!r)g+=`<text x="${(L+Wd)/2}" y="${top+16}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">조건을 바꿨다. 가동하면 새 곡선이 그려진다.</text>`;
   if(r){const tau=hb.run?Math.min(1,(clock-hb.run.t0)/HB_ANIM):1,pts=[];
     for(let i=0;i<=40;i++){const u=i/40*tau,xi=r.xe*(1-Math.exp(-r.k*u)),yy=2*xi/(r.a+r.b-2*xi);pts.push(`${X(u).toFixed(1)},${Y(yy).toFixed(1)}`);}
@@ -2918,7 +2955,8 @@ function runLog(){
 function pHaber(){
   const hb=ui.hb,busy=!!hb.run,cats=hbCats();
   if(!cats.some(c=>c[0]===hb.cat))hb.cat='none';
-  hb.a=clamp(hb.a,0,inv('n2'));hb.b=clamp(hb.b,0,inv('h2'));
+  // 가동 중에는 기체가 탑 안에 있어 가방 수량에서 빠진다.
+  if(!busy){hb.a=clamp(hb.a,0,inv('n2'));hb.b=clamp(hb.b,0,inv('h2'));}
   const step=(k,d,lo,hi,unit)=>`<div class="loadrow"><span class="lbl">${k==='T'?'온도':'압력'}</span><button class="btn sm" data-act="hbSet" data-k="${k}" data-v="${-d}"${busy||hb[k]<=lo?' disabled':''} aria-label="낮추기">−</button><b>${hb[k]}</b>
     <button class="btn sm" data-act="hbSet" data-k="${k}" data-v="${d}"${busy||hb[k]>=hi?' disabled':''} aria-label="높이기">+</button><span class="fine">${unit}</span></div>`;
   const gas=(k,key,f)=>`<div class="loadrow"><span class="lbl">${fmtF(f)}</span><button class="btn sm" data-act="hbGas" data-k="${k}" data-v="-0.5"${busy||hb[k]<=0?' disabled':''} aria-label="줄이기">−</button><b>${fmtN(hb[k])}</b>
@@ -2927,10 +2965,10 @@ function pHaber(){
   <div class="eq"><span class="side"><span class="sp">${fmtF('N2')}</span><span class="op">+</span><span class="sp">3${fmtF('H2')}</span></span><span class="side"><span class="op">⇌</span><span class="sp">2${fmtF('NH3')}</span></span></div>
   <p class="fine" style="text-align:center">ΔH = −92 kJ (발열)</p>
   ${hbChart(hb)}
-  ${busy||hb.last?`<div class="rates"><span>정반응</span><i style="width:${Math.round(hbRates(hb)[0]*100)}%"></i><span>역반응</span><i class="rev" style="width:${Math.round(hbRates(hb)[1]*100)}%"></i></div>`:''}
+  ${busy||matchingBatch(hb)?`<div class="rates"><span>정반응</span><i style="width:${Math.round(hbRates(hb)[0]*100)}%"></i><span>역반응</span><i class="rev" style="width:${Math.round(hbRates(hb)[1]*100)}%"></i></div>`:''}
   <h3>조건</h3>${step('T',50,200,600,'°C')}${step('P',50,50,250,'기압 (낡은 탑이라 250기압까지)')}
   <p>촉매</p><div class="seg" role="group" aria-label="촉매">${cats.map(([id,l])=>`<button class="segb${hb.cat===id?' on':''}" data-act="hbCat" data-v="${id}"${busy?' disabled':''}>${l}</button>`).join('')}</div>
-  <h3>넣을 기체</h3>${gas('a','n2','N2')}${gas('b','h2','H2')}`;
+  <h3>${busy?'가동 중인 투입량':hb.last?'다음 가동에 넣을 기체':'넣을 기체'}</h3>${gas('a','n2','N2')}${gas('b','h2','H2')}`;
   h+=busy?`<p class="sub">합성탑이 웅웅 울린다...</p>`:`<button class="btn primary wide" data-act="hbRun"${hb.a>0&&hb.b>0?'':' disabled'}>가동하기</button>`;
   if(!inv('n2')&&!busy)h+=`<p class="fine">질소가 없다. 정제기로 공기에서 질소를 얻자.</p>`;
   h+=runLog()+assume('haber');
@@ -2950,7 +2988,7 @@ function hbRun(){
     s.stats.nh3Made+=nh3;s.stats.bestBatch=Math.max(s.stats.bestBatch,nh3);
     const u=xe>0?xi/xe:0,yeq=2*xe/(a+b-2*xe);if(nh3>=1.5&&u>=0.9)s.flags.hbNearEq=true;
     hb.last=hb.run;hb.run=null;
-    ui.msg=msg(nh3>0?'good':'warn',`가동을 마쳤다. 이 조건의 평형 비율은 ${Math.round(yeq*100)}%이고, 그중 ${Math.round(u*100)}%까지 다가갔다.<br>${fmtF('NH3')} ${fmtN(nh3)} mol을 얻었다. 반응하지 않은 ${fmtF('N2')} ${fmtN(a-xi)} mol과 ${fmtF('H2')} ${fmtN(b-3*xi)} mol은 탱크로 돌려보냈다.`
+    ui.msg=msg(nh3>0?'good':'warn',`가동을 마쳤다. 투입량은 질소 ${fmtN(a)} mol과 수소 ${fmtN(b)} mol이다.<br>이 조건의 평형 비율은 ${Math.round(yeq*100)}%이고, 그중 ${Math.round(u*100)}%까지 다가갔다.<br>${fmtF('NH3')} ${fmtN(nh3)} mol을 얻었다. 반응하지 않은 ${fmtF('N2')} ${fmtN(a-xi)} mol과 ${fmtF('H2')} ${fmtN(b-3*xi)} mol은 탱크로 돌려보냈다.`
       +(u<0.2?'<br>그래프가 평형선 근처에도 가지 못했다. 반응이 너무 느리다.':''));
     if(ui.panel!=='haber')toast(`합성탑 가동 끝: ${fmtF('NH3')} ${fmtN(nh3)} mol`,'good');
     unlockNote('recycle');if(u>=0.95)unlockNote('dynamicEq');
@@ -2967,7 +3005,7 @@ function pPurifier(){
   <div class="airbar"><i style="width:78%;background:#4a6ab0">N₂ 78%</i><i style="width:21%;background:#c8443a">O₂</i><i style="width:1%;background:#888"></i></div>
   <p class="fine">공기 = 질소 78%, 산소 21%, 아르곤 등 1%</p>
   <div class="have box">구리 그물: ${fmtF('Cu')} ${fmtN(m.cu)} mol${m.cuo>0?`, 검게 변한 ${fmtF('CuO')} ${fmtN(m.cuo)} mol`:''}</div>
-  <div class="loadrow"><span class="lbl">공기</span><button class="btn sm" data-act="puN" data-v="-1"${pu.n<=1?' disabled':''} aria-label="줄이기">−</button><b>${pu.n}</b>
+  ${ui.msg?"<h3>다음에 흘려 보낼 양</h3>":""}<div class="loadrow"><span class="lbl">공기</span><button class="btn sm" data-act="puN" data-v="-1"${pu.n<=1?' disabled':''} aria-label="줄이기">−</button><b>${pu.n}</b>
     <button class="btn sm" data-act="puN" data-v="1"${pu.n>=max?' disabled':''} aria-label="늘리기">+</button><span class="fine">mol</span></div>
   <button class="btn primary wide" data-act="puRun">공기 흘려 보내기</button>`;
   if(m.cuo>0)h+=`<h3>구리 그물 되살리기</h3>`+(reds.length?`<div class="seg" role="group" aria-label="환원에 쓸 물질">${reds.map(([id,l])=>`<button class="segb${pu.red===id?' on':''}" data-act="puRed" data-v="${id}">${l}</button>`).join('')}</div>
@@ -2996,7 +3034,7 @@ function pAcid(){
   <ol class="next"><li>황을 태운다: S + ${fmtF('O2')} → ${fmtF('SO2')}</li><li>촉매(${fmtF('V2O5')}) 층을 지난다: 2${fmtF('SO2')} + ${fmtF('O2')} ⇌ 2${fmtF('SO3')}</li>
   <li>물에 흡수시킨다: ${fmtF('SO3')} + ${fmtF('H2O')} → ${fmtF('H2SO4')}</li></ol><p class="fine">산소는 공기에서 들어온다. 황 1 mol과 물 1 mol에서 황산 1 mol이 나온다.</p>`;
   if(max<=0)return h+`<p class="fine">${inv('sulfur')?'물이 없다. 빗물 탱크에서 받아 오자.':'황이 없다. 지도로 화산에 가서 분기공 둘레의 노란 황을 캐 오자.'}</p>`+(ui.msg||'');
-  h+=`<div class="loadrow"><span class="lbl">황 S</span><button class="btn sm" data-act="acN" data-v="-0.5"${ac.n<=0.5?' disabled':''} aria-label="줄이기">−</button><b>${fmtN(ac.n)}</b>
+  h+=`${ui.msg?"<h3>다음에 넣을 양</h3>":""}<div class="loadrow"><span class="lbl">황 S</span><button class="btn sm" data-act="acN" data-v="-0.5"${ac.n<=0.5?' disabled':''} aria-label="줄이기">−</button><b>${fmtN(ac.n)}</b>
     <button class="btn sm" data-act="acN" data-v="0.5"${ac.n+0.5>max+1e-9?' disabled':''} aria-label="늘리기">+</button><span class="fine">mol (보유 황 ${fmtN(inv('sulfur'))}, 물 ${fmtN(inv('water'))})</span></div>
   <button class="btn primary wide" data-act="acRun">황산 만들기</button>`;
   return h+(ui.msg||'');
@@ -3013,7 +3051,7 @@ function pMixer(){
     <button class="btn sm" data-act="mxN" data-k="${k}" data-v="0.5"${mx[k]+0.5>inv(key)+1e-9?' disabled':''} aria-label="늘리기">+</button><span class="fine">mol (보유 ${fmtN(inv(key))})</span></div>`;
   return `<h2>🧪 중화 탱크</h2><p class="sub">염기인 암모니아를 산인 황산에 불어 넣으면 염이 생긴다. 물을 날려 보내면 흰 결정 비료가 남는다.</p>
   <div class="eq"><span class="side"><span class="sp">2${fmtF('NH3')}</span><span class="op">+</span><span class="sp">${fmtF('H2SO4')}</span></span><span class="side"><span class="op">→</span><span class="sp">${fmtF('(NH4)2SO4')}</span></span></div>
-  <h3>넣을 양</h3>${row('a','nh3','NH3')}${row('b','h2so4','H2SO4')}
+  <h3>${ui.msg?"다음에 섞을 양":"넣을 양"}</h3>${row('a','nh3','NH3')}${row('b','h2so4','H2SO4')}
   <button class="btn primary wide" data-act="mxRun"${mx.a>0&&mx.b>0?'':' disabled'}>섞기</button>`+(ui.msg||'');
 }
 function mxRun(){
@@ -3025,7 +3063,7 @@ function mxRun(){
   if(leftA>0)extra=`<br>${fmtF('H2SO4')}가 먼저 바닥나서 ${fmtF('NH3')} ${fmtN(leftA)} mol은 그대로 남았다.`;
   else if(leftB>0)extra=`<br>${fmtF('NH3')}가 먼저 바닥나서 ${fmtF('H2SO4')} ${fmtN(leftB)} mol은 그대로 남았다.`;
   if(extra)unlockNote('limiting');
-  ui.msg=msg('good',`탱크가 뜨끈해진다. 중화 반응에서 열이 난다. 물을 날려 보내자 흰 결정이 남았다. ${fmtF('(NH4)2SO4')} ${fmtN(usedB)} mol.${extra}`);
+  ui.msg=msg('good',`암모니아 ${fmtN(mx.a)} mol과 황산 ${fmtN(mx.b)} mol을 넣었다.<br>탱크가 뜨끈해진다. 중화 반응에서 열이 난다. 물을 날려 보내자 흰 결정이 남았다. ${fmtF('(NH4)2SO4')} ${fmtN(usedB)} mol.${extra}`);
   unlockNote('nSalt');boom();checkQuests();save();rerender();
 }
 const FAM={yellow:{col:'#ffcc1a',name:'노랑'},teal:{col:'#1fd1a0',name:'청록'},orange:{col:'#ff6a2a',name:'주황빨강'}};
@@ -3067,7 +3105,7 @@ function pBackup(){
 }
 function pDayEnd(){
   const ch=[];for(let c=(s.startCh||1);c<=(s.endCh||5);c++)ch.push(c);
-  return `<div class="clear"><h2>🎉 오늘의 탐구 완료</h2><p>${CH_LABEL[s.startCh||1]}부터 ${CH_LABEL[s.endCh]}까지, 선생님이 정한 범위를 모두 마쳤다.</p>
+  return `<div class="clear"><h2>🎉 오늘의 탐구 완료</h2>${awardButton()}<p>${CH_LABEL[s.startCh||1]}부터 ${CH_LABEL[s.endCh]}까지, 선생님이 정한 범위를 모두 마쳤다.</p>
   <div class="journal">${ch.map(c=>{const ns=chNotes(c);return `<div>${CH_LABEL[c]}<b>노트 ${ns.filter(i=>s.notes[i]).length}/${ns.length}${s.mastered&&s.mastered[c]?' 🏅':''}</b></div>`;}).join('')}</div>
   <p class="fine">지금 바로 낼 수 있다. 남은 시간에 탐구 정리를 마저 고르고 빈 노트를 채운 뒤에는, 화면 왼쪽의 '다시 제출하기'로 언제든 다시 낸다.</p>
   <button class="btn primary wide" data-act="openReport">제출 파일 만들기</button>
@@ -3090,12 +3128,12 @@ const CV={W:200,H:150};
 let cine=null;
 function creditLines(){
   const ids=noteIds(),found=ids.filter(i=>s.notes[i]).length,st=s.stats,a=[];
-  a.push('바닷물 한 통에서 시작했다.');
+  if((s.startCh||1)===1)a.push('바닷물 한 통에서 시작했다.');
   if(st.waterMade)a.push(`물 ${fmtN(st.waterMade)} mol을 증류했다.`);
-  if(s.flags.lit)a.push(`등대에 ${Math.round(Math.max(st.kJ||0,lightNeed()))} kJ의 불을 밝혔다.`);
+  if((s.startCh||1)===1&&s.flags.lit)a.push(`등대에 ${Math.round(Math.max(st.kJ||0,lightNeed()))} kJ의 불을 밝혔다.`);
   if(st.cuMade||st.feMade)a.push(`광석에서 구리 ${fmtN(st.cuMade)} mol과 철 ${fmtN(st.feMade)} mol을 얻었다.`);
-  const bl=Object.values(s.plots).filter(p=>p.stage==='bloom').length;if(s.flags.fourBloom||bl)a.push(`산성 흙을 중화해 꽃 ${Math.max(bl,4)}송이를 피웠다.`);
-  if(s.flags.liftoff)a.push(`열 ${Math.round(Math.max(s.balloonQ,balloonNeed()))} kJ을 모아 하늘을 날았다.`);
+  const bl=Object.values(s.plots).filter(p=>p.stage==='bloom').length;if((s.startCh||1)<=3&&s.flags.fourBloom)a.push(`산성 흙을 중화해 꽃 ${Math.max(bl,4)}송이를 피웠다.`);
+  if((s.startCh||1)<=4&&s.flags.liftoff)a.push(`열 ${Math.round(Math.max(s.balloonQ,balloonNeed()))} kJ을 모아 하늘을 날았다.`);
   if(st.nh3Made)a.push(`공기에서 암모니아 ${fmtN(st.nh3Made)} mol을 만들었다.`);
   if(st.harvest)a.push(`누렇던 밀을 살려 ${st.harvest}단을 거두었다.`);
   a.push(`발견 노트 ${found}개, 선장 K의 일지 ${Object.keys(s.mastered||{}).length}쪽.`);
@@ -3154,7 +3192,7 @@ const mix=(a,b,u)=>{const p=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const
 const HILL=[[-48,0],[-46,-3],[-33,-4],[-27,-7],[-15,-15],[-4,-26],[0,-24],[4,-26],[14,-18],[26,-10],[38,-5],[48,0]];
 const hillBase=x=>{if(x<HILL[0][0]||x>HILL[HILL.length-1][0])return null;for(let i=1;i<HILL.length;i++)if(x<=HILL[i][0]){const [x0,y0]=HILL[i-1],[x1,y1]=HILL[i];return y0+(y1-y0)*(x-x0)/(x1-x0);}return 0;};
 const hillY=x=>{const b=hillBase(x);if(b===null)return null;return x>12&&x<34?b-2.6*Math.abs(Math.sin(x*0.95)):b;};
-function drawSea(g,t,f){
+function drawSea(g,t,f,showBalloon=s.flags.liftoff){
   const W=CV.W,H=CV.H,HZ=92,u=clamp(t/14,0,1),{R,disk}=painter(g,f);
   // sky and sea are smooth gradients at full resolution
   const sky=g.createLinearGradient(0,0,0,HZ*f);sky.addColorStop(0,mix('#141a3c','#6fa8d6',u));sky.addColorStop(1,mix('#b0506e','#ffd59e',u));g.fillStyle=sky;g.fillRect(0,0,W*f,HZ*f);
@@ -3176,7 +3214,7 @@ function drawSea(g,t,f){
   const lampY=gy-th-Math.max(2,Math.round(3*sc));R(lx-half-1,lampY,tw+2,Math.max(2,Math.round(3*sc)),'#ffd84d');R(lx-half,lampY-Math.max(1,Math.round(2*sc)),tw,Math.max(1,Math.round(2*sc)),mix('#3a3a3a','#5a5a5a',u));
   const ang=t*1.6;if(Math.cos(ang)>-0.2){const bx=lx*f,by=(lampY+1)*f,L2=70*sc*f;g.fillStyle=`rgba(255,230,140,${0.32*Math.max(0,Math.cos(ang))+0.06})`;g.beginPath();g.moveTo(bx,by);g.lineTo(bx+Math.cos(ang)*L2,by-6*sc*f);g.lineTo(bx+Math.cos(ang)*L2,by+6*sc*f);g.closePath();g.fill();}
   for(let q=0;q<3;q++){const p=((t*0.22+q/3)%1);disk(ix+(1+p*5)*sc,HZ-(27+p*16)*sc,(1.5+p*3)*sc,`rgba(200,200,205,${0.28*(1-p)})`);}
-  if(s.flags.liftoff){const bxl=Math.round(ix+22*sc),byl=Math.round(HZ-40*sc+Math.sin(t*1.2)*2);disk(bxl,byl,Math.max(1,4*sc),'#e04a3a');R(bxl-1,byl,2,1,'#ffd84d');R(bxl,byl+Math.max(2,Math.round(5*sc)),1,1,'#6b4a2a');}
+  if(showBalloon){const bxl=Math.round(ix+22*sc),byl=Math.round(HZ-40*sc+Math.sin(t*1.2)*2);disk(bxl,byl,Math.max(1,4*sc),'#e04a3a');R(bxl-1,byl,2,1,'#ffd84d');R(bxl,byl+Math.max(2,Math.round(5*sc)),1,1,'#6b4a2a');}
   // the chimney island, with smoke
   const fx=lerp(132,92,k),fs=lerp(1.0,0.45,k),FX=v=>Math.round(fx+v*fs);
   R(FX(-18),HZ-Math.max(1,Math.round(6*fs)),FX(18)-FX(-18),Math.max(1,Math.round(6*fs)),land);
@@ -3227,13 +3265,15 @@ function showEpilogue(home){
   $('epi').classList.toggle('athome',!!home);$('cineWrap').classList.toggle('done',!!home);
   $('epiBody').innerHTML=`<p class="story">집에 돌아와 부엌에 선다. 소금 통, 수돗물, 가스레인지의 파란 불꽃, 식초 병, 달걀, 화분 옆 비료 봉지. 전에는 그냥 지나치던 것들이 이제는 모두 화학식으로 보인다.</p>
   <p class="story">창밖 멀리, 섬의 등대가 깜빡인다.</p>
-  <p>${name} 섬 기록: 발견 노트 ${found} / ${ids.length}, 원소 ${Object.keys(s.elements||{}).length}종, 탄소 화합물 ${Object.keys(s.compounds||{}).length}종, pH 기록 ${Object.keys(s.phLog||{}).length}곳</p>${s.rewards&&s.rewards.gold?'<p class="story">섬에서 겪을 수 있는 화학을 모두 찾아낸 사람, 섬의 화학자다.</p>':''}
+  <p>${escAttr(name)} 섬 기록: 발견 노트 ${found} / ${ids.length}, 원소 ${Object.keys(s.elements||{}).length}종, 탄소 화합물 ${Object.keys(s.compounds||{}).length}종, pH 도감 시료 ${Object.keys(s.phLog||{}).length}종</p>${s.rewards&&s.rewards.gold?'<p class="story">섬에서 겪을 수 있는 화학을 모두 찾아낸 사람, 섬의 화학자다.</p>':''}
+  <button class="btn primary wide" id="epiAward">탐험 업적 출력 · 저장</button>
   <div class="row center"><button class="btn primary" id="epiBack">섬으로 돌아가 보기</button><button class="btn" id="epiNew">처음부터 한 번 더</button></div>
   <p class="keys">처음부터 다시 해도 얻은 실험복은 그대로 남는다.</p>`;
   $('epi').hidden=false;
   $('epiBack').onclick=()=>{endCine();$('epi').hidden=true;ui.depart=null;const b=WORLDS.factory.beacon,p=nearestWalkable({x:b.x+1,y:b.y});
     s.p.x=p.x;s.p.y=p.y;s.p.dir='right';mv.fx=p.x;mv.fy=p.y;mv.t=1;mv.moving=false;save();toast('다시 섬에 내렸다. 배는 부두에서 기다려 준다.');};
-  $('epiNew').onclick=()=>{endCine();const keep={rewards:s.rewards,coat:s.coat};$('epi').hidden=true;ui.depart=null;
+  $('epiAward').onclick=()=>showAward(s);
+  $('epiNew').onclick=()=>{if(!confirm('다시 시작하면 현재 탐험 기록이 새 기록으로 바뀝니다. 업적을 저장했나요?'))return;endCine();const keep={rewards:s.rewards,coat:s.coat};$('epi').hidden=true;ui.depart=null;
     newGame({student:s.student,level:s.level,startCh:s.startCh||1,endCh:s.endCh||5,code:s.classCode,keep,rosterOk:s.rosterOk});toast('난파선 옆 해변에서 다시 눈을 떴다. 이번엔 무엇을 먼저 해 볼까?');};
 }
 function pBeacon(){
@@ -3287,23 +3327,111 @@ function pWheat(){
 }
 function wheatTick(dt){for(const k in s.wheat){const w=s.wheat[k];if(w.st==='fed'){w.grow+=dt;if(w.grow>=20){w.st='ripe';}}}}
 function fmtTime(sec){const m=Math.max(1,Math.round(sec/60));return m>=60?`${Math.floor(m/60)}시간 ${m%60}분`:`${m}분`;}
+function hasAward(d){
+  return !!(d&&d.flags&&(d.flags.signalOk||d.flags.ending||d.flags.rangeDone));
+}
+function awardButton(){
+  return hasAward(s)?'<button class="btn primary wide" data-act="award">탐험 업적 출력 · 저장</button>':'';
+}
+function awardData(d){
+  const first=clamp(Math.trunc(+d.startCh)||1,1,5),last=clamp(Math.trunc(+d.endCh)||5,first,5),st=d.stats||{},done=d.qdone||{},fl=d.flags||{};
+  const qs=QUESTS.filter(q=>q.ch>=first&&q.ch<=last);
+  const num=k=>fmtN(+st[k]||0),rescued=!!(fl.signalOk||fl.ending);
+  const facts=[
+    [],
+    ['증류한 물 '+num('waterMade')+' mol','수소 '+num('h2Made')+' mol',st.kJ?'반응열 '+num('kJ')+' kJ':''],
+    ['구리 '+num('cuMade')+' mol','철 '+num('feMade')+' mol',done.pick?'쇠곡괭이 제작':''],
+    ['지시약 검사 '+Object.values(d.plots||{}).filter(p=>p.tested!=null).length+'곳','발아 '+num('sprouts')+'회',fl.rainSurvived?'산성비 뒤에도 꽃 네 송이 이상 유지':''],
+    ['에탄올 '+num('ethanolMade')+' mol','모은 열 '+Math.round(d.balloonQ||0)+' kJ',fl.blueFlame?'파란 불꽃 관찰':''],
+    ['암모니아 '+num('nh3Made')+' mol','비료 '+num('saltMade')+' mol','밀 '+num('harvest')+'단']
+  ];
+  const badges=[null,['light','등대에 불을 밝히다'],['deep','광산의 암벽을 뚫다'],['rain','산성비에서 꽃밭을 지키다'],['liftoff','열기구로 하늘에 오르다'],['signal','세 빛깔 불꽃으로 구조선을 부르다']];
+  const rows=[];
+  for(let c=first;c<=last;c++){
+    const items=qs.filter(q=>q.ch===c),[id,title]=badges[c];
+    rows.push({ch:c,title:done[id]||(c===5&&rescued)?title:CH_NAME[c]+' 탐험',facts:facts[c].filter(Boolean).join('   ·   '),count:items.filter(q=>done[q.id]).length,total:items.length});
+  }
+  const notes=Object.keys(NOTES).filter(i=>(!NOTES[i].lv||NOTES[i].lv===d.level)&&(NOTES[i].ch||1)>=first&&(NOTES[i].ch||1)<=last&&d.notes?.[i]).length;
+  return {first,last,rows,notes,rescued,count:qs.filter(q=>done[q.id]).length,total:qs.length,
+    name:studentLabel(d.student||{name:d.playerName})||'탐험가',label:first===last?first+'장':first+'–'+last+'장'};
+}
+function showAward(d){
+  if(!hasAward(d)||$('awardView').open)return;
+  held.length=0;dpadDir=null;
+  const a=awardData(d),cv=$('awardPage'),g=cv.getContext('2d');
+  cv.width=2480;cv.height=3508;g.scale(2,2);g.imageSmoothingEnabled=false;
+  const ink='#173a41',teal='#11645e',rust='#984c29',grey='#465f61';
+  function box(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h);}
+  function txt(str,x,y,size,color=ink,bold=false,align='left',max=1050){
+    g.font=(bold?'700 ':'400 ')+size+'px "Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    g.fillStyle=color;g.textAlign=align;g.fillText(str,x,y,max);
+  }
+  box(0,0,1240,1754,'white');box(66,70,1108,8,teal);
+  txt('화학자의 섬    /    탐험 업적 기록',76,132,30,teal,true);
+  txt(a.label+'   ·   '+(d.level==='chem'?'화학 선택 과목':'통합과학'),1164,132,26,grey,false,'right');
+  const scene=document.createElement('canvas');scene.width=2000;scene.height=1500;
+  const ctx=scene.getContext('2d');ctx.imageSmoothingEnabled=false;
+  drawSea(ctx,10.8,10,a.first<=4&&!!d.flags.liftoff);
+  g.drawImage(scene,0,595,2000,660,66,158,1108,343);
+  txt(a.rescued?'구조선이 도착한 날':'오늘의 탐구를 마치며',74,577,55,ink,true);
+  txt(a.name,1164,574,34,ink,true,'right',479);
+  const metrics=[['완료한 퀘스트',a.count+' / '+a.total],['발견 노트',a.notes+'개'],['원소 도감',Object.keys(d.elements||{}).length+'종'],['완성한 탐구 일지',a.rows.filter(r=>d.mastered?.[r.ch]).length+'쪽']];
+  box(66,614,1108,119,'#eaf3ef');
+  metrics.forEach(([k,v],i)=>{const x=204+i*277;if(i)box(x-139,635,2,78,'#c0d7cf');txt(k,x,657,25,grey,false,'center');txt(v,x,708,38,teal,true,'center');});
+  txt('섬에 남긴 발자취',74,801,35,ink,true);txt('완료 / 전체 퀘스트',1164,800,23,grey,false,'right');
+  box(66,826,1108,3,ink);
+  const icons=[null,T.light[1],T.furnace,T.bloom,T.balloonUp,T.wheatRipe];
+  const pitch=Math.min(151,648/a.rows.length);
+  let top=829;
+  for(const r of a.rows){
+    const y=top+pitch/2,img=icons[r.ch],k=Math.min(4,98/img.height);
+    g.drawImage(img,130-img.width*k/2,y-img.height*k/2,img.width*k,img.height*k);
+    txt(r.ch+'장  '+CH_NAME[r.ch],212,y-6,26,teal,true);
+    txt(r.title,401,y-5,32,ink,true,'left',585);
+    txt(r.count+' / '+r.total,1160,y-6,29,rust,true,'right');
+    txt(r.facts,212,y+40,25,grey,false,'left',944);top+=pitch;box(66,top-1,1108,2,'#ccd9d6');
+  }
+  if(a.rows.length<=3){
+    txt('완료한 퀘스트',78,top+54,26,teal,true);
+    for(const [index,row] of a.rows.entries()){
+      const names=QUESTS.filter(q=>q.ch===row.ch&&d.qdone?.[q.id]).map(q=>q.title);
+      txt(row.ch+'장    '+names.join('  ·  '),78,top+100+index*51,25,ink,false,'left',1074);
+    }
+  }
+  box(66,1500,1108,3,teal);
+  const line=a.rescued?'세 빛깔 불꽃을 보고 뱃머리를 돌렸네. 자네가 보낸 신호였군.':'오늘 알아낸 사실이 내일의 탐험에 길을 열어 줄 걸세.';
+  txt('“'+line+'”',74,1567,29,ink,true);txt('선장 K',1164,1567,31,rust,true,'right');
+  txt('출력일   '+new Date().toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'}),74,1650,23,grey);
+  txt('화학자의 섬   ·   KJE',1164,1650,23,grey,true,'right');
+  cv.setAttribute('aria-label',[a.name,a.label,'퀘스트 '+a.count+'개 완료',...a.rows.map(r=>r.title+' '+r.facts)].join('. '));
+  $('awardView').showModal();$('awardView').scrollTop=0;
+}
+$('awardClose').onclick=()=>$('awardView').close();
+$('awardPrint').onclick=()=>window.print();
+$('awardImage').onclick=()=>$('awardPage').toBlob(blob=>{
+  if(!blob)return;
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='화학자의섬_탐험업적.png';
+  $('awardView').append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+});
+$('awardView').addEventListener('close',()=>{const cv=$('awardPage');cv.width=1;cv.height=1;cv.removeAttribute('aria-label');});
 function pEnding(){
+  const record=awardData(s);
   const ids=noteIds(),found=ids.filter(i=>s.notes[i]).length,els=Object.keys(s.elements||{}).length,cps=Object.keys(s.compounds||{}).length,phs=Object.keys(s.phLog||{}).length;
   const d=new Date(),date=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`,name=s.playerName||'';
-  const tiles=[['섬에서 보낸 시간',fmtTime(s.time)],['증류한 물',`${fmtN(s.stats.waterMade)} mol`],['반응로에서 낸 에너지',`${Math.round(Math.max(s.stats.kJ||0,s.flags.lit?lightNeed():0))} kJ`],
+  const tiles=[['섬에서 보낸 시간',fmtTime(s.time)],['증류한 물',`${fmtN(s.stats.waterMade)} mol`],['반응로에서 낸 에너지',`${Math.round(s.stats.kJ||0)} kJ`],
     ['얻은 구리와 철',`${fmtN(s.stats.cuMade)}, ${fmtN(s.stats.feMade)} mol`],['피운 꽃',`${Object.values(s.plots).filter(p=>p.stage==='bloom').length}송이`],['열기구에 모은 열',`${Math.round(s.balloonQ)} kJ`],
-    ['합성한 암모니아',`${fmtN(s.stats.nh3Made)} mol`],['거둔 밀',`${s.stats.harvest}단`],['발견 노트',`${found} / ${ids.length}`],['원소 도감',`${els}칸`],['선장 K의 일지',`${Object.keys(s.mastered||{}).length} / 5쪽`],['탄소 화합물',`${cps}종`],['pH 도감',`${phs} / ${Object.keys(PH_DB).length}`]];
+    ['합성한 암모니아',`${fmtN(s.stats.nh3Made)} mol`],['거둔 밀',`${s.stats.harvest}단`],['발견 노트',`${found} / ${ids.length}`],['원소 도감',`${els}칸`],['완성한 탐구 일지',`${Object.keys(s.mastered||{}).length} / 5쪽`],['탄소 화합물',`${cps}종`],['pH 도감',`${phs} / ${Object.keys(PH_DB).length}`]];
   return `<div class="clear"><h2>섬의 화학자</h2>
   <p>세 빛깔 불꽃에 뱃고동이 길게 답한다. 부두에 닿은 배에서 낯익은 사람이 내린다. 난파선 상자에 일지를 남겼던 선장 K다.</p>
   <p>선장은 다시 김을 뿜는 굴뚝과 여문 밀단을 한참 바라보다가, 낡은 일지를 꺼내 마지막 장에 무언가를 적는다.</p>
-  <h3>탐험 일지</h3><div class="journal">${tiles.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('')}</div>
-  <h3>이 섬에서 한 일</h3><ol class="next"><li>바닷물을 증류하고 물을 전기분해해 등대에 불을 붙였다.</li><li>광석에서 산소를 떼어 내 구리와 철을 얻었다.</li>
-  <li>산성 흙을 중화해 화산 비탈에 꽃을 피웠다.</li><li>발효와 증류로 연료를 만들어 하늘을 날았다.</li><li>공기 속 질소와 화산의 황으로 비료를 만들어 밀을 거두었다.</li>
-  <li>불꽃 반응으로 신호를 보내 배를 불렀다.</li></ol>
+  ${awardButton()}
+  <h3>탐험 일지</h3><div class="journal">${tiles.filter((_,i)=>([5,1,1,2,3,4][i]||5)>=(s.startCh||1)).map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('')}</div>
+  <p class="fine">밭에서 한 지시약 검사는 밭별로 기록된다. pH 도감에는 주변과 가방에서 조사한 시료가 쌓인다. 각 장의 노트를 모두 모으고 탐구 정리를 마치면 선장 K의 일지 한 쪽이 완성된다.</p>
+  <h3>이 섬에서 한 일</h3><ol class="next">${record.rows.map(r=>`<li>${r.ch}장 · ${r.title} (${r.count}/${r.total})</li>`).join('')}</ol>
   <div class="cert"><div class="cert-in"><p class="cert-k">탐험 수료증</p><p class="cert-name" id="certName">${escAttr(studentLabel())}</p>
     ${s.rewards&&s.rewards.gold?'<p class="cert-title">발견 노트를 모두 모은 \'섬의 화학자\'</p>':''}
-    <p>위 사람은 표류한 섬에서 바닷물 한 통으로 시작해 공기 속 질소로 비료를 만들기까지, 다섯 장의 화학을 손수 겪어 냈기에 이 증서를 드립니다.</p>
-    <p>발견 노트 ${found}개, 원소 ${els}종, 탄소 화합물 ${cps}종, pH 기록 ${phs}곳</p>
+    <p>위 탐험가는 ${record.label} 탐험 중 퀘스트 ${record.count}개를 마치고 세 빛깔 신호로 구조선을 불렀습니다.</p>
+    <p>발견 노트 ${found}개, 원소 ${els}종, 탄소 화합물 ${cps}종, pH 도감 시료 ${phs}종</p>
     <p>${date}</p><p class="cert-sign">구조선 선장 K</p></div></div>
   <button class="btn primary wide" data-act="openReport">제출 파일 만들기</button>
   <p class="fine">학년, 반, 번호, 이름은 메뉴의 '정보 고치기'에서 바꿀 수 있다.</p>
@@ -3354,9 +3482,9 @@ function pClear3(){
 }
 function pClear4(){
   const ids=noteIds(),found=ids.filter(i=>s.notes[i]).length;
-  return `<div class="clear"><h2>4장 숲 클리어</h2><p>파란 불꽃이 기구를 채우자 바구니가 땅에서 떨어진다. 숲 위로 오르니 섬 전체가 한눈에 들어온다. 해안의 등대, 동쪽 동굴 입구, 연기를 뿜는 화산. 그리고 북동쪽 바다 건너, 녹슨 굴뚝이 늘어선 작은 섬이 보인다.</p>
+  return `<div class="clear"><h2>4장 숲 클리어</h2><p>버너로 데운 공기가 기구를 채우자 바구니가 땅에서 떨어진다. 숲 위로 오르니 섬 전체가 한눈에 들어온다. 해안의 등대, 동쪽 동굴 입구, 연기를 뿜는 화산. 그리고 북동쪽 바다 건너, 녹슨 굴뚝이 늘어선 작은 섬이 보인다.</p>
   <p>발견 노트 <b>${found} / ${ids.length}</b>개, 원소 도감 <b>${Object.keys(s.elements||{}).length}</b>칸, 탄소 화합물 <b>${Object.keys(s.compounds||{}).length}</b>종을 모았다.</p>
-  <details class="note" open><summary>${NOTES.hess.title}</summary><div>${NOTES.hess.body}</div></details>
+  <details class="note"${isAdv()?' open':''}><summary>${isAdv()?'':'더 알아보기 · '}${NOTES.hess.title}</summary><div>${NOTES.hess.body}</div></details>
   <h3>새 지역: 공장 섬</h3><p>바람이 북동쪽으로 분다. 이대로 날아가면 공장 섬에 닿을 수 있다.</p>
   <button class="btn primary wide" data-act="flyFactory">공장 섬으로 날아가기</button>
   <button class="btn ghost wide" data-act="close">숲으로 내려오기</button></div>`;
@@ -3366,11 +3494,16 @@ function rerender(){
   if(!ui.panel)return;
   const sc=panel.scrollTop;
   panel.innerHTML=L(`<button class="btn x" data-act="close" aria-label="닫기">✕</button>`+PANELS[ui.panel]());
+  if(['react','elec','smelt','balloon','purifier','mixer','acid','haber'].includes(ui.panel)){
+    const result=panel.querySelector('.msg.good');
+    if(result){const label=document.createElement('strong');label.textContent='직전 실험 결과';result.prepend(label,document.createElement('br'));}
+  }
   panel.scrollTop=sc;hudDirty=true;
   if(ui.msg&&ui.msg!==ui.shown){ui.shown=ui.msg;const el=panel.querySelector('.msg');if(el&&el.scrollIntoView)el.scrollIntoView({block:'nearest'});}
 }
 function openPanel(type,target){autoPath=null;tapAct=null;if(!ui.panel){sfx('open');ui.openedAt=performance.now();}
   ui.panel=type;ui.target=target||null;ui.msg='';ui.confirmReset=false;ui.spTested=false;ui.bagTested=null;
+  ui.smResult='';ui.wineResult=false;
   if(type==='notes'){s.unread=0;hudDirty=true;}
   if(type==='elec'&&!ui.e.busy)ui.e.levels=null;
   held.length=0;dpadDir=null;paintDpad();
@@ -3407,12 +3540,14 @@ function pickup(){
 }
 function distillWine(){
   const n=inv('wine');if(n<=0||inv('wood')<1)return;markActive(6);
+  ui.wineResult=true;
   add('wood',-1);add('wine',-n);add('ethanol',n);s.stats.ethanolMade+=n;
   ui.msg=msg('good',`80 °C 가까이에서 김이 먼저 오른다. 식혀 모은 액체에서 알코올 냄새가 진하다. ${fmtF('C2H5OH')} ${fmtN(n)} mol을 모았고, 플라스크에는 대부분 물이 남았다.`);
   unlockNote('ethanolDistill');checkQuests();save();rerender();
 }
 function distill(){
   if(inv('seawater')<1||inv('wood')<1)return;markActive(6);
+  ui.wineResult=false;
   add('seawater',-1);add('wood',-1);add('water',2);add('salt',1);s.stats.waterMade+=2;
   ui.msg=msg('good',`플라스크 속 바닷물이 끓고, 수증기가 관을 지나며 식어 맺힌다. 순수한 ${fmtF('H2O')} 2 mol을 모았고, 플라스크에는 ${fmtF('NaCl')} 1 mol이 남았다.`);
   unlockNote('distill');checkQuests();rerender();
@@ -3467,7 +3602,7 @@ function reactorRun(){
     unlockNote('limiting');
   }
   if(gcd(gcd(r.a,r.b),r.c)>1)unlockNote('simplest');
-  ui.msg=msg('good',`쾅! ${fmtF('H2')} ${fmtN(usedH)} mol과 ${fmtF('O2')} ${fmtN(usedO)} mol이 반응해 ${fmtF('H2O')} ${fmtN(made)} mol이 생겼다. 에너지 +${kj} kJ${extra}`);
+  ui.msg=msg('good',`수소 ${fmtN(r.h)} mol과 산소 ${fmtN(r.o)} mol을 넣었다.<br>쾅! ${fmtF('H2')} ${fmtN(usedH)} mol과 ${fmtF('O2')} ${fmtN(usedO)} mol이 반응해 ${fmtF('H2O')} ${fmtN(made)} mol이 생겼다. 에너지 +${kj} kJ${extra}`);
   unlockNote('exothermic');logRun('react',{ok:true,coef:`${r.a} : ${r.b} : ${r.c}`,h:r.h,o:r.o,made:Math.round(made*100)/100,kj,note:extra?'한계 반응물 있음':''});
   r.h=Math.min(r.h,inv('h2'));r.o=Math.min(r.o,inv('o2'));
   panel.classList.remove('boom');void panel.offsetWidth;panel.classList.add('boom');
@@ -3513,6 +3648,7 @@ const ACT={
     if(MODE==='base')return resetGame();
     closePanel();newGame({student:s.student,level:s.level,startCh:s.startCh||1,endCh:s.endCh||5,code:s.classCode,rosterOk:s.rosterOk});toast('기록을 지우고 처음부터 시작한다.');},
   handoff:()=>handoff(),
+  smAgain:()=>{ui.smResult='';ui.msg='';Object.assign(ui.sm,{a:1,b:1,c:1,d:1,on:0,rn:0,lime:false});rerender();},
   smOre:d=>{Object.assign(ui.sm,{ore:d.v,a:1,b:1,c:1,d:1});ui.msg='';rerender();},
   smRed:d=>{Object.assign(ui.sm,{red:d.v,a:1,b:1,c:1,d:1});ui.msg='';rerender();},
   smCoef:d=>{ui.sm[d.k]=clamp(ui.sm[d.k]+(+d.v),1,6);ui.msg='';rerender();},
@@ -3547,6 +3683,7 @@ const ACT={
     saveSound();rerender();},
   retrySave:()=>{save();ui.msg=saveBroken?msg('bad','아직 저장되지 않는다. 백업을 받아 두자.'):msg('good','저장되었다.');rerender();},
   wearCoat:d=>{s.coat=d.v;save();rerender();},
+  award:()=>showAward(s),
   openReport:()=>{ui.preview=false;openPanel('report');},
   previewReport:()=>{ui.preview=!ui.preview;rerender();},
   dlReport:()=>{saveFile(submitName('html'),reportFile(),'text/html').then(ok=>{if(ok)recordSubmit('HTML');});},
@@ -3601,7 +3738,7 @@ panel.addEventListener('pointerdown',e=>{const c=e.target.closest&&e.target.clos
 const KEYMAP={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
 const held=[];let dpadDir=null;
 addEventListener('keydown',e=>{
-  if(!running)return;
+  if(!running||$('awardView').open)return;
   if(ui.panel){if(e.key==='Escape'){closePanel();e.preventDefault();}return;}
   const d=KEYMAP[e.code];
   if(d){if(!held.includes(d))held.push(d);e.preventDefault();return;}
@@ -3649,8 +3786,8 @@ $('app').addEventListener('contextmenu',e=>e.preventDefault());
 let lastT=performance.now(),lastLabel='',lastCine=false;
 function frame(now){
   const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;clock+=dt;
-  if(running&&!ui.panel)update(dt);
-  if(running){plotsTick(dt);jarsTick(dt);wheatTick(dt);
+  if(running&&!ui.panel&&!$('awardView').open)update(dt);
+  if(running&&!$('awardView').open){plotsTick(dt);jarsTick(dt);wheatTick(dt);
     if((ui.panel==='plot'||ui.panel==='jar'||ui.panel==='wheat')&&Math.floor(clock*2)!==Math.floor((clock-dt)*2))rerender();
     if(ui.panel==='haber'&&ui.hb.run&&Math.floor(clock*6)!==Math.floor((clock-dt)*6))rerender();}
   const cine=!!(ui.cut||ui.depart);if(cine!==lastCine){lastCine=cine;$('app').classList.toggle('cine',cine);}
@@ -3812,7 +3949,7 @@ function importBackup(text,fromIntro){
   $('intro').hidden=true;startGame(true);toast(`${studentLabel()}의 기록을 불러왔다.`,'good');return true;
 }
 function studentLabel(st){st=st||s.student||{};const a=[st.grade&&st.grade+'학년',st.cls&&st.cls+'반',st.num&&st.num+'번',st.name].filter(Boolean);return a.length?a.join(' '):'학생 정보 없음';}
-const LV_DESC={int:'몰을 계산하지 않고, 분자 수의 비로 설명한다. 통합과학 수업용.',chem:'몰과 양적 관계로 설명한다. 화학, 물질과 에너지, 화학 반응의 세계 수업용.'};
+const LV_DESC={int:'입자 수의 비와 반응을 탐구한다. 장치에서는 물질의 양을 mol로 표시한다.',chem:'몰과 양적 관계로 설명한다. 화학, 물질과 에너지, 화학 반응의 세계 수업용.'};
 const CH_LABEL={1:'1장 해안',2:'2장 광산',3:'3장 화산',4:'4장 숲',5:'5장 공장 섬'};
 const CODE_ALPH='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 function codeCheck(base){let x=2166136261;for(const ch of base+'|화학자의 섬|수업 코드'){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)>>>0;}return CODE_ALPH[x%32]+CODE_ALPH[(x>>>7)%32];}
@@ -4026,7 +4163,9 @@ $('btnRestore').addEventListener('click',async()=>{
 });
 $('fileRestore').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;
   const r=new FileReader();r.onload=()=>{importBackup(String(r.result),true);e.target.value='';};r.readAsText(file);});
-{const sv=loadSave();if(sv){$('savedCard').hidden=false;$('newForm').hidden=true;
+$('savedAward').onclick=()=>{if(!ROSTER&&MODE==='base'){const d=loadSave();if(d&&!d.rosterOk)showAward(d);}};
+{const sv=loadSave();if(sv){$('savedCard').hidden=false;
+  $('savedAward').hidden=!!ROSTER||!!sv.rosterOk||MODE!=='base'||!hasAward(sv);$('newForm').hidden=true;
   const st=sv.student||{name:sv.playerName||''};
   $('savedInfo').textContent=st&&st.name?`${studentLabel(st)}의 기록이 있다.`:'이 기기에 하던 기록이 있다.';
   if(sv.flags&&sv.flags.enteredFactory)$('banner').querySelector('p').textContent='5장 공장 섬';
