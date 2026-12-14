@@ -15,7 +15,6 @@
 - [새 마이크로비트 첫 연결 점검](https://maehwachem.github.io/science-tools/sensor/check.html): 체험 프로그램으로 하는 기기 점검과 체크리스트
 - [화학자의 섬](https://maehwachem.github.io/science-tools/chemists-island/): 무인도에서 재료를 모으고 장치를 만들며 푸는 화학 이야기 게임, 5장 (통합과학·화학 단계) · [교사용 매뉴얼](https://maehwachem.github.io/science-tools/chemists-island/manual.html)
 - [화학자의 항해](https://maehwachem.github.io/science-tools/chem-voyage/): 섬의 뒷이야기. 몰 농도·희석, 몰랄 농도·어는점 내림, 삼투·삼투압, 3장 (화학 1장, 물질과 에너지 1~3장)
-- [화학자의 항해 · 모둠판](https://maehwachem.github.io/science-tools/chem-voyage/team.html): 같은 조 최대 5명이 함께 항해. 서로 다른 기기끼리 이으려면 학교 서버(Supabase) 정보를 넣은 수업용 파일이 필요
 - [용액 조제실](https://maehwachem.github.io/science-tools/solution-lab/): 저울·부피 플라스크·피펫으로 용액을 만들고 냉각 곡선에서 어는점을 읽는 한 차시 가상 실험실
 - [몰 농도 수업 슬라이드](https://maehwachem.github.io/science-tools/lectures/molarity.html): 몰 농도 정의부터 묽히기까지 19장 (빈칸 번호는 학습지와 같음)
 - [몰 농도 학습지](https://maehwachem.github.io/science-tools/worksheets/molarity.html): 몰 농도 개념부터 용액 만들기·묽히기까지 (학생용, 인쇄 가능)
