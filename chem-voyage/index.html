@@ -485,7 +485,7 @@ const PRISTINE_HTML=(()=>{try{return '<!DOCTYPE html>\n'+document.documentElemen
 let CONF=null;
 try{const c=JSON.parse(document.getElementById('classConfig').textContent);if(c&&c.v===1&&(c.mode==='shared'||c.mode==='personal')&&c.id)CONF=c;}catch(_){}
 const MODE=CONF?CONF.mode:'base',KEY_NS=CONF?'cv-'+CONF.id:'';
-const GAME_VERSION='개인판 1.2.0';
+const GAME_VERSION='개인판 1.2.1';
 
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -3789,6 +3789,7 @@ function paintSea(p){
  if(p!==ui.pilot||ui.panel!=='pilot')return;
  const c=$('seaCv');if(!c)return;
  if(p.raf)cancelAnimationFrame(p.raf);
+ if(p.n===1&&p.leg.mode==='rare'){playPod(c);return;}
  const frame=ms=>{
   if(p!==ui.pilot||ui.panel!=='pilot'||!c.isConnected)return;
   const l=p.leg;
@@ -3999,8 +4000,165 @@ ACT.backFromSea=()=>{
   SESS++;running=false;s=null;ui.pilot=null;closePanel2();$('app').hidden=true;$('mapView').hidden=true;$('toasts').replaceChildren();showIntro();
 };
 /* 항해 중 만나는 동물. 색을 겹쳐 초저해상도 원경과 움직이는 수면을 그린다. */
+/* 갈매기 해협 · 배와 나란히 달리는 어미와 새끼. 관찰과 일지에서 같은 동작을 처음부터 재생한다. */
+function playPod(c){
+ let last,elapsed=0;
+ function animate(now){
+  if(!c.isConnected)return;
+  elapsed+=last==null?0:Math.max(0,Math.min(65,now-last));last=now;
+  wildlifeFrame(c,1,elapsed);
+  if(!RM)requestAnimationFrame(animate);
+ }
+ animate(performance.now());
+}
+const drawPod=(()=>{
+ const gravity=272, period=8.43, TAU=2*Math.PI;
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ // 최고점의 시각과 가로 위치, 수면에서의 높이. 낮은 도약을 사이에 넣어 두 마리가 번갈아 숨을 고른다.
+ const mother=[[.83,176,51],[2.96,194,23],[5.06,168,42],[7.28,181,25]];
+ const calf=[[1.16,95,30],[3.42,111,14],[5.23,80,23],[7.68,103,17]];
+ // 몸통의 무게중심은 포물선을 따른다. 등뼈의 각 지점에 그 위치의 접선과 법선을 구해 살집과 지느러미를 붙인다.
+ function pose(j,t){
+  const k=j.k,a=Math.atan(gravity*t/j.speed),ca=Math.cos(a),sa=Math.sin(a);
+  const x=j.x+j.advance*t,y=j.water+.5*gravity*t*t-j.top;
+  const bend=k*gravity/(j.speed*j.speed)*Math.pow(ca,2.45)+.0016;
+  const kick=(2.4+4.7*clamp(Math.abs(t)*1.55))*Math.sin(t*8.7+.6);
+  return (u,v=0)=>{
+   const dist=Math.max(0,(-u-17)/30),arc=bend*u,rot=arc-2*kick*dist/30;
+   const f=Math.sin(arc)/bend-v*Math.sin(rot);
+   const h=(1-Math.cos(arc))/bend+dist*dist*kick+v*Math.cos(rot);
+   return [x+k*(ca*f-sa*h),y+k*(sa*f+ca*h)];
+  };
+ }
+ // 각 부위가 수면을 가르는 실제 시각을 미리 계산해, 물방울이 닿는 자리에서만 일어나게 한다.
+ function crossings(j){
+  const out=[];
+  for(const sign of [-1,1]){
+   for(const [u,v] of [[52,2],[40,0],[27,0],[12,1],[0,0],[-15,0],[-28,0],[-39,0],[-48,1],[-56,1]]){
+    let lo=0,hi=1.2;
+    for(let it=0;it<15;it++){
+     const mid=(lo+hi)/2;
+     if(pose(j,mid*sign)(u,v)[1]<j.water)lo=mid;else hi=mid;
+    }
+    const time=hi*sign;
+    out.push({time,x:pose(j,time)(u,v)[0],power:sign<0?(u< -29?1.12:.59):(u>18?1.22:.84),inward:sign>0});
+   }
+  }
+  return out;
+ }
+ function group(seq,k,water,seed){
+  return seq.map(([at,x,top],i)=>{
+   const j={at,x,top,k,water,speed:seed?153:169,advance:seed?39:45,seed:seed*97+i*53};
+   j.contacts=crossings(j);return j;
+  });
+ }
+ const adults=group(mother,1.04,118,0),young=group(calf,.66,144,1);
+ const ink='#102e47',flank='#32668c',blue='#599eb5',pearl='#cee8dd',lit='#98d4d2';
+ const trunk=[[-46,-2],[-34,-4],[-23,-7],[-8,-10],[4,-11],[18,-11],[29,-10],[35,-8],[39,-5],[41,-1],[42,0],[51,1],[53,2],[51,4],[44,5],[38,6],[28,9],[16,11],[1,11],[-12,9],[-23,6],[-34,3],[-46,2]];
+ const dorsal=[[-16,-8],[-11,-11],[-11,-14],[-13,-17],[-17,-20],[-13,-20],[-8,-19],[-3,-16],[1,-12],[6,-9]];
+ const nearFin=[[20,4],[17,10],[11,15],[5,18],[-2,19],[3,15],[8,8],[9,5]];
+ const farFin=[[26,6],[25,11],[20,15],[15,16],[19,10],[20,6]];
+ function paint(j,t,g,r,shape){
+  const k=j.k,sw=j.water;
+  const P=pose(j,t),flat=(path,c)=>shape(path.map(([x,y])=>P(x,y)),c);
+  const stroke=(x,y,w,c)=>{const pt=P(x,y);r(pt[0],pt[1],w,1,c);};
+  const fold=Math.sin(7*t+.45)*2.6;
+  const tail=[[-42,-2],[-48,-5],[-55,-7+fold],[-62,-6+fold],[-56,-3+fold],[-50,1],[-54,5],[-57,9+fold],[-57,12+fold],[-51,10+fold],[-46,7],[-42,2]];
+  // 수면 아래는 실루엣만 약하게 남고, 수면 위는 같은 몸의 잘린 부분이 이어진다.
+  let lo=Infinity,hi=-Infinity;
+  for(const [u,v] of [[-61,-7],[-54,13],[-42,-3],[-24,-7],[-14,-21],[7,-11],[11,18],[32,-9],[40,4],[53,2]]){
+   const y=P(u,v)[1];lo=Math.min(lo,y);hi=Math.max(hi,y);
+  }
+  if(lo>sw+15)return;
+  const light=clamp(1-Math.max(0,lo-sw)/15);
+  if(hi>=sw){
+   g.save();g.beginPath();g.rect(0,sw,304,176-sw);g.clip();g.globalAlpha=.24*light;
+   flat(tail,'#003356');flat(trunk,'#003356');flat(dorsal,'#003356');flat(nearFin,'#003356');g.restore();
+  }
+  if(lo>sw+1)return;
+  // 수면에 비친 그림자를 수평의 짧은 물결로 나눈다.
+  const center=P(0),length=43*k*Math.cos(Math.atan(t*1.5));
+  for(let i=0;i<9;i++){
+   let u=(i*17%9-4)*length/5;
+   let yy=sw+3+i%4*2+Math.round(Math.sin(9*t+i));
+   r(center[0]+u-5,yy,Math.round((9+i%6)*k),1,i%3===1?'#6fcbce59':'#082d4955');
+  }
+  g.save();g.beginPath();g.rect(0,0,304,sw);g.clip();
+  flat(tail,ink);
+  flat([[-44,0],[-50,-3],[-57,-5+fold],[-51,-4],[-46,-2]],blue);
+  flat([[-44,1],[-49,2],[-53,8+fold],[-47,5]],flank);
+  flat(farFin,'#204261');
+  flat(dorsal,ink);
+  flat([[-13,-19],[-6,-16],[0,-10],[-6,-11]],flank);
+  flat(trunk,ink);
+  flat([[-44,0],[-31,-4],[-19,-7],[-4,-9],[15,-10],[27,-9],[35,-7],[39,-3],[40,0],[36,2],[22,5],[3,6],[-12,5],[-28,2]],flank);
+  flat([[-37,0],[-24,-3],[-13,-5],[2,-7],[17,-7],[27,-6],[34,-4],[37,-1],[25,1],[12,3],[-6,5],[-24,2]],blue);
+  flat([[-30,2],[-12,3],[-3,1],[10,0],[23,1],[34,3],[48,3],[38,5],[28,8],[13,10],[0,9],[-17,6]],pearl);
+  flat([[-26,-5],[-13,-8],[2,-10],[17,-10],[28,-9],[35,-6],[22,-8],[5,-8],[-9,-7]],lit);
+  flat([[-24,3],[-8,4],[5,2],[11,3],[2,5],[-13,6]],'#9bc6ca');
+  flat([[35,1],[42,1],[51,2],[43,3]],blue);
+  flat([[36,2],[41,3],[51,3],[47,4],[40,4]],ink);
+  flat(nearFin,ink);
+  flat([[17,6],[14,10],[4,16],[9,8]],'#29557b');
+  flat([[3,-8],[15,-9],[25,-8],[11,-8]],'#d0e8df');
+  const eye=P(32,-.7);r(eye[0]-1,eye[1]-1,k>.8?3:2,k>.8?3:2,'#061c33');
+  if(k>.8){stroke(31,-2,3,'#9ccfda');stroke(32,-1,1,'#4f8a9b');}
+  g.restore();
+  // 꼬리에서 늦게 떨어진 물방울은 이전 궤적에서 출발한 뒤 중력으로 수면에 돌아온다.
+  const release=j.contacts[9].time;
+  for(let i=0;i<10;i++){
+   const start=release+.012+i*.014,dt=t-start;
+   if(dt<0||dt>.53)continue;
+   const [x0,y0]=pose(j,start)(-56+(i%3)*5,i%2?9:-4);
+   const yy=y0+dt*(10+23*seaR(i,j.seed))+dt*dt*164;
+   if(yy<sw)r(x0+dt*(seaR(i,17)*38-31),yy,1,1+(i%4===1?1:0),'#dbffff');
+  }
+ }
+ function spray(j,t,r){
+  const k=j.k,y=j.water;
+  for(let a=0;a<j.contacts.length;a++){
+   const e=j.contacts[a],dt=t-e.time;
+   if(dt<0||dt>.87)continue;
+   const drift=j.speed-j.advance,x=e.x-dt*drift;
+   if(x< -45)continue;
+   const fade=1-dt/.87,rad=k*(3+21*dt);
+   if(a===3||a===9||a===12||a===16){
+    // 타원으로 퍼졌다 잦아드는 잔물결. 배 옆을 지나는 수면과 같은 방향으로 흘러간다.
+    const radius=(7+38*dt)*k;
+    for(let i=0;i<24;i++){
+     const ang=i*TAU/24;
+     if(seaR(i,a)<dt*.86)continue;
+     r(x+Math.cos(ang)*radius,y+Math.sin(ang)*radius*.19,Math.round((1+3*fade)*k),1,dt<.35?'#a4efeaac':'#91dce367');
+    }
+   }
+   for(let q=0;q<5;q++){
+    const seed=j.seed+a*37+q*11;
+    const off=seaR(seed,7)*2-1;
+    if(dt<.72+off*.15){
+     r(x+off*rad*1.7,y+off*rad*.31+Math.sin(14*dt+q),Math.max(1,Math.round((3+seaR(seed,2)*10)*fade*k)),1+Number(dt<.2&&q===0),dt<.19?'#e5fff9':dt<.44?'#96e3dfbd':'#65b9c684');
+    }
+    const v=(34+76*seaR(seed,9))*e.power*Math.sqrt(k);
+    const h=v*dt-132*dt*dt;
+    if(h>0){
+     const xx=e.x+(off*63+(e.inward?-64:-82))*dt;
+     r(xx,y-h,1+Number(q===1&&dt<.12),1+Number((h<5||q===0)&&dt<.22),q%3?'#e0fffb':'#86dbdd');
+    }
+   }
+  }
+ }
+ function show(seq,t,g,r,shape){
+  for(const j of seq){
+   const age=((t-j.at+period*1.5)%period)-period*.5;
+   if(age< -1.22||age>2.03)continue;
+   if(age<1.2)paint(j,age,g,r,shape);
+   spray(j,age,r);
+  }
+ }
+ return (g,t,r,shape)=>{show(adults,t,g,r,shape);show(young,t,g,r,shape);};
+})();
+
 function wildlifeFrame(c,n,ms){
- const g=c.getContext('2d'),t=RM?0:ms/1000,h=84;
+ const g=c.getContext('2d'),t=RM?(n===1 ? 0.994 : 0):ms/1000,h=84;
  const r=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h);};
  const shape=(points,col)=>{
   const ys=points.map(k=>k[1]);
@@ -4031,24 +4189,11 @@ function wildlifeFrame(c,n,ms){
  r(36,37,2,4,'#153047');r(36,56,2,4,'#153047');r(27,64,28,2,'#cd563c');
  for(let i=0;i<4;i++){let x=6+i*13;r(x,72+i%2*3,14,9,bg);r(x,71+i%2*3,13,2,'#cb6849');r(x+4,74+i%2*3,4,2,sunlight);}}
  for(let i=h;i<176;i++){let a=Math.floor((i-h)/23);r(0,i,304,1,(ice?['#6a9fb6','#39749c','#23527e','#153856']:n===3?['#947e98','#686680','#364c69','#1b374e']:['#419799','#227f8b','#155f71','#12425a'])[a]);}
- for(let i=0;i<136;i++){let x=((i*111+15+t*(i%4+1)*4)%335)-31,y=h+(i*17)%92;r(x,y,4+i%19,1+(i%5===1),'#c4f6f53d');}
+ for(let i=0;i<136;i++){let y=h+(i*17)%92,x=n===1?((335*seaR(i+352,271)-t*(10+Math.min(1,(y-h)/44)*104+seaR(i,8)*13))%335+335)%335-31:((i*111+15+t*(i%4+1)*4)%335)-31;r(x,y,4+i%19,1+(i%5===1),'#c4f6f53d');}
  for(let i=0;i<39;i++){let x=sun+Math.sin(i*38+t*2.2)*(10+i*.45),y=h+i*2;r(x-i*.2,y,6+i%18,1+i%2,ice?'#e3f7ff7d':'#ffdb9d9c');}
  const splash=(x,y,s)=>{for(let i=0;i<25;i++){let q=i*1.173+t*1.7,d=(q%1);r(x+Math.sin(i*34)*d*28*s,y-4*s*d*(1-d)*(8+i%15),1+i%2,1+i%3,'#d5f6ff');}for(let i=0;i<8;i++)r(x+i*6*s-26*s,y+Math.sin(t*1.5+i)*2,8+i%4,2,i%2?'#def8f2':'#67c7c9');};
  if(n===1){
-  function dolphin(x,y,k){
-    const draw=(a,c)=>shape(a.map(([p,q])=>[x+p*k,y+q*k]),c);
-    draw([[-55,23],[-49,27],[-40,26],[-36,33],[-32,39],[-43,36],[-49,32]],'#142f4c');
-    draw([[-44,28],[-37,10],[-21,-4],[-8,-10],[-15,-18],[-5,-16],[5,-11],[21,-10],[33,-7],[41,0],[42,5],[52,7],[48,10],[32,10],[20,8],[8,11],[-11,10],[-24,13],[-40,30]],'#172f4b');
-    draw([[-39,20],[-32,8],[-17,-5],[-8,-8],[5,-9],[22,-8],[33,-5],[39,0],[40,5],[31,5],[16,2],[-6,3],[-24,9]],'#4a85a6');
-    draw([[-30,15],[-16,6],[1,2],[20,3],[32,7],[47,8],[32,9],[17,7],[8,10],[-11,9],[-24,12]],'#c2d9d7');
-    draw([[9,4],[2,13],[-10,18],[-5,12],[-2,6]],'#163951');
-    draw([[-27,7],[-14,-4],[0,-8],[19,-7],[29,-4],[9,-5],[-9,-3]],'#77b5c2');
-    draw([[13,4],[21,6],[17,11],[8,14]],'#255372');
-    draw([[-13,-16],[-6,-14],[0,-11],[-5,-11]],'#497e9a');
-    r(x+31*k,y+1*k,Math.ceil(2*k),Math.ceil(2*k),'#0b2436');
-  }
-  let a=Math.sin(t*1.8);dolphin(159+10*a,76+13*a*a,1.22);splash(101,122,1);
-  dolphin(221+7*a,118+7*a,.64);splash(190,142,.72);
+  drawPod(g,t,r,shape);
  }else if(ice){
   let y=Math.round(4*Math.sin(t*1.35)),x=Math.round(6*Math.cos(t*.87));
   const w=(a,c)=>shape(a.map(([u,v])=>[u+x,v+y]),c);
@@ -4076,12 +4221,12 @@ function wildlifeFrame(c,n,ms){
    }
    r(246,83,22,3,'#253247');r(254,72,1,11,'#473040');r(255,71,9,5,'#f66e4c');
  }
- for(let i=0;i<46;i++){let x=(i*47+t*(7+i%4))%334-22;r(x,129+i*23%46,4+i%19,i%3===2?2:1,i%2?'#aadcd881':'#0b324580');}
+ for(let i=0;i<46;i++){let x=n===1?((334*seaR(i,457)-t*(116+i%5*7))%334+334)%334-22:(i*47+t*(7+i%4))%334-22;r(x,n===1?153+((i*17)%22):129+i*23%46,4+i%19,i%3===2?2:1,i%2?'#aadcd881':'#0b324580');}
 }
 ACT.watchWild=d=>{const n=+d.v;if(!s.journey.wild[n])return;openPanel('nature',{n});};
 PANELS.nature=()=>{
  const n=ui.pdata.n,ch=CHARTS[n];
- requestAnimationFrame(()=>{let last=0;const c=$('natureCv');if(!c)return;function tick(ms){if(!c.isConnected)return;if(ms>last+70||!last){wildlifeFrame(c,n,ms);last=ms;}if(!RM)requestAnimationFrame(tick);}requestAnimationFrame(tick);});
+ requestAnimationFrame(()=>{let last=0;const c=$('natureCv');if(!c)return;if(n===1){playPod(c);return;}function tick(ms){if(!c.isConnected)return;if(ms>last+70||!last){wildlifeFrame(c,n,ms);last=ms;}if(!RM)requestAnimationFrame(tick);}requestAnimationFrame(tick);});
  return `<h2>${ch.name} · ${ch.rare}</h2><canvas width="304" height="176" id="natureCv" aria-label="${ch.rare} 관찰 장면"></canvas><p>${ch.text}</p><button data-act="logOpen" class="btn primary">일지로 돌아가기</button>`;
 };
 
