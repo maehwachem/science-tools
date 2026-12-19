@@ -187,7 +187,7 @@ html.student #notes{display:none!important}
 .hd h2{font-size:66px;font-weight:600;line-height:1.1;letter-spacing:-.028em}
 .hd h2 .soft{color:var(--t2);font-weight:400}
 
-/* ── 개념정리 학습지 카드 · 빈칸(번호 = 학습지 빈칸 번호 ①~㉖) ── */
+/* ── 개념정리 학습지 카드 · 빈칸(번호 = 학습지 빈칸 번호 ①~⑯) ── */
 .ws-card{position:absolute;border-radius:18px;padding:30px 44px 26px;background:#f5f5f7;z-index:3}
 .slide[data-tile="parchment"] .ws-card{background:#fff}
 .slide[data-tile="black"] .ws-card,.slide[data-tile="dark"] .ws-card,.slide[data-tile="graphite"] .ws-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
@@ -416,9 +416,9 @@ html.student #notes{display:none!important}
 #s11_trap .s11-r3 b{color:var(--act);font-weight:700}
 
 /* ── s12_flask.html ── */
-#s12_flask .s12-st{display:flex;align-items:baseline;gap:22px;font-size:34px;line-height:1.5;padding:13px 0;border-top:1px solid var(--hl)}
+#s12_flask .s12-st{display:flex;align-items:baseline;gap:22px;font-size:30px;line-height:1.45;padding:11px 0;border-top:1px solid var(--hl)}
 #s12_flask .s12-st>b{font-size:30px;font-weight:700;color:var(--act);width:26px;flex:none}
-#s12_flask .s12-st .bk{font-size:34px}
+#s12_flask .s12-st .bk{font-size:30px}
 #s12_flask .s12-tag{font-size:30px;font-weight:600;color:var(--t2);opacity:0}
 #s12_flask .s12-mark{font-size:30px;font-weight:700;color:var(--act)}
 #s12_flask #s12_flask-rot{transform-box:fill-box;transform-origin:50% 60%}
@@ -543,31 +543,32 @@ html.student #notes{display:none!important}
   <div class="abs center s02-w" style="left:395px;width:330px;top:808px" data-in="600">+ 물 82 g</div>
   <div class="abs center s02-w" style="left:1195px;width:330px;top:808px" data-in="700">+ 물 82 g</div>
   <div class="abs s02-col" style="left:770px;top:360px">
-    <div data-step="1"><span class="cap">퍼센트 농도</span><b class="num pct">18 %</b></div>
+    <div data-step="1"><span class="cap">질량 퍼센트 농도</span><b class="num pct">18 %</b></div>
     <div data-step="2" data-delay="1600"><span class="cap">용질의 양</span><b class="num mol c-glu">0.1 mol</b><span class="cnt">알갱이 × <span class="num" id="s02_same-na">0</span></span></div>
   </div>
   <div class="abs s02-col" style="left:1570px;top:360px">
-    <div data-step="1" data-delay="200"><span class="cap">퍼센트 농도</span><b class="num pct">18 %</b></div>
+    <div data-step="1" data-delay="200"><span class="cap">질량 퍼센트 농도</span><b class="num pct">18 %</b></div>
     <div data-step="2" data-delay="1800"><span class="cap">용질의 양</span><b class="num mol c-urea">0.3 mol</b><span class="cnt">알갱이 × <span class="num" id="s02_same-nb">0</span></span></div>
   </div>
-  <div class="say-line" style="top:872px" data-step="3">퍼센트 농도는 같아도, 녹아 있는 입자 수는 <span class="c-urea">3배</span></div>
+  <div class="say-line" style="top:872px" data-step="3">질량 퍼센트 농도는 같아도, 용질 분자 수는 <span class="c-urea">3배</span></div>
   <div class="abs center mute" style="left:0;width:1920px;top:946px;font-size:30px" data-step="3" data-delay="500">분자 1개의 질량 — 포도당 : 요소 = 180 : 60 = 3 : 1</div>
-  <div class="fine">모형 · 알갱이 1개 = 0.01 mol · 실제로는 1 mol = 6.02 × 10<sup>23</sup>개 (아보가드로수)</div>
+  <div class="fine">양을 나타낸 모형 · 알갱이 1개 = 0.01 mol · 1 mol의 입자 수 ≈ 6.02 × 10<sup>23</sup>개</div>
 </section>
 
 <!-- ═══ s03_react.html ═══ -->
-<section class="slide" id="s03_react" data-tile="parchment" data-title="화학 반응은 입자 수의 비로">
-  <div class="hd" data-in><div class="eb">도입</div><h2>화학 반응은 입자 수의 비로 일어난다</h2></div>
+<section class="slide" id="s03_react" data-tile="parchment" data-title="반응식의 계수비와 물질의 양">
+  <div class="hd" data-in><div class="eb">도입</div><h2>반응식의 계수비와 물질의 양</h2></div>
   <div class="abs center s03-eq" style="left:0;width:1920px;top:300px">
     <span data-in="300">HCl</span><span class="op" data-in="420">+</span><span data-in="540">NaOH</span><span class="op" data-in="660">→</span><span data-in="780">NaCl</span><span class="op" data-in="900">+</span><span data-in="1020">H<sub>2</sub>O</span>
   </div>
-  <div class="abs center s03-ratio num" style="left:0;width:1920px;top:410px" data-step="1">입자 1개 : 1개 → 1개 : 1개</div>
+  <div class="abs center s03-ratio num" style="left:0;width:1920px;top:410px" data-step="1">반응·생성되는 양 · 1 mol : 1 mol → 1 mol : 1 mol</div>
   <svg class="full-svg" viewBox="0 0 1920 1080"><g id="s03_react-g"></g></svg>
   <div class="abs center s03-lab" style="left:520px;width:200px;top:500px;color:var(--sol)" data-step="1" data-delay="300">HCl</div>
   <div class="abs center s03-lab" style="left:1200px;width:200px;top:500px;color:var(--sound)" data-step="1" data-delay="300">NaOH</div>
-  <div class="abs center s03-pair" style="left:760px;width:400px;top:500px" data-step="2" data-delay="1500">1 : 1로 짝지어 반응</div>
-  <div class="say-line" style="top:850px" data-step="3">계수비 = 입자 수의 비 = <span style="color:var(--act)">몰수의 비</span></div>
-  <div class="abs center mute" style="left:0;width:1920px;top:930px;font-size:36px" data-step="3" data-delay="500">그래서 용액의 농도도 <b style="color:var(--ink)">입자 수(mol)</b>로 나타낸다 → <b style="color:var(--act)">몰 농도</b></div>
+  <div class="abs center s03-pair" style="left:760px;width:400px;top:500px" data-step="2" data-delay="1500">반응하는 양의 비 = 1 : 1</div>
+  <div class="say-line" style="top:850px" data-step="3">계수비 = 반응·생성되는 물질의 <span style="color:var(--act)">몰수의 비</span></div>
+  <div class="abs center mute" style="left:0;width:1920px;top:930px;font-size:36px" data-step="3" data-delay="500">용액 1 L 속 용질의 <b style="color:var(--ink)">양(mol)</b>으로 나타내는 농도 → <b style="color:var(--act)">몰 농도</b></div>
+  <div class="fine">반응량의 비를 나타낸 모형 · 실제 수용액 속 이온의 모습과 개수를 나타낸 것은 아님</div>
 </section>
 
 <!-- ═══ s04_define.html ═══ -->
@@ -584,7 +585,7 @@ html.student #notes{display:none!important}
   <div class="abs mute" style="left:1590px;top:566px;font-size:26px">1 L 속 알갱이</div>
   <div class="abs num s04-mol" id="s04_define-mol" style="left:1590px;top:610px">0.00 mol</div>
   <div class="abs s04-tag" style="left:1240px;top:830px" data-step="2" data-delay="300">0.3 M <span>예</span></div>
-  <div class="fine">모형 · 알갱이 1개 = 0.01 mol · 실제로는 1 mol = 6.02 × 10<sup>23</sup>개 (아보가드로수)</div>
+  <div class="fine">양을 나타낸 모형 · 알갱이 1개 = 0.01 mol · 1 mol의 입자 수 ≈ 6.02 × 10<sup>23</sup>개</div>
 </section>
 
 <!-- ═══ s05_unit.html ═══ -->
@@ -606,15 +607,15 @@ html.student #notes{display:none!important}
   <div class="abs center s06-m num" style="left:530px;width:280px;top:248px" data-step="2">0.5 M</div>
   <div class="abs center s06-m num" style="left:940px;width:280px;top:248px" data-step="3">1 M</div>
   <div class="abs center s06-m num" style="left:1460px;width:280px;top:248px" data-step="4" data-delay="1600">1 M</div>
-  <div class="abs center s06-pour" style="left:1255px;width:200px;top:338px" data-step="4">따라 내기</div>
+  <div class="abs center s06-pour" style="left:1255px;width:200px;top:338px" data-step="4">절반 따라 내기</div>
   <div class="abs center s06-c" style="left:90px;width:340px;top:732px" data-step="1">1 L에 <b class="num">0.1 mol</b><small>알갱이 10개</small></div>
   <div class="abs center s06-c" style="left:500px;width:340px;top:732px" data-step="2">1 L에 <b class="num">0.5 mol</b><small>알갱이 50개</small></div>
   <div class="abs center s06-c" style="left:910px;width:340px;top:732px" data-step="3" data-out="4">1 L에 <b class="num">1 mol</b><small>알갱이 100개</small></div>
   <div class="abs center s06-c" style="left:910px;width:340px;top:732px" data-step="4" data-delay="1200">0.5 L에 <b class="num">0.5 mol</b><small>알갱이 50개</small></div>
   <div class="abs center s06-c" style="left:1430px;width:340px;top:732px" data-step="4" data-delay="1600">0.5 L에 <b class="num">0.5 mol</b><small>알갱이 50개</small></div>
-  <div class="say-line" style="top:880px;font-size:38px" data-step="3" data-delay="600" data-out="4">알갱이 100개는 모형 — 실제 1 mol은 <span class="num">6.02 × 10<sup>23</sup></span>개 (아보가드로수)</div>
-  <div class="say-line" style="top:880px" data-step="4" data-delay="2200">덜어 내도 몰 농도는 그대로 — 줄어든 것은 <span style="color:var(--act)">용질의 양</span></div>
-  <div class="fine">모형 · 알갱이 1개 = 0.01 mol · 실제로는 1 mol = 6.02 × 10<sup>23</sup>개 (아보가드로수)</div>
+  <div class="say-line" style="top:880px;font-size:38px" data-step="3" data-delay="600" data-out="4">알갱이 100개는 모형 — 실제 1 mol에는 약 <span class="num">6.02 × 10<sup>23</sup></span>개의 입자가 있다</div>
+  <div class="say-line" style="top:880px" data-step="4" data-delay="2200"><span style="color:var(--act)">용질의 양과 용액의 부피</span>가 함께 절반 → 몰 농도는 그대로</div>
+  <div class="fine">양을 나타낸 모형 · 알갱이 1개 = 0.01 mol · 1 mol의 입자 수 ≈ 6.02 × 10<sup>23</sup>개</div>
 </section>
 
 <!-- ═══ s07_problem.html ═══ -->
@@ -671,11 +672,12 @@ html.student #notes{display:none!important}
     <g id="s11_trap-br" style="opacity:0"><path d="M 760 0 H 776 V 0 H 760" fill="none" stroke="var(--heat)" stroke-width="4" stroke-linejoin="round"/></g>
   </svg>
   <div class="abs center s11-c" style="left:260px;width:400px;top:820px" data-in="300">물 <b class="num">1 L</b><span data-step="1"> + 용질 <b class="num c-sol">1 mol</b></span></div>
-  <div class="abs s11-over c-heat" id="s11_trap-over" style="left:796px;top:300px;opacity:0">1 L보다 많아짐</div>
-  <div class="abs s11-r1" style="left:1060px;top:340px" data-step="2">용액의 부피 ≠ 1 L</div>
-  <div class="abs s11-r2" style="left:1060px;top:430px" data-step="2" data-delay="300">→ 1 M이 아니다</div>
-  <div class="abs s11-big" style="left:1060px;top:560px" data-step="2" data-delay="800">용매 1 L <span class="c-heat">≠</span> 용액 1 L</div>
-  <div class="abs s11-r3" style="left:1060px;top:720px" data-step="3">녹인 뒤 물을 더 넣어<br><b>전체를 1 L로</b> 맞춘다</div>
+  <div class="abs s11-over c-heat" id="s11_trap-over" style="left:796px;top:300px;opacity:0">부피가 커진 경우</div>
+  <div class="abs s11-r1" style="left:1060px;top:340px;font-size:50px" data-step="2">최종 부피는 달라질 수 있다</div>
+  <div class="abs s11-r2" style="left:1060px;top:430px" data-step="2" data-delay="300">→ 1 M이라고 단정할 수 없다</div>
+  <div class="abs s11-big" style="left:1060px;top:560px;font-size:62px" data-step="2" data-delay="800">용매 1 L <span class="c-heat">≠</span> 용액 1 L</div>
+  <div class="abs s11-r3" style="left:1060px;top:720px" data-step="3"><span style="font-size:28px">새로 만들 때</span><br>적은 양의 물에 녹인 뒤<br><b>전체를 1 L로</b> 맞춘다</div>
+  <div class="fine">그림은 부피가 커진 한 경우를 나타낸 모형 · 실제 부피 변화는 용질과 조건에 따라 다름</div>
 </section>
 
 <!-- ═══ s12_flask.html ═══ -->
@@ -683,16 +685,17 @@ html.student #notes{display:none!important}
   <div class="hd" data-in><div class="eb"><b>3</b>용액 만들기</div><h2>0.4 M NaOH 수용액 250 mL 만들기</h2></div>
   <div class="ws-card" style="left:120px;top:280px;width:900px;padding:26px 40px 18px" data-in="300">
     <div class="ws-h"><b>만드는 순서</b><span class="num">0.4 M × 0.25 L = 0.1 mol</span></div>
-    <div class="s12-st" data-step="1"><b>1</b>수산화 나트륨 <span class="bk"><span class="a num" data-step="1" data-fx="pop" data-delay="900">4.0</span><span class="n">7</span></span> g을 저울로 잰다</div>
-    <div class="s12-st" data-step="2"><b>2</b>비커에서 적은 양의 증류수에 녹이고 식힌다</div>
-    <div class="s12-st" data-step="3"><b>3</b>부피 플라스크에 옮기고, 비커를 헹군 물도 넣는다</div>
+    <div class="s12-st" data-step="1"><b>1</b><span>칭량접시를 올려 영점을 맞춘 뒤,<br>수산화 나트륨 <span class="bk"><span class="a num" data-step="1" data-fx="pop" data-delay="900">4.0</span><span class="n">7</span></span> g을 잰다</span></div>
+    <div class="s12-st" data-step="2"><b>2</b><span>비커의 적은 양의 증류수에 조금씩 넣고,<br>저어 녹인 뒤 실온까지 식힌다</span></div>
+    <div class="s12-st" data-step="3"><b>3</b><span>250 mL 부피 플라스크에 옮기고,<br>비커·유리막대를 헹군 물도 넣는다</span></div>
     <div class="s12-st" data-step="4"><b>4</b><span class="bk"><span class="a" data-step="4" data-fx="pop" data-delay="1400">표선</span><span class="n">8</span></span>까지 증류수를 채운다</div>
     <div class="s12-st" data-step="5"><b>5</b>마개를 막고 뒤집어 가며 섞는다</div>
   </div>
   <svg class="full-svg" viewBox="0 0 1920 1080"><g id="s12_flask-bal"></g><g id="s12_flask-bk"></g><g id="s12_flask-rot"><g id="s12_flask-f"></g></g></svg>
-  <div class="abs center s12-tag" style="left:1100px;width:320px;top:890px" id="s12_flask-t1">저울로 재기</div>
-  <div class="abs center s12-tag" style="left:1100px;width:320px;top:890px" id="s12_flask-t2">녹이기</div>
+  <div class="abs center s12-tag" style="left:1100px;width:320px;top:890px" id="s12_flask-t1">영점 맞춘 뒤 질량 재기</div>
+  <div class="abs center s12-tag" style="left:1100px;width:320px;top:890px" id="s12_flask-t2">저어 녹이고 실온까지 식히기</div>
   <div class="abs s12-mark" style="left:1740px;top:404px" data-step="4" data-delay="1200">표선</div>
+  <div class="fine" style="right:120px;line-height:1.5">보안경·내화학 장갑·실험복 착용 · NaOH 칭량·용해는 교사 시연으로 확인<br>피부·눈에 닿으면 즉시 흐르는 물로 충분히 씻으며 교사에게 알리기 · 폐액은 지정 용기에 모으기</div>
 </section>
 
 <!-- ═══ s13_mark.html ═══ -->
@@ -714,9 +717,9 @@ html.student #notes{display:none!important}
     <g data-step="2" data-delay="300" data-fx="draw"><path d="M 966 562 L 1110 700 H 1240" fill="none" stroke="var(--on-dark-2)" stroke-width="2.5"/></g>
   </svg>
   <div class="abs center s13-eyecap" style="left:480px;width:300px;top:612px" data-step="2">눈높이 = 표선</div>
-  <div class="abs s13-lab" style="left:1256px;top:666px" data-step="2" data-delay="700">액체 면의 <b>가장 낮은 곳</b><small>메니스커스</small></div>
+  <div class="abs s13-lab" style="left:1256px;top:666px" data-step="2" data-delay="700">액체 면의 <b>가장 낮은 곳</b><small>오목한 메니스커스의 밑부분</small></div>
   <div class="abs s13-tag" style="left:1100px;top:520px;opacity:0" id="s13_mark-ttag">표선</div>
-  <div class="abs s13-warn" style="left:120px;top:880px;width:640px" data-step="3"><b class="c-heat">표선을 넘겼다면?</b><br>이미 묽어진 것 — 덜어 내지 말고 처음부터 다시</div>
+  <div class="abs s13-warn" style="left:120px;top:880px;width:640px" data-step="3"><b class="c-heat">표선을 넘겼다면?</b><br>덜어 내어 농도를 맞추려 하지 말고<br>처음부터 다시 만든다</div>
 </section>
 
 <!-- ═══ s14_dilute.html ═══ -->
@@ -758,16 +761,17 @@ html.student #notes{display:none!important}
   <div class="abs s15-lab" style="left:1700px;top:876px" data-step="1">부피 <span>(L)</span></div>
   <div class="abs center s15-area num" id="s15_amount-a" style="left:1040px;width:140px;top:592px">0.1 mol</div>
   <div class="abs s15-water" style="left:1260px;top:600px" data-step="3">물을 넣어 0.5 L로 →</div>
+  <div class="fine">용질의 반응이나 손실 없이 물만 더하는 경우 · 부피는 용액 전체의 부피</div>
 </section>
 
 <!-- ═══ s16_who.html ═══ -->
 <section class="slide" id="s16_who" data-tile="light" data-title="어느 용액에 용질이 더 많을까?">
-  <div class="hd" data-in><div class="eb"><b>4</b>묽히기</div><h2>어느 용액에 용질이 더 많을까?</h2></div>
+  <div class="hd" data-in><div class="eb"><b>4</b>묽히기</div><h2>어느 용액의 용질의 양(mol)이 더 클까?</h2></div>
   <div class="ws-card" style="left:120px;top:250px;width:1680px;padding:22px 40px" data-in="300">
     <div class="ws-line"><b class="s16-r">규칙 ①</b> 부피가 같다면 — 몰 농도가 <span class="bk"><span class="a" data-step="1" data-fx="pop">큰</span><span class="n">11</span></span> 용액에 용질이 더 많다</div>
     <div class="ws-line"><b class="s16-r">규칙 ②</b> 부피가 다르다면 — 몰 농도 × <span class="bk"><span class="a" data-step="2" data-fx="pop">부피</span><span class="n">12</span></span> 로 비교</div>
   </div>
-  <div class="abs s16-head" style="top:500px" data-step="3"><span style="left:120px">용액</span><span style="left:300px;width:240px;text-align:right">몰 농도(M)</span><span style="left:570px;width:200px;text-align:right">부피(L)</span><span style="left:800px;width:330px;text-align:right">몰 농도 × 부피</span><span id="s16_who-bh" style="left:1200px">몰 농도</span></div>
+  <div class="abs s16-head" style="top:500px" data-step="3"><span style="left:120px">용액</span><span style="left:300px;width:240px;text-align:right">몰 농도(M)</span><span style="left:570px;width:200px;text-align:right">부피(L)</span><span style="left:800px;width:330px;text-align:right">용질의 양(mol)</span><span id="s16_who-bh" style="left:1200px">몰 농도</span></div>
   <div id="s16_who-rows"></div>
   <div class="ws-line abs" style="left:120px;top:878px;width:1680px" data-step="4" data-delay="1600">가장 진한 C보다 가장 묽은 <span class="bk"><span class="a" data-step="4" data-fx="pop" data-delay="2000">B</span><span class="n">13</span></span>에 용질이 더 많다.</div>
   <div class="ws-line abs" style="left:120px;top:948px;width:1680px" data-step="5">몰 농도는 진하기일 뿐 — 용질의 양은 <span class="bk"><span class="a" data-step="5" data-fx="pop" data-delay="300">부피</span><span class="n">14</span></span>까지 곱해야 나온다.</div>
@@ -783,15 +787,16 @@ html.student #notes{display:none!important}
     <div class="ws-h"><b>몰 농도로 읽기</b><span>NaCl 몰 질량 58.5 g/mol</span></div>
     <div class="s17-l" data-step="1">1000 mL = 1 L 속에 염화 나트륨 <b class="num">9 g</b></div>
     <div class="s17-l num" data-step="2">9 g ÷ 58.5 g/mol ≈ <span class="bk"><span class="a" data-step="2" data-fx="pop" data-delay="600">0.15</span><span class="n">15</span></span> mol</div>
-    <div class="s17-l num" data-step="3">1 L에 0.15 mol → 약 <span class="bk"><span class="a" data-step="3" data-fx="pop" data-delay="600">0.15</span><span class="n">16</span></span> M</div>
+    <div class="s17-l num" data-step="3">1 L에 약 0.15 mol → 약 <span class="bk"><span class="a" data-step="3" data-fx="pop" data-delay="600">0.15</span><span class="n">16</span></span> M</div>
   </div>
-  <div class="abs s17-say" style="left:760px;top:780px;width:1040px" data-step="4">0.9 %와 약 0.15 M — 같은 진하기를 <b>질량</b>으로, <b>입자 수</b>로 나타낸 것</div>
+  <div class="abs s17-say" style="left:760px;top:780px;width:1040px" data-step="4">이 라벨의 <b>0.9 %</b>: 용액 100 mL당 NaCl 0.9 g<br><b>약 0.15 M</b>: 용액 1 L당 NaCl 약 0.15 mol<br><span style="font-size:28px">도입의 18 %는 용액 100 g당 용질 18 g인 질량 퍼센트</span></div>
 </section>
 
 <!-- ═══ s18_recap.html ═══ -->
 <section class="slide" id="s18_recap" data-tile="parchment" data-title="오늘의 정리">
   <div class="hd" data-in><div class="eb">정리</div><h2>오늘 배운 것</h2></div>
   <div id="s18_recap-cards"></div>
+  <div class="fine">알갱이 그림은 포도당과 요소의 용질 분자 수 비를 나타낸 모형</div>
 </section>
 
 <!-- ═══ s19_end.html ═══ -->
@@ -800,7 +805,7 @@ html.student #notes{display:none!important}
   <div class="abs center t-eyebrow" style="left:0;width:1920px;top:690px" data-in="700" id="s19_end-e">M 표시를 발견하면 이렇게 읽어 보세요</div>
   <div class="abs center s19-q" style="left:0;width:1920px;top:742px" data-in="900" id="s19_end-q">이 용액 <b>1 L</b>에는 용질이 <b>몇 mol</b> 녹아 있을까?</div>
   <div class="abs center s19-a num" style="left:0;width:1920px;top:800px" data-step="1" data-delay="1500">1 L에 <span class="c-sol">0.1 mol</span></div>
-  <div id="app-credit" class="abs center" style="left:0;width:1920px;top:1016px;font-size:24px;color:var(--t3)">제작 : 과학을 사랑하는 선생님 · © 2026 · All rights reserved · 최종 업데이트: 2026-10-01</div>
+  <div id="app-credit" class="abs center" style="left:0;width:1920px;top:1016px;font-size:24px;color:var(--t3)">제작 · KJE · © 2026 · 검토·수정: 2026-12-14</div>
 </section>
 
 <div id="gridov"></div>
@@ -821,7 +826,7 @@ html.student #notes{display:none!important}
   const SW = 1920, SH = 1080;
   const Q = new URLSearchParams(location.search);
   const STILL = Q.get('still') === '1';
-  // 공개 자료는 항상 학생용으로 제공한다.
+  // 공유 자료에서는 발표 노트를 표시하지 않는다.
   const STUDENT = true;
   if (STUDENT) document.documentElement.classList.add('student');
   const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -3017,7 +3022,7 @@ try{
    도우미: OBJ.dots.scatter(n, R, {seed}) · OBJ.dots.svg(pts, {r, color, hidden}) · OBJ.dots.jitter(c, root, amp)
           OBJ.dots.moveTo(c, wraps, pts, {dur, ease, delay})
    약속
-   · 알갱이 1개 = 0.01 mol (용질의 양을 나타낸 표시 — 실제 입자 하나가 아님)
+   · 개수를 세는 용액 계산 장면: 알갱이 1개 = 0.01 mol (실제 입자 하나가 아님). 표지·마무리·반응비·정리 도식은 별도 비율/장식 모형.
    · 색: 용질 var(--sol) · 포도당 var(--glu) · 요소 var(--urea) — 면(밝음/어두움)에 따라 저절로 바뀜
    · 용액은 무색(물빛)으로 — 녹아 있는 것은 알갱이로만 보인다
    · 비커 눈금은 선형(그림용). 부피 플라스크는 표선 하나
@@ -3205,7 +3210,7 @@ try{
   /* ═════════ 전자저울 ═════════ */
   OBJ.def('balance', {
     box: [320, 170],
-    doc: "전자저울. read('0.0 g'). 부품 p-read p-pile(약포지 위 알갱이 — 처음엔 숨김)",
+    doc: "전자저울. read('0.0 g'). 부품 p-read p-dish(칭량접시), p-pile(접시 위 알갱이 — 처음엔 숨김)",
     svg(o) {
       const id = o.id;
       return `<g class="o-balance" id="${id}">` +
@@ -3215,7 +3220,8 @@ try{
         `<rect x="26" y="104" width="150" height="46" rx="9" fill="#1d1d1f"/>` +
         `<text class="p-read num" x="160" y="138" text-anchor="end">${esc(o.read || '0.0 g')}</text>` +
         `<circle cx="230" cy="127" r="13" fill="#d2d2d7"/><circle cx="274" cy="127" r="13" fill="#d2d2d7"/>` +
-        `<g class="p-pile" style="opacity:0"><path d="M 104 36 L 160 22 L 216 36 Z" fill="#fff" stroke="#d2d2d7" stroke-width="2"/>` +
+        `<path class="p-dish" d="M 104 20 L 112 34 H 208 L 216 20 Q 160 30 104 20 Z" fill="#fff" stroke="#c7c7cc" stroke-width="2"/>` +
+        `<g class="p-pile" style="opacity:0">` +
         `<g fill="#f5f5f7" stroke="#c7c7cc" stroke-width="1.5"><ellipse cx="146" cy="26" rx="9" ry="5"/><ellipse cx="164" cy="24" rx="9" ry="5"/><ellipse cx="155" cy="17" rx="9" ry="5"/><ellipse cx="174" cy="30" rx="8" ry="4.5"/><ellipse cx="136" cy="31" rx="8" ry="4.5"/></g></g>` +
         `</g>`;
     },
@@ -3774,8 +3780,8 @@ try{
       if (k === 2) { c.reveal('#s15_amount-a', 'fade', { delay: 500 }); c.sfx('pop', 500); }
       if (k === 3) {
         c.sfx('whoosh', 0, 1600, .5);
-        c.tween(1600, p => { const w = 140 + 560 * p; const h = 48000 / w; set(r, 1040, 820 - h, w, h); }, { ease: 'inOut', delay: 200 });
-        await c.a('#s15_amount-a', [{ transform: 'translate(0px,0px)' }, { transform: 'translate(280px,166px)' }], { dur: 1600, delay: 200, ease: 'inOut' }).finished;
+        c.tween(1600, p => { const w = 140 + 560 * p; const h = 56000 / w; set(r, 1040, 820 - h, w, h); }, { ease: 'inOut', delay: 200 });
+        await c.a('#s15_amount-a', [{ transform: 'translate(0px,0px)' }, { transform: 'translate(280px,160px)' }], { dur: 1600, delay: 200, ease: 'inOut' }).finished;
       }
       if (k === 4) c.sfx('chime', 800);
     },
@@ -3835,7 +3841,7 @@ try{
 (function () {
   const d = (n, r, col) => Array.from({ length: n }, () => `<i style="width:${r * 2}px;height:${r * 2}px;background:${col}"></i>`).join('');
   const CARDS = [
-    ['입자 수로 보기', '<p>질량이 같아도 녹아 있는 입자 수는 다를 수 있다</p><p class="m">반응은 입자 수(mol)의 비로</p>', `<div class="dts">${d(1, 15, 'var(--glu)')}<span class="m" style="font-size:26px;color:var(--t2);margin:0 8px">vs</span>${d(3, 9, 'var(--urea)')}</div>`],
+    ['입자 수로 보기', '<p>용질의 질량이 같아도 분자 수는 다를 수 있다</p><p class="m">계수비는 반응·생성되는 물질의 양(mol)의 비</p>', `<div class="dts">${d(1, 15, 'var(--glu)')}<span class="m" style="font-size:26px;color:var(--t2);margin:0 8px">vs</span>${d(3, 9, 'var(--urea)')}</div>`],
     ['몰 농도', '<p>용액 1 L 속에 녹아 있는 용질의 양(mol)</p><p class="m">단위 M · 1&nbsp;M&nbsp;=&nbsp;1&nbsp;mol/L</p>', '<div class="big num">mol <span style="color:var(--t2);font-weight:400">÷</span> L</div>'],
     ['구하기', '<p>질량 → mol → 몰 농도</p><p class="m">부피는 꼭 L로 바꿔서</p>', '<div class="big num" style="font-size:34px">÷ 몰 질량 ÷ L</div>'],
     ['만들기', '<p>녹인 뒤 전체를 표선까지</p><p class="m">용매 1 L가 아니라 용액 1 L</p>', '<div class="big" style="font-size:34px;color:var(--act)">부피 플라스크</div>'],
