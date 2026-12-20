@@ -175,6 +175,7 @@ html.still #sfxToast{display:none}
 #hud .sfxVolume output{min-width:28px;font:600 11px/1 sans-serif;text-align:right}
 #hud button:focus-visible,#hud input:focus-visible{outline:3px solid #3979d8;outline-offset:3px}
 #hud button:disabled,#hud input:disabled{cursor:default;opacity:.5}
+#hud button[data-a="sound-test"]{width:84px;border-radius:22px;font-size:13px;white-space:nowrap}
 
 /* ── 학생 모드(?s=1): 대본 숨김 ── */
 html.student #notes{display:none!important}
@@ -525,9 +526,9 @@ input[type=range]{width:100%;height:42px;accent-color:var(--base);cursor:pointer
 #hud{gap:7px}#hud .count{min-width:70px}#hud button{width:44px;height:44px}
 #alwaysNav{position:fixed;left:18px;bottom:18px;z-index:45;display:flex;gap:6px}#alwaysNav button{font-size:14px;padding:10px 14px;color:#ddd;background:rgba(45,45,49,.8);border-radius:99px;backdrop-filter:blur(12px)}
 html.still #alwaysNav{display:none}#stepdots{bottom:23px}
-@media(max-width:1200px){#stepdots{bottom:76px;left:22px;transform:none}}
+@media(max-width:1400px){#stepdots{bottom:76px;left:22px;transform:none}}
 @media(max-width:900px){#alwaysNav{bottom:76px}#stepdots{bottom:84px;left:auto;right:22px}#sfxToast{bottom:134px}}
-@media(max-width:600px){#hud{right:10px;bottom:10px;gap:4px}#hud button{width:36px;height:36px}#hud .count{height:36px;font-size:13px;min-width:60px;padding:0 10px}#alwaysNav{left:10px;bottom:56px}#alwaysNav button{font-size:12px;padding:8px 12px}#help .box{min-width:0;width:92vw;padding:22px}#help td{font-size:14px;padding:5px}#notes{padding:18px;height:45vh}#notes .nx{display:none}#hud{flex-wrap:wrap;width:calc(100vw - 20px);justify-content:flex-end}#hud .soundControls{flex-basis:100%;justify-content:flex-end;gap:4px}#hud .sfxVolume{height:36px;width:108px}#hud input[type=range]{width:58px;height:32px}#alwaysNav{bottom:102px}#stepdots{bottom:110px;left:auto;right:10px;transform:none}#sfxToast{bottom:148px;max-width:calc(100vw - 32px);border-radius:18px;font-size:13px;text-align:center;box-sizing:border-box}}
+@media(max-width:760px){#hud{right:10px;bottom:10px;gap:4px}#hud button{width:36px;height:36px}#hud .count{height:36px;font-size:13px;min-width:60px;padding:0 10px}#alwaysNav{left:10px;bottom:56px}#alwaysNav button{font-size:12px;padding:8px 12px}#help .box{min-width:0;width:92vw;padding:22px}#help td{font-size:14px;padding:5px}#notes{padding:18px;height:45vh}#notes .nx{display:none}#hud{flex-wrap:wrap;width:calc(100vw - 20px);justify-content:flex-end}#hud .soundControls{flex-basis:100%;justify-content:flex-end;gap:4px}#hud .sfxVolume{height:36px;width:108px}#hud input[type=range]{width:58px;height:32px}#alwaysNav{bottom:102px}#stepdots{bottom:110px;left:auto;right:10px;transform:none}#sfxToast{bottom:148px;max-width:calc(100vw - 32px);border-radius:18px;font-size:13px;text-align:center;box-sizing:border-box}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="viewport"><main id="stage"><section class="slide" id="cover" data-title="산·염기 중화 반응" data-tile="black"><svg class="full-svg" viewBox="0 0 1920 1080" aria-hidden="true"><g id="hero-reaction"></g></svg><div class="abs t-eyebrow center" style="left:120px;top:684px;width:1680px;" data-in="200">화학 반응의 세계</div><div class="abs t-display center" style="left:120px;top:746px;width:1680px;" data-in="450">산·염기 중화 반응</div><div class="abs t-lead center mute" style="left:120px;top:899px;width:1680px;" data-in="800">섞인 뒤, 어떤 이온이 남을까?</div><div class="abs t-lead center mute" style="left:0;width:1920px;top:990px;font-size:30px;letter-spacing:.06em" data-in="1100">제작 · KJE</div><div class="progress-hint">클릭 또는 → 로 시작</div></section><section class="slide" id="question" data-title="같은 부피로 섞으면 중성일까?" data-tile="dark"><div class="hd" data-in><div class="eb"><b>01</b>먼저 예상하기</div><h2>산과 염기를 같은 부피로 섞으면 중성일까?</h2></div><svg class="full-svg" viewBox="0 0 1920 1080" aria-hidden="true"><g id="q-beakers"></g></svg><div class="abs t-lead center" style="left:265px;top:744px;width:520px;" data-in="100">염산 <b>10 mL</b></div><div class="abs t-lead center" style="left:1135px;top:744px;width:520px;" data-in="200">NaOH 수용액 <b>10 mL</b></div><div class="abs t-head acid center" style="left:265px;top:816px;width:520px;" data-step="1">0.10 mol/L</div><div class="abs t-head base center" style="left:1135px;top:816px;width:520px;" data-step="1">0.20 mol/L</div><div class="abs tagline center" style="left:120px;top:918px;width:1680px;" data-step="2">반응할 수 있는 H⁺와 OH⁻의 양은 같을까?</div></section><section class="slide" id="acid" data-title="염산 속 이온" data-tile="parchment"><div class="hd" data-in><div class="eb"><b>02</b>반응 전</div><h2>염산 속에는 어떤 이온이 있을까?</h2></div><div class="abs eq" style="left:120px;top:320px;width:1000px;font-size:66px" data-in="200">HCl(aq) → <span class="acid">H⁺(aq)</span> + <span class="anion">Cl⁻(aq)</span></div><div class="abs t-lead mute" style="left:120px;top:485px;width:920px;" data-step="1">산의 공통적인 성질과 관련된 이온</div><div class="abs big-number acid" style="left:120px;top:567px;width:800px;" data-step="1">H⁺</div><div class="abs body-copy" style="left:120px;top:787px;width:900px;" data-step="2">염화 이온 Cl⁻도 함께 존재한다.</div><svg class="full-svg" viewBox="0 0 1920 1080" aria-hidden="true"><g id="acid-beaker"></g></svg><div class="fine">물 분자와 물의 자동 이온화로 생기는 극소량의 이온은 생략한 모형</div></section><section class="slide" id="base" data-title="수산화 나트륨 수용액 속 이온" data-tile="light"><div class="hd" data-in><div class="eb"><b>03</b>반응 전</div><h2>수산화 나트륨 수용액 속 이온</h2></div><div class="abs eq" style="left:120px;top:320px;width:1110px;font-size:63px" data-in="200">NaOH(aq) → Na⁺(aq) + <span class="base">OH⁻(aq)</span></div><div class="abs t-lead mute" style="left:120px;top:485px;width:920px;" data-step="1">염기의 공통적인 성질과 관련된 이온</div><div class="abs big-number base" style="left:120px;top:567px;width:800px;" data-step="1">OH⁻</div><div class="abs body-copy" style="left:120px;top:787px;width:900px;" data-step="2">나트륨 이온 Na⁺도 함께 존재한다.</div><svg class="full-svg" viewBox="0 0 1920 1080" aria-hidden="true"><g id="base-beaker"></g></svg><div class="fine">수용액 속 입자의 상대적인 수를 나타낸 모형</div></section><section class="slide" id="mix" data-title="H⁺와 OH⁻가 만나면" data-tile="black"><div class="hd" data-in><div class="eb"><b>04</b>입자 모형</div><h2>H⁺와 OH⁻가 만나면</h2></div><svg class="full-svg" viewBox="0 0 1920 1080" aria-hidden="true"><g id="mix-beaker"></g></svg><div class="abs t-eyebrow" style="left:1190px;top:345px;width:610px;" data-in="100">반응 전</div><div class="abs t-head" style="left:1190px;top:410px;width:610px;" data-in="200"><span class="acid">H⁺ 6</span> : <span class="base">OH⁻ 6</span></div><div class="abs big-number" style="left:1190px;top:570px;width:610px;" data-step="1">1 : 1</div><div class="abs t-head" style="left:1190px;top:752px;width:610px;" data-step="1">물 생성</div><div class="abs body-copy mute" style="left:1190px;top:855px;width:610px;" data-step="2">Na⁺와 Cl⁻는 용액에 남는다.</div><div class="fine">물 생성량을 강조한 모형 · 원래 용매로 있던 많은 물 분자는 생략</div></section><section class="slide" id="net" data-title="중화 반응의 핵심" data-tile="light"><div class="hd" data-in><div class="eb"><b>05</b>알짜 이온 반응식</div><h2>중화 반응의 핵심</h2></div><div class="abs eq center" style="left:120px;top:365px;width:1680px;font-size:116px" data-in="200"><span class="acid">H⁺</span><small>(aq)</small> + <span class="base">OH⁻</span><small>(aq)</small> → H₂O<small>(l)</small></div><div class="abs big-number center" style="left:120px;top:570px;width:1680px;" data-step="1">1 : 1 : 1</div><div class="abs tagline center" style="left:120px;top:794px;width:1680px;" data-step="2">반응하는 이온의 수의 비 = 반응하는 양(mol)의 비</div><div class="fine">이 자료에서는 H⁺와 OH⁻가 물을 만드는 수용액의 중화 반응을 다룬다.</div></section><section class="slide" id="spectator" data-title="구경꾼 이온" data-tile="dark"><div class="hd" data-in><div class="eb"><b>06</b>구경꾼 이온</div><h2>Na⁺와 Cl⁻는 어떻게 될까?</h2></div><div class="abs eq center" style="left:120px;top:309px;width:1680px;font-size:63px" data-in="100">HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)</div><div class="abs eq center" style="left:90px;top:482px;width:1740px;font-size:65px" data-step="1"><span class="acid">H⁺</span> + <span class="spec anion">Cl⁻</span> + <span class="spec mute">Na⁺</span> + <span class="base">OH⁻</span> → <span class="spec mute">Na⁺</span> + <span class="spec anion">Cl⁻</span> + H₂O</div><div class="abs eq center" style="left:120px;top:664px;width:1680px;font-size:92px" data-step="2"><span class="acid">H⁺</span> + <span class="base">OH⁻</span> → H₂O</div><div class="abs tagline center" style="left:120px;top:841px;width:1680px;" data-step="3">알짜 이온 반응식에서 지워도, 용액 속에는 그대로 남는다.</div><div class="fine">아래 두 식에서 이온의 상태는 (aq), 물의 상태는 (l)이다.</div></section><section class="slide" id="compare" data-title="반응 후 액성을 결정하는 이온" data-tile="parchment"><div class="hd" data-in><div class="eb"><b>07</b>세 경우 비교</div><h2>반응 후, 어느 이온이 남을까?</h2></div><svg class="full-svg" viewBox="0 0 1920 1080" aria-hidden="true"><g id="three-beakers"></g></svg><div class="abs t-label center" style="left:120px;top:258px;width:520px;" data-in="100">H⁺ 6  +  OH⁻ 4</div><div class="abs t-label center" style="left:700px;top:258px;width:520px;" data-in="200">H⁺ 4  +  OH⁻ 4</div><div class="abs t-label center" style="left:1280px;top:258px;width:520px;" data-in="300">H⁺ 4  +  OH⁻ 6</div><div class="abs t-lead acid center" style="left:120px;top:791px;width:520px;" data-step="1">H⁺가 남음</div><div class="abs t-lead center" style="left:700px;top:791px;width:520px;" data-step="1">두 이온을 모두 소모</div><div class="abs t-lead base center" style="left:1280px;top:791px;width:520px;" data-step="1">OH⁻가 남음</div><div class="abs t-head acid center" style="left:120px;top:871px;width:520px;" data-step="2">산성</div><div class="abs t-head center" style="left:700px;top:871px;width:520px;" data-step="2">중성</div><div class="abs t-head base center" style="left:1280px;top:871px;width:520px;" data-step="2">염기성</div><div class="fine">묽은 염산과 NaOH 수용액의 모형 · 중성에서도 물의 이온화로 극소량의 H⁺와 OH⁻가 존재한다.</div></section><section class="slide" id="ionlab" data-title="넣는 양을 직접 바꾸기" data-tile="black"><div class="hd" data-in><div class="eb"><b>08</b>직접 조작하기</div><h2>염기를 더 넣으면 어떻게 될까?</h2></div><svg class="full-svg" viewBox="0 0 1920 1080" aria-hidden="true"><g id="lab-beaker"></g></svg><div class="lab-controls" data-interactive><div class="mini">염산에서 온 H⁺의 상대량은 <b>6</b>으로 고정</div><label for="baseAmount">넣은 OH⁻의 상대량 <output id="baseOut">0</output></label><input id="baseAmount" type="range" min="0" max="12" step="1" value="0" aria-label="넣은 OH⁻의 상대량"><div class="controls-row"><button class="smallbtn" data-lab="0">처음</button><button class="smallbtn" data-lab="6">정확히 중화</button><button class="smallbtn" data-lab="10">염기 과량</button></div><div class="live-table"><div class="live-row"><span>남은 H⁺</span><b id="leftH" class="acid">6</b></div><div class="live-row"><span>남은 OH⁻</span><b id="leftOH" class="base">0</b></div><div class="live-row"><span>생성한 물의 상대량</span><b id="madeWater">0</b></div></div></div><div class="abs status center acid" style="left:120px;top:832px;width:900px;"><span id="labStatus">산성</span></div><div class="fine">표시 1개는 같은 양을 뜻한다. NaOH를 넣을 때 Na⁺와 OH⁻가 같은 양만큼 들어온다.</div></section><section class="slide" id="iongraph" data-title="이온 수의 변화" data-tile="light"><div class="hd" data-in><div class="eb"><b>09</b>관계 읽기</div><h2>염기를 넣는 동안 이온 수는 어떻게 변할까?</h2></div><svg class="full-svg" viewBox="0 0 1920 1080" aria-hidden="true"><g id="ion-graph"></g></svg><div class="abs t-head acid" style="left:1230px;top:340px;width:550px;" data-in="200">H⁺</div><div class="abs body-copy" style="left:1230px;top:432px;width:550px;" data-step="1">중화점까지 감소</div><div class="abs t-head base" style="left:1230px;top:577px;width:550px;" data-step="2">OH⁻</div><div class="abs body-copy" style="left:1230px;top:669px;width:550px;" data-step="2">중화점 이후 증가</div><div class="abs body-copy mute" style="left:1230px;top:805px;width:550px;white-space:pre-line" data-step="3">Na⁺는 계속 증가하고
 Cl⁻의 수는 일정하다.</div><div class="fine">염산의 처음 H⁺ 상대량 6 · 같은 농도의 NaOH 수용액 첨가 · 세로축은 농도가 아닌 상대적인 이온 수</div></section><section class="slide" id="amount" data-title="이온의 양을 비교하는 방법" data-tile="parchment"><div class="hd" data-in><div class="eb"><b>10</b>몰 농도와 연결</div><h2>농도와 부피를 함께 비교한다</h2></div><div class="abs eq center" style="left:120px;top:305px;width:1680px;font-size:70px" data-in="100">양(mol) = 몰 농도(mol/L) × 부피(L)</div><div class="abs t-label acid" style="left:155px;top:488px;width:750px;" data-in="300">염산</div><div class="abs eq" style="left:155px;top:553px;width:750px;" data-step="1">0.10 × 0.010</div><div class="abs t-head acid" style="left:155px;top:673px;width:750px;" data-step="1">H⁺ 0.0010 mol</div><div class="abs t-label base" style="left:1025px;top:488px;width:750px;" data-in="400">NaOH 수용액</div><div class="abs eq" style="left:1025px;top:553px;width:750px;" data-step="2">0.20 × 0.010</div><div class="abs t-head base" style="left:1025px;top:673px;width:750px;" data-step="2">OH⁻ 0.0020 mol</div><div class="abs tagline center" style="left:120px;top:855px;width:1680px;" data-step="3">같은 10 mL지만, OH⁻의 양이 2배</div><div class="fine">HCl과 NaOH는 용질 1 mol당 각각 H⁺, OH⁻를 1 mol씩 제공한다고 본다.</div></section><section class="slide" id="answer" data-title="처음 질문의 답" data-tile="dark"><div class="hd" data-in><div class="eb"><b>11</b>처음 질문으로</div><h2>같은 부피로 섞은 두 용액의 액성</h2></div><div class="abs eq center" style="left:120px;top:308px;width:1680px;font-size:80px" data-in="150">H⁺ 1.0 mmol  +  OH⁻ 2.0 mmol</div><div class="abs t-label mute" style="left:230px;top:498px;width:660px;" data-step="1">반응한 양</div><div class="abs t-head" style="left:230px;top:579px;width:660px;" data-step="1">각각 1.0 mmol</div><div class="abs t-label mute" style="left:1080px;top:498px;width:660px;" data-step="2">반응 후 남은 양</div><div class="abs t-head base" style="left:1080px;top:579px;width:660px;" data-step="2">OH⁻ 1.0 mmol</div><div class="abs big-number base center" style="left:120px;top:795px;width:1680px;" data-step="3">염기성</div><div class="fine">생성한 H₂O는 1.0 mmol · Na⁺ 2.0 mmol, Cl⁻ 1.0 mmol도 용액에 남는다.</div></section><section class="slide" id="heat" data-title="중화 반응과 열" data-tile="black"><div class="hd" data-in><div class="eb"><b>12</b>중화열</div><h2>중화 반응이 일어나면 열이 방출된다</h2></div><svg class="full-svg" viewBox="0 0 1920 1080" aria-hidden="true"><g id="heat-beaker"></g><g id="heat-waves" opacity="0"><path d="M400 365 Q375 340 400 315 Q425 290 400 265 M610 365 Q585 340 610 315 Q635 290 610 265 M820 365 Q795 340 820 315 Q845 290 820 265" fill="none" stroke="var(--acid)" stroke-width="6" stroke-linecap="round"/></g></svg><div class="abs t-head" style="left:1190px;top:337px;width:610px;" data-in="100">H⁺ + OH⁻ → H₂O</div><div class="abs big-number acid" style="left:1190px;top:492px;width:610px;font-size:126px" data-step="1">열 방출</div><div class="abs body-copy" style="left:1190px;top:686px;width:610px;white-space:pre-line" data-step="2">방출한 열을 용액이 흡수하면
@@ -541,7 +542,8 @@ Cl⁻의 수는 일정하다.</div><div class="fine">염산의 처음 H⁺ 상�
   const KEY = 'kje-neutralization-sfx-v1';
   const q = new URLSearchParams(location.search);
   const AudioCtor = window.AudioContext || window.webkitAudioContext;
-  const locked = ['still', 'clean', 'nosfx'].some(k => q.get(k) === '1') || !AudioCtor;
+  const hardSilent = ['still', 'clean', 'nosfx'].some(k => q.get(k) === '1');
+  const locked = hardSilent || !AudioCtor;
   let on = true, volume = .35, saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
   try {
@@ -551,7 +553,7 @@ Cl⁻의 수는 일정하다.</div><div class="fine">염산의 처음 H⁺ 상�
   } catch (e) { /* Storage may be unavailable; the lesson still works. */ }
   if (q.get('sound') === '0') on = false;
   if (q.get('sound') === '1') on = true;
-  let ctx = null, master = null, gestured = false, resuming = null, generation = 0, lastTick = -Infinity;
+  let ctx = null, master = null, gestured = false, generation = 0, lastTick = -Infinity, previewRequest = null;
   const voices = new Set(), listeners = new Set();
   const cues = {
     slide: [330, 440, .14, .10], step: [560, 640, .055, .09],
@@ -559,12 +561,17 @@ Cl⁻의 수는 일정하다.</div><div class="fine">염산의 처음 H⁺ 상�
     counter: [480, 620, .07, .065], whoosh: [320, 540, .16, .08],
     move: [380, 580, .16, .09], complete: [680, 820, .115, .10],
     tick: [520, 520, .035, .055], mark: [660, 880, .12, .11],
-    reveal: [640, 760, .085, .09]
+    reveal: [640, 760, .085, .09], preview: [660, 880, .26, .24]
   };
   const enabled = () => !locked && on && volume > 0 && !document.hidden;
-  const ready = () => enabled() && gestured && ctx && ctx.state === 'running';
-  const notify = () => listeners.forEach(fn => { try { fn(); } catch (e) {} });
+  const ready = () => !!(enabled() && gestured && ctx && ctx.state === 'running');
+  const getStatus = () => hardSilent ? 'silent' : !AudioCtor ? 'unavailable' : !on ? 'muted' : volume === 0 ? 'zero' : document.hidden ? 'hidden' : ready() ? 'ready' : 'waiting';
+  const notify = message => listeners.forEach(fn => { try { fn(message); } catch (e) {} });
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({on, volume})); } catch (e) {} };
+  function cancelPreview() {
+    if (previewRequest) clearTimeout(previewRequest.timer);
+    previewRequest = null;
+  }
   function gainTo(value) {
     if (!master || !ctx) return;
     try {
@@ -576,6 +583,7 @@ Cl⁻의 수는 일정하다.</div><div class="fine">염산의 처음 H⁺ 상�
   }
   function stop() {
     generation++;
+    cancelPreview();
     if (!ctx) return;
     const t = ctx.currentTime;
     voices.forEach(v => {
@@ -587,30 +595,42 @@ Cl⁻의 수는 일정하다.</div><div class="fine">염산의 처음 H⁺ 상�
       } catch (e) {}
     });
   }
+  function activationEvent(e) {
+    if (!e || !e.isTrusted || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return false;
+    if (e.type === 'pointerdown') return e.pointerType === 'mouse';
+    if (e.type === 'keydown') return !['Escape', 'Esc', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key);
+    return ['pointerup', 'touchend', 'click'].includes(e.type);
+  }
   function unlock(e) {
-    // Only a genuine pointer/key gesture may create or resume Web Audio.
-    if (!e || !e.isTrusted || !gestured || !enabled()) return;
+    // Touch/pen activation occurs on release, not on pointerdown.
+    if (!activationEvent(e)) return;
+    gestured = true;
+    if (!enabled()) return;
     try {
+      if (ctx && ctx.state === 'closed') { stop(); voices.clear(); ctx = null; master = null; }
       if (!ctx) {
         ctx = new AudioCtor();
         master = ctx.createGain();
         master.gain.value = volume;
         master.connect(ctx.destination);
+        const active = ctx; let previous = ctx.state;
+        ctx.addEventListener('statechange', () => {
+          if (ctx !== active) return;
+          if ((previous === 'running' && ctx.state !== 'running') || ctx.state === 'closed') stop();
+          previous = ctx.state; notify();
+        });
       }
-      if (ctx.state === 'suspended' && !resuming) {
-        // No sound is queued on this promise: a late resume cannot replay an old action.
-        resuming = Promise.resolve(ctx.resume()).catch(() => {}).finally(() => { resuming = null; });
+      if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+        // Retry on every valid gesture: a policy-blocked promise can stay pending.
+        // Ordinary cues are never replayed by promise callbacks.
+        Promise.resolve(ctx.resume()).then(() => notify(), () => notify());
       }
     } catch (e) { /* Unsupported/policy failure must never interrupt navigation. */ }
+    notify();
   }
-  function gesture(e) {
-    if (!e.isTrusted || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
-    gestured = true; unlock(e);
-  }
-  document.addEventListener('pointerdown', gesture, {capture:true, passive:true});
-  document.addEventListener('keydown', gesture, true);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  ['pointerdown', 'pointerup', 'touchend', 'click'].forEach(type => document.addEventListener(type, unlock, {capture:true, passive:true}));
+  document.addEventListener('keydown', unlock, true);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); notify(); });
   window.addEventListener('pagehide', stop);
   function play(name) {
     const cue = cues[name];
@@ -626,8 +646,14 @@ Cl⁻의 수는 일정하다.</div><div class="fine">염산의 처음 H⁺ 상�
       osc.frequency.setValueAtTime(from, t);
       osc.frequency.exponentialRampToValueAtTime(to, t + dur);
       gain.gain.setValueAtTime(0, t);
-      gain.gain.linearRampToValueAtTime(amp, t + .006);
-      gain.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      if (name === 'preview') {
+        gain.gain.linearRampToValueAtTime(amp, t + .012);
+        gain.gain.setValueAtTime(amp, t + .09);
+        gain.gain.linearRampToValueAtTime(.0001, t + dur);
+      } else {
+        gain.gain.linearRampToValueAtTime(amp, t + .006);
+        gain.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      }
       gain.gain.linearRampToValueAtTime(0, t + dur + .008);
       osc.connect(gain); gain.connect(master); voices.add(voice);
       osc.onended = () => { voices.delete(voice); try { osc.disconnect(); gain.disconnect(); } catch (e) {} };
@@ -652,8 +678,30 @@ Cl⁻의 수는 일정하다.</div><div class="fine">염산의 처음 H⁺ 상�
     if (volume === 0) stop();
     gainTo(on ? volume : 0); save(); unlock(e); notify();
   }
+  function preview(e) {
+    // Only an explicit trusted click requests this bounded preview.
+    if (!e || !e.isTrusted || e.type !== 'click' || locked) return false;
+    cancelPreview();
+    on = true; if (volume === 0) volume = .35;
+    gainTo(volume); save(); unlock(e);
+    const request = {epoch:generation, until:performance.now() + 2000, timer:0};
+    previewRequest = request;
+    notify('소리 확인 준비 중…');
+    const attempt = () => {
+      if (previewRequest !== request) return;
+      if (request.epoch !== generation || !enabled()) { cancelPreview(); return; }
+      if (performance.now() >= request.until) {
+        cancelPreview(); notify('소리가 시작되지 않았습니다. 소리 확인을 다시 눌러 주세요.'); return;
+      }
+      if (ready() && play('preview')) {
+        cancelPreview(); notify('시험음 출력 중 · 들리지 않으면 기기의 미디어 음량을 확인하세요.'); return;
+      }
+      request.timer = setTimeout(attempt, 40);
+    };
+    attempt(); return true;
+  }
   window.SFX = {
-    play, ready, stop, setOn, setVolume, toggle: e => setOn(!on, e),
+    play, ready, stop, setOn, setVolume, preview, cancelPreview, getStatus, toggle: e => setOn(!on, e),
     isOn: () => on && !locked, getVolume: () => volume, isLocked: () => locked,
     epoch: () => generation, subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     loop: () => null
@@ -982,6 +1030,7 @@ Cl⁻의 수는 일정하다.</div><div class="fine">염산의 처음 H⁺ 상�
   }
   async function stepTo(k) {
     const c = Deck.ctx, sec = Deck.list[Deck.i]; if (!c) return;
+    if (window.SFX) SFX.cancelPreview();
     Deck.k = k; ui();
     const def = defOf(sec);
     if (window.SFX) {
@@ -1031,7 +1080,13 @@ Cl⁻의 수는 일정하다.</div><div class="fine">염산의 처음 H⁺ 상�
     sound: '<svg viewBox="0 0 20 20"><path d="M3.5 8h3l4-3.5v11L6.5 12h-3z" fill="currentColor"/><path d="M13.5 7.2a4 4 0 0 1 0 5.6M15.6 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     mute: '<svg viewBox="0 0 20 20"><path d="M3.5 8h3l4-3.5v11L6.5 12h-3z" fill="currentColor"/><path d="M13.5 7.5l4.5 5M18 7.5l-4.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
   };
-  function syncSound() {
+  let lastSoundStatus = '', soundToastTimer = 0;
+  function soundNotice(message) {
+    const hint = document.getElementById('sfxToast'); if (!hint || document.hidden) return;
+    hint.textContent = message; hint.classList.add('show'); clearTimeout(soundToastTimer);
+    soundToastTimer = setTimeout(() => hint.classList.remove('show'), 4200);
+  }
+  function syncSound(message) {
     const b = hud && hud.querySelector('[data-a="sound"]'); if (!b) return;
     const on = !!window.SFX && SFX.isOn(), locked = !window.SFX || SFX.isLocked();
     const percent = window.SFX ? Math.round(SFX.getVolume() * 100) : 0;
@@ -1040,19 +1095,25 @@ Cl⁻의 수는 일정하다.</div><div class="fine">염산의 처음 H⁺ 상�
     const range = hud.querySelector('#soundVolume');
     range.value = percent; range.disabled = locked; range.setAttribute('aria-valuetext', percent + '%');
     hud.querySelector('#soundLevel').textContent = percent + '%';
+    const status = window.SFX ? SFX.getStatus() : 'unavailable';
+    const test = hud.querySelector('[data-a="sound-test"]'); test.disabled = locked; test.dataset.status = status;
+    const labels = {ready:'효과음 준비됨', waiting:'소리 시작 대기 · 소리 확인을 눌러 주세요.', muted:'효과음 꺼짐', zero:'효과음 음량 0%', hidden:'효과음 일시 대기', silent:'이 보기에서는 효과음이 꺼져 있습니다.', unavailable:'이 브라우저에서는 효과음을 사용할 수 없습니다.'};
+    b.title = labels[status] + ' · M: 켜기/끄기';
+    if (message || status !== lastSoundStatus) soundNotice(message || labels[status]);
+    lastSoundStatus = status;
   }
   function buildChrome() {
     hud = document.createElement('div'); hud.id = 'hud';
-    hud.innerHTML = `<button data-a="replay" aria-label="이 단계 다시 보기(R)">${ICON.replay}</button><button data-a="grid" aria-label="전체 보기(O)">${ICON.grid}</button><button data-a="prev" aria-label="이전">${ICON.prev}</button><span class="count" id="count">1 / 1</span><button data-a="next" aria-label="다음">${ICON.next}</button><button data-a="full" aria-label="전체 화면(F)">${ICON.full}</button><span class="soundControls"><button data-a="sound" aria-label="효과음" aria-pressed="true">${ICON.sound}</button><label class="sfxVolume"><input id="soundVolume" type="range" min="0" max="100" step="1" value="35" aria-label="효과음 음량"><output id="soundLevel" aria-hidden="true">35%</output></label></span>`;
+    hud.innerHTML = `<button data-a="replay" aria-label="이 단계 다시 보기(R)">${ICON.replay}</button><button data-a="grid" aria-label="전체 보기(O)">${ICON.grid}</button><button data-a="prev" aria-label="이전">${ICON.prev}</button><span class="count" id="count">1 / 1</span><button data-a="next" aria-label="다음">${ICON.next}</button><button data-a="full" aria-label="전체 화면(F)">${ICON.full}</button><span class="soundControls"><button data-a="sound" aria-label="효과음" aria-pressed="true">${ICON.sound}</button><label class="sfxVolume"><input id="soundVolume" type="range" min="0" max="100" step="1" value="35" aria-label="효과음 음량"><output id="soundLevel" aria-hidden="true">35%</output></label><button data-a="sound-test" aria-label="소리 확인" title="효과음을 켜고 시험음을 재생합니다. 음량이 0%면 35%로 맞춥니다.">소리 확인</button></span>`;
     document.body.appendChild(hud); syncSound();
     if (window.SFX) SFX.subscribe(syncSound);
     hud.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); act(b.dataset.a, e); });
     hud.addEventListener('input', e => { if (e.target.id === 'soundVolume' && window.SFX) { SFX.setVolume(+e.target.value / 100, e); pokeHud(); } });
     hud.addEventListener('focusin', pokeHud);
     const hint = document.createElement('div'); hint.id = 'sfxToast'; hint.setAttribute('role', 'status');
-    hint.textContent = '첫 클릭·키 입력 후 효과음이 재생됩니다. M: 켜기/끄기';
+    hint.textContent = '소리 확인을 눌러 시험음을 들어 보세요. M: 켜기/끄기';
     document.body.appendChild(hint);
-    if (window.SFX && SFX.isOn()) { hint.classList.add('show'); setTimeout(() => hint.classList.remove('show'), 4200); }
+    if (window.SFX && !SFX.isLocked()) soundNotice(hint.textContent);
     prog = document.createElement('div'); prog.id = 'progress'; prog.innerHTML = '<i></i>'; document.body.appendChild(prog);
     dots = document.createElement('div'); dots.id = 'stepdots'; document.body.appendChild(dots);
     ovEl = document.createElement('div'); ovEl.id = 'overview'; ovEl.className = 'overlay'; document.body.appendChild(ovEl);
@@ -1078,6 +1139,7 @@ Cl⁻의 수는 일정하다.</div><div class="fine">염산의 처음 H⁺ 상�
     else if (a === 'grid') toggleOverview();
     else if (a === 'full') toggleFull(); else if (a === 'replay') Deck.replay();
     else if (a === 'sound') { if (window.SFX) SFX.toggle(e); syncSound(); pokeHud(); }
+    else if (a === 'sound-test') { if (window.SFX) SFX.preview(e); pokeHud(); }
   }
   function ui() {
     const n = Deck.list.length, sec = Deck.list[Deck.i]; if (!sec || !hud) return;
